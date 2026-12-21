@@ -10,7 +10,8 @@
     :root {
       --bg: #f6efe6;
       --bg-accent: #efe4d5;
-      --card: #fffdf9;
+      --card: #F1EFE8;
+      --surface: #F1EFE8;
       --card-soft: #faf4ec;
       --ink: #2c2019;
       --ink-muted: #6e5a4e;
@@ -233,21 +234,36 @@
 
     /* Illustration Panel */
     .visual-box {
-      background: linear-gradient(180deg, #fbf4ea 0%, #f5eadc 100%);
+      background: #F1EFE8;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      height: 176px;
+      width: 100%;
+      min-height: 176px;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 8px;
       margin-bottom: 18px;
       position: relative;
       overflow: hidden;
     }
 
     .visual-box.compact {
-      height: 118px;
+      min-height: 118px;
       margin-bottom: 14px;
+    }
+
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
     }
 
     .visual-box svg {
@@ -842,26 +858,7 @@
 
       const SVGS = {
         overview: `
-          <svg viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="68" y="20" width="124" height="82" rx="14" fill="#fffdf9" stroke="#d8c3ad" stroke-width="2.5"/>
-            <rect x="68" y="20" width="124" height="20" rx="10" fill="#b84423"/>
-            <rect x="68" y="30" width="124" height="10" fill="#b84423"/>
-            <circle cx="84" cy="30" r="3" fill="#f9ebe4"/>
-            <circle cx="96" cy="30" r="3" fill="#f9ebe4"/>
-            <line x1="86" y1="56" x2="146" y2="56" stroke="#c9b49f" stroke-width="4" stroke-linecap="round"/>
-            <line x1="86" y1="70" x2="170" y2="70" stroke="#e2d3c2" stroke-width="4" stroke-linecap="round"/>
-            <line x1="86" y1="84" x2="158" y2="84" stroke="#e2d3c2" stroke-width="4" stroke-linecap="round"/>
-            <g class="anim-float">
-              <circle cx="176" cy="84" r="14" fill="#586f4f"/>
-              <path d="M170 84l4 4 8-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <g class="anim-sparkle-1" fill="#c98a2c">
-              <path d="M44 42l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z"/>
-            </g>
-            <g class="anim-sparkle-2" fill="#b84423">
-              <path d="M218 28l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
-            </g>
-          </svg>
+          <img src="grandma-pats-chili-soup-walkthrough.jpg" alt="Grandma Pat's Chili Soup" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
         `,
         prep: `
           <svg viewBox="0 0 260 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -893,114 +890,16 @@
           </svg>
         `,
         brown: `
-          <svg viewBox="0 0 260 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Steam curls -->
-            <path class="anim-steam-1" d="M88 86c-6-10 8-18 2-28" stroke="#b99c84" stroke-width="3" stroke-linecap="round"/>
-            <path class="anim-steam-2" d="M122 82c6-12-8-20-2-32" stroke="#b84423" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
-            <path class="anim-steam-3" d="M154 86c-5-9 7-17 1-27" stroke="#b99c84" stroke-width="3" stroke-linecap="round"/>
-            <!-- Skillet handle -->
-            <path d="M174 114l48-18" stroke="#3a322d" stroke-width="11" stroke-linecap="round"/>
-            <path d="M176 113l44-16" stroke="#544943" stroke-width="3" stroke-linecap="round"/>
-            <!-- Skillet body -->
-            <path d="M46 106h136l-10 26a18 18 0 0 1-17 12H73a18 18 0 0 1-17-12l-10-26z" fill="#3b322d" stroke="#241e1a" stroke-width="2.5"/>
-            <ellipse cx="114" cy="106" rx="68" ry="13" fill="#524640" stroke="#241e1a" stroke-width="2.5"/>
-            <!-- Browned beef + aromatics inside skillet -->
-            <ellipse cx="114" cy="106" rx="56" ry="8" fill="#8b4d32"/>
-            <circle cx="88" cy="105" r="5" fill="#6f3a24"/>
-            <circle cx="104" cy="107" r="4.5" fill="#a85f3f"/>
-            <circle cx="122" cy="104" r="5.5" fill="#6f3a24"/>
-            <circle cx="139" cy="106" r="4.5" fill="#a85f3f"/>
-            <!-- Onion & pepper specks -->
-            <rect x="95" y="102" width="7" height="5" rx="2" fill="#f3e6cf"/>
-            <rect x="114" y="106" width="6" height="5" rx="2" fill="#7aa062"/>
-            <rect x="129" y="102" width="6" height="5" rx="2" fill="#d44d2d"/>
-            <!-- Sizzle sparks -->
-            <circle class="anim-sizzle-1" cx="98" cy="92" r="3" fill="#c98a2c"/>
-            <circle class="anim-sizzle-2" cx="132" cy="90" r="2.8" fill="#b84423"/>
-            <circle class="anim-sizzle-3" cx="114" cy="86" r="2.4" fill="#c98a2c"/>
-            <!-- Soft burner glow -->
-            <line x1="78" y1="154" x2="150" y2="154" stroke="#b84423" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
-          </svg>
+          <img src="grandma-pats-chili-soup-step-1.jpg" alt="Browning beef and onions in a red Dutch oven" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
         `,
         combine: `
-          <svg viewBox="0 0 260 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Falling ingredients -->
-            <g class="anim-drop-1">
-              <circle cx="96" cy="52" r="8" fill="#cf4327" stroke="#962b16" stroke-width="2"/>
-            </g>
-            <g class="anim-drop-2">
-              <ellipse cx="124" cy="48" rx="9" ry="5.5" fill="#7e2824" stroke="#531715" stroke-width="1.8"/>
-            </g>
-            <g class="anim-drop-3">
-              <circle cx="152" cy="52" r="5" fill="#d98c2b"/>
-            </g>
-            <!-- Wooden Spoon stirring -->
-            <g class="anim-stir">
-              <line x1="152" y1="30" x2="132" y2="96" stroke="#b88454" stroke-width="8" stroke-linecap="round"/>
-              <line x1="152" y1="30" x2="132" y2="96" stroke="#d4a373" stroke-width="3" stroke-linecap="round"/>
-            </g>
-            <!-- Pot handles -->
-            <path d="M56 106h-10a6 6 0 0 1 0-12h10" stroke="#4c3d34" stroke-width="5" stroke-linecap="round"/>
-            <path d="M204 106h10a6 6 0 0 0 0-12h-10" stroke="#4c3d34" stroke-width="5" stroke-linecap="round"/>
-            <!-- Soup pot body -->
-            <rect x="60" y="88" width="140" height="62" rx="18" fill="#b84423" stroke="#852e16" stroke-width="2.5"/>
-            <ellipse cx="130" cy="88" rx="70" ry="12" fill="#8f3018" stroke="#6f220f" stroke-width="2.5"/>
-            <!-- Chili surface -->
-            <ellipse cx="130" cy="89" rx="60" ry="8" fill="#d2522e"/>
-            <circle cx="106" cy="89" r="4" fill="#6f201d"/>
-            <circle cx="144" cy="90" r="3.5" fill="#f3e6cf"/>
-            <rect x="62" y="106" width="136" height="6" rx="3" fill="#c95d3c" opacity="0.5"/>
-          </svg>
+          <img src="grandma-pats-chili-soup-step-2.jpg" alt="Adding beans, tomatoes, and spices to the red Dutch oven" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
         `,
         simmer: `
-          <svg viewBox="0 0 260 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Gentle bubbles rising -->
-            <circle class="anim-bubble-1" cx="102" cy="76" r="5" fill="#fffdf9" fill-opacity="0.7" stroke="#b84423" stroke-width="1.8"/>
-            <circle class="anim-bubble-2" cx="132" cy="70" r="7" fill="#fffdf9" fill-opacity="0.7" stroke="#b84423" stroke-width="1.8"/>
-            <circle class="anim-bubble-3" cx="160" cy="77" r="4.5" fill="#fffdf9" fill-opacity="0.7" stroke="#b84423" stroke-width="1.8"/>
-            <!-- Pot handles -->
-            <path d="M56 100h-10a6 6 0 0 1 0-12h10" stroke="#4c3d34" stroke-width="5" stroke-linecap="round"/>
-            <path d="M204 100h10a6 6 0 0 0 0-12h-10" stroke="#4c3d34" stroke-width="5" stroke-linecap="round"/>
-            <!-- Soup pot body -->
-            <rect x="60" y="82" width="140" height="58" rx="18" fill="#a83d1f" stroke="#782913" stroke-width="2.5"/>
-            <ellipse cx="130" cy="82" rx="70" ry="12" fill="#822c15" stroke="#63200d" stroke-width="2.5"/>
-            <!-- Simmering chili surface -->
-            <ellipse cx="130" cy="83" rx="60" ry="8" fill="#cb4b27"/>
-            <ellipse cx="114" cy="83" rx="12" ry="3" fill="#e5714c" opacity="0.55"/>
-            <!-- Low steady flames -->
-            <g class="anim-flame">
-              <path d="M98 158c0-9 6-14 6-14s6 5 6 14a6 6 0 1 1-12 0z" fill="#e08b26"/>
-              <path d="M124 158c0-11 7-17 7-17s7 6 7 17a7 7 0 1 1-14 0z" fill="#d94e28"/>
-              <path d="M152 158c0-9 6-14 6-14s6 5 6 14a6 6 0 1 1-12 0z" fill="#e08b26"/>
-            </g>
-          </svg>
+          <img src="grandma-pats-chili-soup-step-3.jpg" alt="Simmering chili and ladling from the red Dutch oven" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
         `,
         serve: `
-          <svg viewBox="0 0 260 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Rising steam ribbons -->
-            <path class="anim-steam-1" d="M104 82c-8-14 8-22 2-36" stroke="#b99c84" stroke-width="3.2" stroke-linecap="round"/>
-            <path class="anim-steam-2" d="M130 78c8-15-8-24-2-38" stroke="#b84423" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/>
-            <path class="anim-steam-3" d="M156 82c-7-13 8-22 1-35" stroke="#b99c84" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- Warm ceramic bowl -->
-            <path d="M58 96h144c0 34-28 54-72 54s-72-20-72-54z" fill="#fffdf9" stroke="#c8b39e" stroke-width="3"/>
-            <path d="M76 118c10 14 28 22 54 22" stroke="#f0e4d6" stroke-width="5" stroke-linecap="round"/>
-            <!-- Foot ring -->
-            <rect x="104" y="146" width="52" height="8" rx="4" fill="#e3d3c1"/>
-            <!-- Rich chili top -->
-            <ellipse cx="130" cy="96" rx="72" ry="15" fill="#fffdf9" stroke="#c8b39e" stroke-width="3"/>
-            <ellipse cx="130" cy="96" rx="64" ry="11" fill="#b84423"/>
-            <circle cx="110" cy="96" r="4.5" fill="#7e2824"/>
-            <circle cx="138" cy="98" r="4" fill="#7e2824"/>
-            <circle cx="124" cy="93" r="3.5" fill="#e58c3c"/>
-            <circle cx="148" cy="94" r="3" fill="#7aa062"/>
-            <!-- Sparkles -->
-            <g class="anim-sparkle-1" fill="#c98a2c">
-              <path d="M48 74l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z"/>
-            </g>
-            <g class="anim-sparkle-2" fill="#b84423">
-              <path d="M212 66l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
-            </g>
-          </svg>
+          <img src="grandma-pats-chili-soup-walkthrough.jpg" alt="Serving Grandma Pat's Chili Soup" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
         `
       };
 
