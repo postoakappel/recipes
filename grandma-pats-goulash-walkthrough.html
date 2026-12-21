@@ -10,7 +10,7 @@
     :root {
       --bg: #f6efe6;
       --bg-accent: #efe4d5;
-      --card: #fffdf9;
+      --card: #F1EFE8;
       --card-soft: #faf4ec;
       --ink: #2c2019;
       --ink-muted: #6e5a4e;
@@ -70,20 +70,38 @@
     .progress-fill { height: 100%; width: 16.67%; background: linear-gradient(90deg, var(--gold), var(--chili)); border-radius: 999px; transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
     .stage { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 18px 22px 12px; touch-action: pan-y; }
     .step-view { flex: 1; display: flex; flex-direction: column; will-change: transform, opacity; }
-    .slide-in-right { animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .slide-in-left { animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .fade-in { animation: fadeIn 0.28s ease both; }
-    @keyframes slideInRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-in-right { }
+    .slide-in-left { }
+    .fade-in { } to { opacity: 1; transform: translateX(0); } } to { opacity: 1; transform: translateX(0); } } to { opacity: 1; transform: translateY(0); } }
     .visual-box {
-      background: linear-gradient(180deg, #fbf4ea 0%, #f5eadc 100%);
-      border: 1px solid var(--border); border-radius: var(--radius-md);
-      height: 176px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px; position: relative; overflow: hidden; flex-shrink: 0;
+      background: #F1EFE8;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .visual-box.compact { height: 112px; margin-bottom: 14px; }
-    .visual-box svg { width: 100%; height: 100%; max-width: 260px; }
+    .visual-box.compact {
+      margin-bottom: 14px;
+    }
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
+    }
     .step-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); margin-bottom: 4px; }
     .step-title { font-family: var(--font-serif); font-size: clamp(1.42rem, 4vw, 1.85rem); font-weight: 700; line-height: 1.18; color: var(--ink); margin: 0 0 10px; }
     .step-lead { font-size: 1.02rem; color: var(--ink-muted); margin: 0 0 16px; }
@@ -160,42 +178,15 @@
     }
     .dot.active { width: 22px; background: var(--chili); }
     .dot:hover:not(.active) { background: #bfa78e; }
-    .closed-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; animation: fadeIn 0.3s ease both; }
+    .closed-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; }
     .closed-icon { width: 78px; height: 78px; border-radius: 999px; background: var(--chili-soft); color: var(--chili); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
     .closed-title { font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 8px; color: var(--ink); }
     .closed-text { color: var(--ink-muted); font-size: 0.96rem; max-width: 340px; margin: 0 0 26px; }
     .closed-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px; }
     .closed-actions .nav-btn { width: 100%; }
-    .hint-bar { text-align: center; font-size: 0.78rem; color: var(--ink-subtle); user-select: none; }
-    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-    @keyframes steamRise { 0% { opacity: 0; transform: translateY(8px) scaleX(0.95); } 35% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-22px) scaleX(1.08); } }
-    @keyframes chopMotion { 0%, 100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-7deg) translateY(-6px); } 55% { transform: rotate(2deg) translateY(4px); } 70% { transform: rotate(0deg) translateY(0); } }
-    @keyframes sizzleDot { 0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.9); } 50% { opacity: 1; transform: translateY(-5px) scale(1.25); } }
-    @keyframes dropBean { 0% { opacity: 0; transform: translateY(-26px) rotate(-18deg); } 35% { opacity: 1; } 75% { opacity: 1; transform: translateY(14px) rotate(12deg); } 100% { opacity: 0; transform: translateY(22px) rotate(18deg); } }
-    @keyframes stirSpoon { 0%, 100% { transform: translateX(-6px) rotate(-6deg); } 50% { transform: translateX(8px) rotate(7deg); } }
-    @keyframes bubblePop { 0% { opacity: 0; transform: translateY(6px) scale(0.4); } 45% { opacity: 0.9; transform: translateY(-4px) scale(1); } 85% { opacity: 0.85; transform: translateY(-14px) scale(1.15); } 100% { opacity: 0; transform: translateY(-18px) scale(1.3); } }
-    @keyframes flameGlow { 0%, 100% { transform: scaleY(1); opacity: 0.85; } 50% { transform: scaleY(1.18); opacity: 1; } }
-    @keyframes sparkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
-    .anim-float { animation: floatSoft 3.4s ease-in-out infinite; transform-origin: center; }
-    .anim-chop { animation: chopMotion 2.4s ease-in-out infinite; transform-origin: 170px 72px; }
-    .anim-steam-1 { animation: steamRise 2.6s ease-out infinite; }
-    .anim-steam-2 { animation: steamRise 2.6s ease-out 0.8s infinite; }
-    .anim-steam-3 { animation: steamRise 2.6s ease-out 1.5s infinite; }
-    .anim-sizzle-1 { animation: sizzleDot 1.3s ease-in-out infinite; }
-    .anim-sizzle-2 { animation: sizzleDot 1.5s ease-in-out 0.4s infinite; }
-    .anim-sizzle-3 { animation: sizzleDot 1.2s ease-in-out 0.8s infinite; }
-    .anim-drop-1 { animation: dropBean 2.2s ease-in infinite; }
-    .anim-drop-2 { animation: dropBean 2.2s ease-in 0.7s infinite; }
-    .anim-drop-3 { animation: dropBean 2.2s ease-in 1.4s infinite; }
-    .anim-stir { animation: stirSpoon 2.8s ease-in-out infinite; transform-origin: 150px 58px; }
-    .anim-bubble-1 { animation: bubblePop 2.0s ease-in-out infinite; }
-    .anim-bubble-2 { animation: bubblePop 2.3s ease-in-out 0.6s infinite; }
-    .anim-bubble-3 { animation: bubblePop 1.9s ease-in-out 1.2s infinite; }
-    .anim-flame { animation: flameGlow 1.1s ease-in-out infinite; transform-origin: center bottom; }
-    .anim-sparkle-1 { animation: sparkle 2.4s ease-in-out infinite; }
-    .anim-sparkle-2 { animation: sparkle 2.8s ease-in-out 0.9s infinite; }
+    .hint-bar { text-align: center; font-size: 0.78rem; color: var(--ink-subtle); user-select: none; } 50% { transform: translateY(-5px); } } 35% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-22px) scaleX(1.08); } } 30% { transform: rotate(-7deg) translateY(-6px); } 55% { transform: rotate(2deg) translateY(4px); } 70% { transform: rotate(0deg) translateY(0); } } 50% { opacity: 1; transform: translateY(-5px) scale(1.25); } } 35% { opacity: 1; } 75% { opacity: 1; transform: translateY(14px) rotate(12deg); } 100% { opacity: 0; transform: translateY(22px) rotate(18deg); } } 50% { transform: translateX(8px) rotate(7deg); } } 45% { opacity: 0.9; transform: translateY(-4px) scale(1); } 85% { opacity: 0.85; transform: translateY(-14px) scale(1.15); } 100% { opacity: 0; transform: translateY(-18px) scale(1.3); } } 50% { transform: scaleY(1.18); opacity: 1; } } 50% { opacity: 1; transform: scale(1.15); } }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
     @media (max-width: 480px) {
       body { padding: 10px; align-items: stretch; }
@@ -203,8 +194,7 @@
       .topbar { padding: 14px 16px 12px; }
       .progress-wrap { padding: 0 16px; }
       .stage { padding: 14px 16px 10px; }
-      .visual-box { height: 152px; }
-      .visual-box.compact { height: 96px; }
+      
       .footer { padding: 12px 16px 16px; }
       .nav-btn { min-width: 78px; height: 50px; padding: 0 12px; font-size: 0.9rem; }
       .nav-label { display: none; }
@@ -259,8 +249,7 @@
   <script>
     (function () {
       const INGREDIENTS = [{"id": "beef", "name": "Ground beef, browned and drained", "standard": "1 lb.", "metric": "454g", "oz": "16.0 oz"}, {"id": "onion", "name": "Onion", "standard": "½ cup", "metric": "~75–80g", "oz": "~2.6–2.8 oz"}, {"id": "water", "name": "Water", "standard": "2 cups", "metric": "~473g", "oz": "16.0 fl oz"}, {"id": "tomatoes", "name": "Tomatoes", "standard": "1 qt.", "metric": "~946g", "oz": "32.0 fl oz"}, {"id": "heinz", "name": "Heinz 57 sauce", "standard": "¼ cup", "metric": "~60g", "oz": "~2.1 oz"}, {"id": "sugar", "name": "Sugar", "standard": "1 T.", "metric": "~12.5g", "oz": "~0.4 oz"}, {"id": "mac", "name": "Macaroni", "standard": "1 cup", "metric": "~100–115g", "oz": "~3.5–4.0 oz"}, {"id": "sp", "name": "Salt & pepper", "standard": "To taste", "metric": "—", "oz": "—"}];
-      const SVGS = {"serve": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <path class=\"anim-steam-1\" d=\"M104 82c-8-14 8-22 2-36\" stroke=\"#b99c84\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-2\" d=\"M130 78c8-15-8-24-2-38\" stroke=\"#b84423\" stroke-opacity=\"0.5\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-3\" d=\"M156 82c-7-13 8-22 1-35\" stroke=\"#b99c84\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n        <path d=\"M58 96h144c0 34-28 54-72 54s-72-20-72-54z\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <path d=\"M76 118c10 14 28 22 54 22\" stroke=\"#f0e4d6\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"104\" y=\"146\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#e3d3c1\"/>\n        <ellipse cx=\"130\" cy=\"96\" rx=\"72\" ry=\"15\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"96\" rx=\"64\" ry=\"11\" fill=\"#b84423\"/>\n        <circle cx=\"110\" cy=\"96\" r=\"4.5\" fill=\"#7e2824\"/>\n        <circle cx=\"138\" cy=\"98\" r=\"4\" fill=\"#e58c3c\"/>\n        <circle cx=\"148\" cy=\"94\" r=\"3\" fill=\"#7aa062\"/>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\"><path d=\"M48 74l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/></g>\n        <g class=\"anim-sparkle-2\" fill=\"#b84423\"><path d=\"M212 66l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/></g>\n      </svg>", "simmer": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <circle class=\"anim-bubble-1\" cx=\"102\" cy=\"76\" r=\"5\" fill=\"#fffdf9\" fill-opacity=\"0.7\" stroke=\"#b84423\" stroke-width=\"1.8\"/>\n        <circle class=\"anim-bubble-2\" cx=\"132\" cy=\"70\" r=\"7\" fill=\"#fffdf9\" fill-opacity=\"0.7\" stroke=\"#b84423\" stroke-width=\"1.8\"/>\n        <circle class=\"anim-bubble-3\" cx=\"160\" cy=\"77\" r=\"4.5\" fill=\"#fffdf9\" fill-opacity=\"0.7\" stroke=\"#b84423\" stroke-width=\"1.8\"/>\n        <path d=\"M56 100h-10a6 6 0 0 1 0-12h10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <path d=\"M204 100h10a6 6 0 0 0 0-12h-10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"60\" y=\"82\" width=\"140\" height=\"58\" rx=\"18\" fill=\"#a83d1f\" stroke=\"#782913\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"82\" rx=\"70\" ry=\"12\" fill=\"#822c15\" stroke=\"#63200d\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"83\" rx=\"60\" ry=\"8\" fill=\"#cb4b27\"/>\n        <ellipse cx=\"114\" cy=\"83\" rx=\"12\" ry=\"3\" fill=\"#e5714c\" opacity=\"0.55\"/>\n        <g class=\"anim-flame\">\n          <path d=\"M98 158c0-9 6-14 6-14s6 5 6 14a6 6 0 1 1-12 0z\" fill=\"#e08b26\"/>\n          <path d=\"M124 158c0-11 7-17 7-17s7 6 7 17a7 7 0 1 1-14 0z\" fill=\"#d94e28\"/>\n          <path d=\"M152 158c0-9 6-14 6-14s6 5 6 14a6 6 0 1 1-12 0z\" fill=\"#e08b26\"/>\n        </g>\n      </svg>", "brown": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <path class=\"anim-steam-1\" d=\"M88 86c-6-10 8-18 2-28\" stroke=\"#b99c84\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-2\" d=\"M122 82c6-12-8-20-2-32\" stroke=\"#b84423\" stroke-opacity=\"0.55\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-3\" d=\"M154 86c-5-9 7-17 1-27\" stroke=\"#b99c84\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <path d=\"M174 114l48-18\" stroke=\"#3a322d\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n        <path d=\"M176 113l44-16\" stroke=\"#544943\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <path d=\"M46 106h136l-10 26a18 18 0 0 1-17 12H73a18 18 0 0 1-17-12l-10-26z\" fill=\"#3b322d\" stroke=\"#241e1a\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"114\" cy=\"106\" rx=\"68\" ry=\"13\" fill=\"#524640\" stroke=\"#241e1a\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"114\" cy=\"106\" rx=\"56\" ry=\"8\" fill=\"#8b4d32\"/>\n        <circle cx=\"88\" cy=\"105\" r=\"5\" fill=\"#6f3a24\"/>\n        <circle cx=\"104\" cy=\"107\" r=\"4.5\" fill=\"#a85f3f\"/>\n        <circle cx=\"122\" cy=\"104\" r=\"5.5\" fill=\"#6f3a24\"/>\n        <circle cx=\"139\" cy=\"106\" r=\"4.5\" fill=\"#a85f3f\"/>\n        <rect x=\"95\" y=\"102\" width=\"7\" height=\"5\" rx=\"2\" fill=\"#f3e6cf\"/>\n        <rect x=\"114\" y=\"106\" width=\"6\" height=\"5\" rx=\"2\" fill=\"#7aa062\"/>\n        <rect x=\"129\" y=\"102\" width=\"6\" height=\"5\" rx=\"2\" fill=\"#d44d2d\"/>\n        <circle class=\"anim-sizzle-1\" cx=\"98\" cy=\"92\" r=\"3\" fill=\"#c98a2c\"/>\n        <circle class=\"anim-sizzle-2\" cx=\"132\" cy=\"90\" r=\"2.8\" fill=\"#b84423\"/>\n        <circle class=\"anim-sizzle-3\" cx=\"114\" cy=\"86\" r=\"2.4\" fill=\"#c98a2c\"/>\n        <line x1=\"78\" y1=\"154\" x2=\"150\" y2=\"154\" stroke=\"#b84423\" stroke-opacity=\"0.45\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      </svg>", "overview": "<svg viewBox=\"0 0 260 120\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"68\" y=\"20\" width=\"124\" height=\"82\" rx=\"14\" fill=\"#fffdf9\" stroke=\"#d8c3ad\" stroke-width=\"2.5\"/>\n        <rect x=\"68\" y=\"20\" width=\"124\" height=\"20\" rx=\"10\" fill=\"#b84423\"/>\n        <rect x=\"68\" y=\"30\" width=\"124\" height=\"10\" fill=\"#b84423\"/>\n        <circle cx=\"84\" cy=\"30\" r=\"3\" fill=\"#f9ebe4\"/>\n        <circle cx=\"96\" cy=\"30\" r=\"3\" fill=\"#f9ebe4\"/>\n        <line x1=\"86\" y1=\"56\" x2=\"146\" y2=\"56\" stroke=\"#c9b49f\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"86\" y1=\"70\" x2=\"170\" y2=\"70\" stroke=\"#e2d3c2\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"86\" y1=\"84\" x2=\"158\" y2=\"84\" stroke=\"#e2d3c2\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <g class=\"anim-float\">\n          <circle cx=\"176\" cy=\"84\" r=\"14\" fill=\"#586f4f\"/>\n          <path d=\"M170 84l4 4 8-9\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        </g>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\">\n          <path d=\"M44 42l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/>\n        </g>\n        <g class=\"anim-sparkle-2\" fill=\"#b84423\">\n          <path d=\"M218 28l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/>\n        </g>\n      </svg>", "combine": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <g class=\"anim-drop-1\"><circle cx=\"96\" cy=\"52\" r=\"8\" fill=\"#cf4327\" stroke=\"#962b16\" stroke-width=\"2\"/></g>\n        <g class=\"anim-drop-2\"><ellipse cx=\"124\" cy=\"48\" rx=\"9\" ry=\"5.5\" fill=\"#c98a2c\" stroke=\"#8a5a18\" stroke-width=\"1.8\"/></g>\n        <g class=\"anim-drop-3\"><circle cx=\"152\" cy=\"52\" r=\"5\" fill=\"#7aa062\"/></g>\n        <g class=\"anim-stir\">\n          <line x1=\"152\" y1=\"30\" x2=\"132\" y2=\"96\" stroke=\"#b88454\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n          <line x1=\"152\" y1=\"30\" x2=\"132\" y2=\"96\" stroke=\"#d4a373\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </g>\n        <path d=\"M56 106h-10a6 6 0 0 1 0-12h10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <path d=\"M204 106h10a6 6 0 0 0 0-12h-10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"60\" y=\"88\" width=\"140\" height=\"62\" rx=\"18\" fill=\"#b84423\" stroke=\"#852e16\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"88\" rx=\"70\" ry=\"12\" fill=\"#8f3018\" stroke=\"#6f220f\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"89\" rx=\"60\" ry=\"8\" fill=\"#d2522e\"/>\n        <rect x=\"62\" y=\"106\" width=\"136\" height=\"6\" rx=\"3\" fill=\"#c95d3c\" opacity=\"0.5\"/>\n      </svg>", "prep": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"34\" y=\"106\" width=\"192\" height=\"32\" rx=\"10\" fill=\"#d9b38c\" stroke=\"#a67c52\" stroke-width=\"2.5\"/>\n        <rect x=\"46\" y=\"114\" width=\"168\" height=\"6\" rx=\"3\" fill=\"#e6c8a8\"/>\n        <circle cx=\"206\" cy=\"122\" r=\"5\" fill=\"#f5eadc\"/>\n        <g>\n          <path d=\"M84 68c0 16-24 22-24 38h48c0-16-24-22-24-38z\" fill=\"#f4e6d0\" stroke=\"#a98055\" stroke-width=\"2.4\"/>\n          <ellipse cx=\"84\" cy=\"96\" rx=\"22\" ry=\"12\" fill=\"#ead4b2\" stroke=\"#a98055\" stroke-width=\"2.2\"/>\n          <path d=\"M84 68c-2-8-6-12-8-14M84 68c2-8 6-11 9-12\" stroke=\"#8f6a43\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n        </g>\n        <g transform=\"rotate(-12 128 96)\">\n          <rect x=\"108\" y=\"88\" width=\"46\" height=\"12\" rx=\"6\" fill=\"#7aa062\" stroke=\"#4f6d3d\" stroke-width=\"2\"/>\n          <line x1=\"116\" y1=\"92\" x2=\"146\" y2=\"92\" stroke=\"#9ec085\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n        </g>\n        <g>\n          <rect x=\"148\" y=\"76\" width=\"38\" height=\"32\" rx=\"12\" fill=\"#c94b2d\" stroke=\"#8f2f19\" stroke-width=\"2.2\"/>\n          <path d=\"M167 76c0-7 5-11 9-11\" stroke=\"#4f6d3d\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </g>\n        <g class=\"anim-chop\">\n          <path d=\"M108 58l66 14-8 18c-24 0-48-10-58-32z\" fill=\"#e6ecf0\" stroke=\"#6c7b87\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n          <rect x=\"171\" y=\"64\" width=\"46\" height=\"14\" rx=\"6\" transform=\"rotate(12 171 64)\" fill=\"#5a3b29\" stroke=\"#3c2619\" stroke-width=\"2\"/>\n        </g>\n      </svg>"};
-      const STEPS = [{"id": "overview", "badge": "Overview", "nextLabel": "Start", "type": "overview"}, {"id": "prep", "badge": "Step 1 of 5", "kicker": "Step 1 • Prep", "title": "Prep onion & celery", "lead": "Chop ½ cup onion and a little celery to taste.", "svgKey": "prep", "nextLabel": "Next", "chips": [{"label": "½ c. onion", "optional": false}, {"label": "A little celery", "optional": true}], "note": "Directions mention adding “a little celery” when browning, even though it isn’t listed in the ingredients table.", "noteType": "sage"}, {"id": "brown", "badge": "Step 2 of 5", "kicker": "Step 2 • Brown", "title": "Brown hamburger & aromatics", "lead": "Brown 1 lb. ground beef with the onion and a little celery, then drain.", "svgKey": "brown", "nextLabel": "Next"}, {"id": "combine", "badge": "Step 3 of 5", "kicker": "Step 3 • Combine", "title": "Add remaining ingredients", "lead": "Stir in water, tomatoes, Heinz 57 sauce, sugar, macaroni, and salt & pepper to taste.", "svgKey": "combine", "nextLabel": "Next", "chips": [{"label": "2 c. water", "optional": false}, {"label": "1 qt. tomatoes", "optional": false}, {"label": "¼ c. Heinz 57", "optional": false}, {"label": "1 T. sugar", "optional": false}, {"label": "1 c. macaroni", "optional": false}]}, {"id": "simmer", "badge": "Step 4 of 5", "kicker": "Step 4 • Simmer", "title": "Boil & simmer until tender", "lead": "Bring to a boil, then simmer until the macaroni is done.", "svgKey": "simmer", "nextLabel": "Next", "original": "Original recipe: “Brown hamburger with onion and a little celery. Add remaining ingredients. Bring to boil and simmer until macaroni is done.”"}, {"id": "serve", "badge": "Step 5 of 5", "kicker": "Step 5 • Serve", "title": "Ready to serve", "lead": "Ladle Grandma Pat’s Goulash into warm bowls and enjoy!", "svgKey": "serve", "nextLabel": "Done"}];
+      const STEPS = [{"id": "overview", "badge": "Overview", "nextLabel": "Start", "type": "overview"}, {"id": "prep", "badge": "Step 1 of 5", "kicker": "Step 1 • Prep", "title": "Prep onion & celery", "lead": "Chop ½ cup onion and a little celery to taste.", "svgKey": "prep", "nextLabel": "Next", "chips": [{"label": "½ c. onion", "optional": false}, {"label": "A little celery", "optional": true}], "note": "Directions mention adding “a little celery” when browning, even though it isn’t listed in the ingredients table.", "noteType": "sage", "img": "grandma-pats-goulash-step-1.jpg", "imgAlt": "Diced white onion and sliced celery stalks with leaves beside a chef's knife on a wooden cutting board"}, {"id": "brown", "badge": "Step 2 of 5", "kicker": "Step 2 • Brown", "title": "Brown hamburger & aromatics", "lead": "Brown 1 lb. ground beef with the onion and a little celery, then drain.", "svgKey": "brown", "nextLabel": "Next", "img": "grandma-pats-goulash-step-2.jpg", "imgAlt": "Browned ground beef with diced onion and sliced celery stirred with a wooden spoon in a dark Dutch oven pot"}, {"id": "combine", "badge": "Step 3 of 5", "kicker": "Step 3 • Combine", "title": "Add remaining ingredients", "lead": "Stir in water, tomatoes, Heinz 57 sauce, sugar, macaroni, and salt & pepper to taste.", "svgKey": "combine", "nextLabel": "Next", "chips": [{"label": "2 c. water", "optional": false}, {"label": "1 qt. tomatoes", "optional": false}, {"label": "¼ c. Heinz 57", "optional": false}, {"label": "1 T. sugar", "optional": false}, {"label": "1 c. macaroni", "optional": false}], "img": "grandma-pats-goulash-walkthrough.jpg", "imgAlt": "Grandma Pat’s Goulash"}, {"id": "simmer", "badge": "Step 4 of 5", "kicker": "Step 4 • Simmer", "title": "Boil & simmer until tender", "lead": "Bring to a boil, then simmer until the macaroni is done.", "svgKey": "simmer", "nextLabel": "Next", "original": "Original recipe: “Brown hamburger with onion and a little celery. Add remaining ingredients. Bring to boil and simmer until macaroni is done.”", "img": "grandma-pats-goulash-walkthrough.jpg", "imgAlt": "Grandma Pat’s Goulash"}, {"id": "serve", "badge": "Step 5 of 5", "kicker": "Step 5 • Serve", "title": "Ready to serve", "lead": "Ladle Grandma Pat’s Goulash into warm bowls and enjoy!", "svgKey": "serve", "nextLabel": "Done", "img": "grandma-pats-goulash-walkthrough.jpg", "imgAlt": "Grandma Pat’s Goulash"}];
       const RECIPE_TITLE = "Grandma Pat\u2019s Goulash";
       const OVERVIEW_KICKER = "Ingredients \u2022 Cookbook Page 24";
       const OVERVIEW_NOTE = "<strong>Celery note:</strong> Directions mention adding \u201ca little celery\u201d when browning the hamburger and onion, though celery is not listed in the ingredients list.";
@@ -319,7 +308,7 @@
         }).join("");
 
         return `
-          <div class="visual-box compact">${SVGS.overview}</div>
+          <div class="visual-box compact"><img src="grandma-pats-goulash-walkthrough.jpg" alt="Grandma Pat’s Goulash" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
           <div class="step-kicker">${OVERVIEW_KICKER}</div>
           <h1 class="step-title">${RECIPE_TITLE}</h1>
           <div class="ing-header">
@@ -350,7 +339,7 @@
           : "";
 
         return `
-          <div class="visual-box">${SVGS[step.svgKey] || SVGS.overview}</div>
+          <div class="visual-box"><img src="${step.img}" alt="${step.imgAlt}" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
           <div class="step-kicker">${step.kicker}</div>
           <h1 class="step-title">${step.title}</h1>
           <p class="step-lead">${step.lead}</p>
