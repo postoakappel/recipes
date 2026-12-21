@@ -1,34 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recipes</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Walkthroughs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #1f2937; }
-    h1 { font-size: 1.75rem; margin-bottom: 1rem; }
-    ul { padding-left: 1.25rem; }
-    li { margin: 0.5rem 0; }
-    a { color: #0b57d0; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --bg: #faf9f6; --surface: #ffffff; --text: #1f2328; --muted: #5c636a;
+      --border: #e5e1d8; --accent: #2c5234; --accent-soft: #e6efe8; --chip-bg: #f1efe9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 0.75rem; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.85rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .controls {
+      position: sticky; top: 0; z-index: 10; background: var(--bg);
+      border-bottom: 1px solid var(--border); padding: 0.85rem 1rem;
+    }
+    .controls-inner { max-width: 960px; margin: 0 auto; }
+    #search {
+      width: 100%; padding: 0.65rem 0.9rem; font-size: 1rem;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); color: var(--text);
+    }
+    #search:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.85rem; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .count { opacity: 0.75; font-size: 0.78rem; margin-left: 0.2rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .group h2 {
+      font-size: 1.15rem; margin: 1.5rem 0 0.65rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.3rem;
+      display: flex; align-items: baseline; gap: 0.45rem;
+    }
+    .group:first-child h2 { margin-top: 0.25rem; }
+    .group-count { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.65rem;
+    }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.85rem 0.95rem; text-decoration: none; color: inherit;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-title { font-weight: 600; font-size: 0.98rem; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .chip {
+      font-size: 0.72rem; color: var(--muted); background: var(--chip-bg);
+      border-radius: 999px; padding: 0.12rem 0.5rem;
+    }
+    .chip-accent { color: var(--accent); background: var(--accent-soft); }
+    .hidden { display: none !important; }
+    #empty { display: none; color: var(--muted); padding: 2rem 0; text-align: center; }
   </style>
 </head>
 <body>
-  <h1>Recipe Walkthroughs</h1>
-  <ul>
-      <li><a href="./bakery-style-chocolate-chip-cookies-walkthrough.html">Bakery Style Chocolate Chip Cookies</a></li>
-      <li><a href="./creamy-garlic-chicken-parmesan-pasta-walkthrough.html">Creamy Garlic Chicken Parmesan Pasta</a></li>
-      <li><a href="./grandma-pats-chili-soup-walkthrough.html">Grandma Pat's Chili Soup</a></li>
-      <li><a href="./grandma-pats-goulash-walkthrough.html">Grandma Pat’s Goulash</a></li>
-      <li><a href="./grandma-pats-rhubarb-crumble-walkthrough.html">Grandma Pat’s Rhubarb Crumble</a></li>
-      <li><a href="./high-protein-broccoli-cheddar-soup-walkthrough.html">High Protein Broccoli Cheddar Soup</a></li>
-      <li><a href="./high-protein-pad-see-ew-walkthrough.html">High Protein Pad See Ew</a></li>
-      <li><a href="./high-protein-cheesecake-walkthrough.html">High-Protein Cheesecake</a></li>
-      <li><a href="./la-farm-white-chocolate-mini-baguettes-walkthrough.html">La Farm White Chocolate Mini-Baguettes</a></li>
-      <li><a href="./lemon-protein-pancakes-walkthrough.html">Lemon Protein Pancakes</a></li>
-      <li><a href="./protein-cinnamon-roll-walkthrough.html">Protein Cinnamon Roll</a></li>
-      <li><a href="./protein-ranch-dressing-walkthrough.html">Protein Ranch Dressing</a></li>
-      <li><a href="./tuscan-beef-gnocchi-walkthrough.html">Tuscan Beef &amp; Gnocchi</a></li>
-  </ul>
+  <header>
+    <h1>Recipe Walkthroughs</h1>
+    <p class="subtitle">Search by dish, category, or ingredient</p>
+  </header>
+  <div class="controls">
+    <div class="controls-inner">
+      <input id="search" type="search" placeholder="Search by dish, category, or ingredient" aria-label="Search">
+      <div class="pills" role="group" aria-label="Filter by category">
+      <button type="button" class="pill active" data-filter="All">All <span class="count">13</span></button>
+      <button type="button" class="pill" data-filter="Soup / Entrée">Soup / Entrée <span class="count">2</span></button>
+      <button type="button" class="pill" data-filter="Pasta / Entrée">Pasta / Entrée <span class="count">3</span></button>
+      <button type="button" class="pill" data-filter="Noodles / Entrée">Noodles / Entrée <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="Breakfast / Pancakes">Breakfast / Pancakes <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="Bread / Baking">Bread / Baking <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="Dessert / Baking">Dessert / Baking <span class="count">4</span></button>
+      <button type="button" class="pill" data-filter="Sauce / Dressing">Sauce / Dressing <span class="count">1</span></button>
+      </div>
+    </div>
+  </div>
+  <main>
+    <section class="group" data-group="Soup / Entrée">
+      <h2>Soup / Entrée <span class="group-count">2</span></h2>
+      <div class="grid">
+      <a class="card" href="grandma-pats-chili-soup-walkthrough.html" data-category="Soup / Entrée" data-search="grandma pat&#39;s chili soup soup / entrée grandma pat grandma pat, soup, entrée, chili, beef, kidney beans, family recipe"><span class="card-title">Grandma Pat&#39;s Chili Soup</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip">Grandma Pat</span><span class="chip">soup</span><span class="chip">entrée</span></div></a>
+      <a class="card" href="high-protein-broccoli-cheddar-soup-walkthrough.html" data-category="Soup / Entrée" data-search="high protein broccoli cheddar soup soup / entrée  high-protein, soup, entrée, chicken, cheddar, broccoli, firsttakehadrian"><span class="card-title">High Protein Broccoli Cheddar Soup</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">soup</span><span class="chip">entrée</span></div></a>
+      </div>
+    </section>
+    <section class="group" data-group="Pasta / Entrée">
+      <h2>Pasta / Entrée <span class="group-count">3</span></h2>
+      <div class="grid">
+      <a class="card" href="creamy-garlic-chicken-parmesan-pasta-walkthrough.html" data-category="Pasta / Entrée" data-search="creamy garlic chicken parmesan pasta pasta / entrée  pasta, entrée, chicken, parmesan, garlic, one-pan, meatlicious"><span class="card-title">Creamy Garlic Chicken Parmesan Pasta</span><div class="meta-row"><span class="chip">pasta</span><span class="chip">entrée</span><span class="chip">chicken</span></div></a>
+      <a class="card" href="grandma-pats-goulash-walkthrough.html" data-category="Pasta / Entrée" data-search="grandma pat’s goulash pasta / entrée grandma pat grandma pat, pasta, entrée, beef, macaroni, family recipe"><span class="card-title">Grandma Pat’s Goulash</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip">Grandma Pat</span><span class="chip">pasta</span><span class="chip">entrée</span></div></a>
+      <a class="card" href="tuscan-beef-gnocchi-walkthrough.html" data-category="Pasta / Entrée" data-search="tuscan beef &amp; gnocchi pasta / entrée  high-protein, pasta, entrée, beef, gnocchi, tuscan, adamwolfefitness"><span class="card-title">Tuscan Beef &amp; Gnocchi</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">pasta</span><span class="chip">entrée</span></div></a>
+      </div>
+    </section>
+    <section class="group" data-group="Noodles / Entrée">
+      <h2>Noodles / Entrée <span class="group-count">1</span></h2>
+      <div class="grid">
+      <a class="card" href="high-protein-pad-see-ew-walkthrough.html" data-category="Noodles / Entrée" data-search="high protein pad see ew noodles / entrée  high-protein, noodles, entrée, chicken, stir-fry, thai, rpl.fit"><span class="card-title">High Protein Pad See Ew</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">noodles</span><span class="chip">entrée</span></div></a>
+      </div>
+    </section>
+    <section class="group" data-group="Breakfast / Pancakes">
+      <h2>Breakfast / Pancakes <span class="group-count">1</span></h2>
+      <div class="grid">
+      <a class="card" href="lemon-protein-pancakes-walkthrough.html" data-category="Breakfast / Pancakes" data-search="lemon protein pancakes breakfast / pancakes  high-protein, breakfast, pancakes, lemon, oats, cottage cheese, firsttakehadrian"><span class="card-title">Lemon Protein Pancakes</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">breakfast</span><span class="chip">pancakes</span></div></a>
+      </div>
+    </section>
+    <section class="group" data-group="Bread / Baking">
+      <h2>Bread / Baking <span class="group-count">1</span></h2>
+      <div class="grid">
+      <a class="card" href="la-farm-white-chocolate-mini-baguettes-walkthrough.html" data-category="Bread / Baking" data-search="la farm white chocolate mini-baguettes bread / baking  la farm, kevin neveu, baking, bread, white chocolate, baguette"><span class="card-title">La Farm White Chocolate Mini-Baguettes</span><div class="meta-row"><span class="chip">La Farm</span><span class="chip">Kevin Neveu</span><span class="chip">baking</span></div></a>
+      </div>
+    </section>
+    <section class="group" data-group="Dessert / Baking">
+      <h2>Dessert / Baking <span class="group-count">4</span></h2>
+      <div class="grid">
+      <a class="card" href="bakery-style-chocolate-chip-cookies-walkthrough.html" data-category="Dessert / Baking" data-search="bakery style chocolate chip cookies dessert / baking  baking, dessert, cookies, chocolate chip, recipeincaption"><span class="card-title">Bakery Style Chocolate Chip Cookies</span><div class="meta-row"><span class="chip">baking</span><span class="chip">dessert</span><span class="chip">cookies</span></div></a>
+      <a class="card" href="grandma-pats-rhubarb-crumble-walkthrough.html" data-category="Dessert / Baking" data-search="grandma pat’s rhubarb crumble dessert / baking grandma pat grandma pat, dessert, baking, rhubarb, crumble, family recipe"><span class="card-title">Grandma Pat’s Rhubarb Crumble</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip">Grandma Pat</span><span class="chip">dessert</span><span class="chip">baking</span></div></a>
+      <a class="card" href="high-protein-cheesecake-walkthrough.html" data-category="Dessert / Baking" data-search="high-protein cheesecake dessert / baking  high-protein, dessert, baking, cheesecake, greek yogurt, firsttakehadrian"><span class="card-title">High-Protein Cheesecake</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">dessert</span><span class="chip">baking</span></div></a>
+      <a class="card" href="protein-cinnamon-roll-walkthrough.html" data-category="Dessert / Baking" data-search="protein cinnamon roll dessert / baking  high-protein, dessert, baking, cinnamon roll, greek yogurt, firsttakehadrian"><span class="card-title">Protein Cinnamon Roll</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">dessert</span><span class="chip">baking</span></div></a>
+      </div>
+    </section>
+    <section class="group" data-group="Sauce / Dressing">
+      <h2>Sauce / Dressing <span class="group-count">1</span></h2>
+      <div class="grid">
+      <a class="card" href="protein-ranch-dressing-walkthrough.html" data-category="Sauce / Dressing" data-search="protein ranch dressing sauce / dressing  high-protein, sauce, dressing, ranch, greek yogurt, fontyfitness"><span class="card-title">Protein Ranch Dressing</span><div class="meta-row"><span class="chip">high-protein</span><span class="chip">sauce</span><span class="chip">dressing</span></div></a>
+      </div>
+    </section>
+    <p id="empty">No matching entries found.</p>
+  </main>
+  <script>
+    (function() {
+      const searchEl = document.getElementById('search');
+      const pills = Array.from(document.querySelectorAll('.pill'));
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const groups = Array.from(document.querySelectorAll('.group'));
+      const emptyEl = document.getElementById('empty');
+      let activeFilter = 'All';
+
+      function applyFilters() {
+        const q = searchEl.value.trim().toLowerCase();
+        let visibleTotal = 0;
+
+        cards.forEach(function(card) {
+          const matchesCat = activeFilter === 'All' || card.dataset.category === activeFilter;
+          const matchesQuery = !q || card.dataset.search.indexOf(q) !== -1;
+          const show = matchesCat && matchesQuery;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleTotal++;
+        });
+
+        groups.forEach(function(group) {
+          const hasVisible = group.querySelector('.card:not(.hidden)') !== null;
+          group.classList.toggle('hidden', !hasVisible);
+        });
+
+        emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
+      }
+
+      searchEl.addEventListener('input', applyFilters);
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          activeFilter = pill.dataset.filter;
+          pills.forEach(function(p) { p.classList.toggle('active', p === pill); });
+          applyFilters();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
