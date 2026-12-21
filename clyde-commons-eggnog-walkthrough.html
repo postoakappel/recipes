@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clyde Common's Eggnog — Interactive Walkthrough</title>
+<style>
+  :root {
+    --bg: #1c1512;
+    --bg-soft: #261d18;
+    --card: #faf5ec;
+    --card-warm: #f3eadd;
+    --ink: #2b211a;
+    --ink-muted: #6e5a4b;
+    --gold: #c69a47;
+    --gold-light: #e7c97f;
+    --gold-deep: #9d7327;
+    --nog: #e3c9a0;
+    --nog-light: #f1e0c1;
+    --nog-shadow: #c7a675;
+    --accent: #8c5228;
+    --border: rgba(43, 33, 26, 0.12);
+    --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(198, 154, 71, 0.18), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(140, 82, 40, 0.22), transparent 45%),
+      linear-gradient(160deg, #1a1310 0%, #241a15 50%, #19120f 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* Header / Overview Card */
+  .hero {
+    background: linear-gradient(145deg, var(--card) 0%, var(--card-warm) 100%);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(198, 154, 71, 0.35);
+    display: grid;
+    grid-template-columns: 1fr 145px;
+    gap: 18px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 90% 20%, rgba(231, 201, 127, 0.22), transparent 55%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 4.8vw, 36px);
+    line-height: 1.12;
+    margin: 0 0 8px;
+    color: #211812;
+    letter-spacing: -0.01em;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(43, 33, 26, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(43, 33, 26, 0.08);
+  }
+
+  .glassware-banner {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: rgba(198, 154, 71, 0.14);
+    border: 1px solid rgba(198, 154, 71, 0.35);
+    font-size: 13px;
+    color: #3a2a18;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 700;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+  }
+
+  .hero-art {
+    width: 145px;
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(198, 154, 71, 0.22);
+    margin-top: 18px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0;
+    color: #211812;
+  }
+
+  .check-progress {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Unit Toggle */
+  .unit-toggle {
+    display: inline-flex;
+    background: #eadfce;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(43, 33, 26, 0.08);
+  }
+
+  .unit-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .unit-btn.active {
+    background: #2b211a;
+    color: #f9eed8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Ingredients Checklist */
+  .ing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .ing-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: #fffdf9;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    user-select: none;
+  }
+
+  .ing-item:hover {
+    border-color: rgba(198, 154, 71, 0.5);
+  }
+
+  .ing-item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .custom-check {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 6px;
+    border: 2px solid #b59d82;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    transition: all 0.18s ease;
+  }
+
+  .ing-item.checked {
+    background: #f5efe4;
+    border-color: rgba(43, 33, 26, 0.08);
+    opacity: 0.72;
+  }
+
+  .ing-item.checked .custom-check {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+  }
+
+  .ing-item.checked .custom-check::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+
+  .ing-text {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .ing-item.checked .ing-text {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .ing-amount {
+    font-weight: 700;
+    color: #211812;
+  }
+
+  .ing-note {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+
+  .unit-footnote {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Walkthrough Card */
+  .walkthrough-card {
+    position: relative;
+    padding: 20px 22px 22px;
+    touch-action: pan-y;
+    overflow: hidden;
+  }
+
+  .wt-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .wt-step-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    background: rgba(198, 154, 71, 0.14);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(43, 33, 26, 0.15);
+    background: #fffdf9;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+
+  .close-btn:hover {
+    background: #efe5d5;
+    transform: scale(1.05);
+  }
+
+  .stage {
+    background: radial-gradient(circle at 50% 35%, #fff9ef 0%, #efe2cc 68%, #e4d1b4 100%);
+    border-radius: 18px;
+    border: 1px solid rgba(198, 154, 71, 0.28);
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .stage.stage-dark {
+    background: radial-gradient(circle at 50% 35%, #3d2c20 0%, #241913 70%, #19110d 100%);
+    border-color: rgba(231, 201, 127, 0.35);
+  }
+
+  .stage svg {
+    width: 100%;
+    height: 100%;
+    max-width: 360px;
+    max-height: 245px;
+    display: block;
+  }
+
+  .step-content {
+    text-align: center;
+    padding: 0 8px;
+    min-height: 82px;
+  }
+
+  .step-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0 0 6px;
+    color: #211812;
+  }
+
+  .step-instruction {
+    font-size: 15.5px;
+    color: #3d2e24;
+    margin: 0 auto;
+    max-width: 520px;
+  }
+
+  .step-tip {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 6px auto 0;
+    max-width: 500px;
+    font-style: italic;
+  }
+
+  /* Controls */
+  .wt-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(43, 33, 26, 0.14);
+    background: #fffdf9;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: #2b211a;
+    color: #f9eed8;
+    border-color: #2b211a;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .nav-btn.primary {
+    background: #2b211a;
+    color: #f9eed8;
+    border-color: #2b211a;
+  }
+
+  .nav-btn.primary:hover:not(:disabled) {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .dot-btn {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: none;
+    background: rgba(43, 33, 26, 0.22);
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+
+  .dot-btn.active {
+    width: 26px;
+    background: var(--gold-deep);
+  }
+
+  .hint-row {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+
+  /* Done Mixing Card */
+  .done-card {
+    display: none;
+    text-align: center;
+    padding: 28px 22px;
+  }
+
+  .done-card.visible {
+    display: block;
+  }
+
+  .done-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    margin: 6px 0 8px;
+    color: #211812;
+  }
+
+  .done-card p {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    max-width: 440px;
+    margin: 0 auto 18px;
+  }
+
+  .reopen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 999px;
+    background: #2b211a;
+    color: #f9eed8;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+
+  .reopen-btn:hover {
+    background: var(--gold-deep);
+    transform: translateY(-1px);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: rgba(249, 238, 216, 0.65);
+    font-size: 12px;
+    margin-top: 22px;
+  }
+
+  /* SVG Animations */
+  @keyframes whiskOrbit {
+    0% { transform: translateX(-28px) rotate(-10deg); }
+    50% { transform: translateX(28px) rotate(10deg); }
+    100% { transform: translateX(-28px) rotate(-10deg); }
+  }
+  .anim-whisk {
+    transform-origin: 180px 70px;
+    animation: whiskOrbit 1.4s ease-in-out infinite;
+  }
+
+  @keyframes eggSwirl {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.96) translateY(-1.5px); }
+  }
+  .anim-egg-surface {
+    transform-origin: 180px 145px;
+    animation: eggSwirl 1.4s ease-in-out infinite;
+  }
+
+  @keyframes sugarFall {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 0.9; }
+    100% { transform: translateY(72px); opacity: 0; }
+  }
+  .sugar-dot {
+    animation: sugarFall 1.3s linear infinite;
+  }
+  .sugar-dot.d2 { animation-delay: 0.25s; }
+  .sugar-dot.d3 { animation-delay: 0.5s; }
+  .sugar-dot.d4 { animation-delay: 0.75s; }
+  .sugar-dot.d5 { animation-delay: 1.0s; }
+
+  @keyframes streamFlow {
+    0% { stroke-dashoffset: 36; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .stream-dash {
+    stroke-dasharray: 10 8;
+    animation: streamFlow 0.9s linear infinite;
+  }
+
+  @keyframes nogBlend {
+    0%, 100% { transform: translateX(-6px); opacity: 0.85; }
+    50% { transform: translateX(6px); opacity: 1; }
+  }
+  .blend-ribbon {
+    animation: nogBlend 2.4s ease-in-out infinite;
+  }
+
+  @keyframes chillFloat {
+    0% { transform: translateY(0) scale(0.9); opacity: 0.2; }
+    50% { transform: translateY(-10px) scale(1.08); opacity: 0.95; }
+    100% { transform: translateY(-22px) scale(0.85); opacity: 0.15; }
+  }
+  .chill-flake {
+    transform-origin: center;
+    animation: chillFloat 2.8s ease-in-out infinite;
+  }
+  .chill-flake.f2 { animation-delay: 0.6s; }
+  .chill-flake.f3 { animation-delay: 1.2s; }
+  .chill-flake.f4 { animation-delay: 1.8s; }
+
+  @keyframes moonPulse {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  .moon-pulse {
+    transform-origin: 272px 58px;
+    animation: moonPulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes fillGlass {
+    0% { transform: translateY(68px); }
+    55% { transform: translateY(0px); }
+    88% { transform: translateY(0px); }
+    100% { transform: translateY(68px); }
+  }
+  .anim-fill {
+    animation: fillGlass 3.6s ease-in-out infinite;
+  }
+
+  @keyframes pourStreamToggle {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    54% { opacity: 1; }
+    64% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .anim-pour {
+    animation: pourStreamToggle 3.6s ease-in-out infinite;
+  }
+
+  @keyframes nutmegDust {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 0.95; }
+    100% { transform: translate(var(--dx, 2px), 44px); opacity: 0; }
+  }
+  .nutmeg-speck {
+    animation: nutmegDust 2.1s ease-in infinite;
+  }
+  .nutmeg-speck.n2 { animation-delay: 0.3s; --dx: -4px; }
+  .nutmeg-speck.n3 { animation-delay: 0.6s; --dx: 5px; }
+  .nutmeg-speck.n4 { animation-delay: 0.9s; --dx: -2px; }
+  .nutmeg-speck.n5 { animation-delay: 1.2s; --dx: 4px; }
+  .nutmeg-speck.n6 { animation-delay: 1.5s; --dx: -5px; }
+  .nutmeg-speck.n7 { animation-delay: 1.8s; --dx: 1px; }
+
+  @keyframes bokehGlow {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.65; }
+  }
+  .bokeh {
+    animation: bokehGlow 3s ease-in-out infinite;
+  }
+  .bokeh.b2 { animation-delay: 1s; }
+  .bokeh.b3 { animation-delay: 1.9s; }
+
+  @media (max-width: 560px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 22px 18px 18px;
+    }
+    .meta-pills {
+      justify-content: center;
+    }
+    .glassware-banner {
+      justify-content: center;
+      text-align: left;
+    }
+    .hero-art {
+      width: 130px;
+      height: 158px;
+      order: -1;
+    }
+    .card {
+      padding: 18px 16px;
+    }
+    .stage {
+      height: 220px;
+    }
+    .nav-btn {
+      padding: 0 12px;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- Hero / Overview Card -->
+    <header class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Batched / Nog · Half Batch</div>
+        <h1>Clyde Common's Eggnog</h1>
+        <p class="attribution">Recipe by <strong>@jeffmorgen</strong> (posted by <strong>pour_genius_mobile_bartending</strong>)</p>
+
+        <div class="meta-pills">
+          <span class="pill">Añejo Tequila &amp; Amontillado Sherry</span>
+          <span class="pill">~10–12 small pours</span>
+          <span class="pill">Refrigerate overnight</span>
+        </div>
+
+        <div class="glassware-banner">
+          <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+            <path d="M5 3.5C6.2 9.5 7.5 13 12 13C16.5 13 17.8 9.5 19 3.5" stroke="#9d7327" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="12" cy="3.5" rx="7" ry="1.8" stroke="#c69a47" stroke-width="1.6"/>
+            <line x1="12" y1="13" x2="12" y2="25.5" stroke="#9d7327" stroke-width="1.6"/>
+            <ellipse cx="12" cy="18" rx="2.3" ry="1.2" fill="#e7c97f" stroke="#9d7327" stroke-width="1.2"/>
+            <ellipse cx="12" cy="26.5" rx="6.2" ry="1.9" stroke="#9d7327" stroke-width="1.6"/>
+          </svg>
+          <div>
+            <span class="g-label">Glassware</span>
+            Stemmed flared cordial / sherry glass — chilled, no ice
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Glassware Hero SVG -->
+      <div class="hero-art" aria-label="Clyde Common's Eggnog served in a gold-rimmed stemmed flared cordial sherry glass">
+        <svg viewBox="0 0 160 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroNog" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#cfb082"/>
+              <stop offset="30%" stop-color="#edd9b8"/>
+              <stop offset="72%" stop-color="#e3c89e"/>
+              <stop offset="100%" stop-color="#bfa070"/>
+            </linearGradient>
+            <linearGradient id="heroStem" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8b7d6b" stop-opacity="0.5"/>
+              <stop offset="40%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="75%" stop-color="#d8cdb8" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#6e5d4b" stop-opacity="0.55"/>
+            </linearGradient>
+            <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#a67927"/>
+              <stop offset="35%" stop-color="#f5d988"/>
+              <stop offset="65%" stop-color="#d4a442"/>
+              <stop offset="100%" stop-color="#8d6218"/>
+            </linearGradient>
+            <radialGradient id="footGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+              <stop offset="65%" stop-color="#dcd2c2" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#8e7a62" stop-opacity="0.4"/>
+            </radialGradient>
+          </defs>
+          <!-- Soft tabletop shadow -->
+          <ellipse cx="80" cy="178" rx="44" ry="8" fill="#5e462d" opacity="0.22"/>
+          <!-- Wide footed circular base -->
+          <ellipse cx="80" cy="173" rx="39" ry="9.5" fill="url(#footGrad)" stroke="#a3937e" stroke-width="1.2"/>
+          <ellipse cx="80" cy="171.5" rx="31" ry="6.2" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2"/>
+          <!-- Stepped baluster / knobbed stem -->
+          <path d="M68 170 C72 162, 74 155, 74.5 148 L85.5 148 C86 155, 88 162, 92 170 Z" fill="url(#heroStem)" stroke="#a89882" stroke-width="1"/>
+          <ellipse cx="80" cy="147.5" rx="8.5" ry="3.2" fill="url(#heroStem)" stroke="#9e8e78" stroke-width="1"/>
+          <path d="M72.5 147 C72 141, 70 138, 70 134.5 C70 130.5, 73 128, 74.5 126.5 L85.5 126.5 C87 128, 90 130.5, 90 134.5 C90 138, 88 141, 87.5 147 Z" fill="url(#heroStem)" stroke="#9e8e78" stroke-width="1"/>
+          <ellipse cx="80" cy="134.5" rx="10" ry="3.3" fill="#ffffff" fill-opacity="0.55" stroke="#a89882" stroke-width="0.9"/>
+          <ellipse cx="80" cy="123" rx="11.5" ry="3.5" fill="url(#heroStem)" stroke="#9e8e78" stroke-width="1"/>
+          <path d="M72 122 L73 114 L87 114 L88 122 Z" fill="url(#heroStem)" stroke="#a89882" stroke-width="0.9"/>
+          <!-- Flared tulip bowl filled with eggnog -->
+          <path d="M40 28 C44 58, 51 89, 57 104 C62 114, 70 117, 80 117 C90 117, 98 114, 103 104 C109 89, 116 58, 120 28 Z" fill="url(#heroNog)" stroke="#9e8d77" stroke-width="1.2"/>
+          <!-- Subtle glass side highlight -->
+          <path d="M48 34 C51 60, 56 84, 62 100" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+          <path d="M111 38 C108 62, 103 85, 98 100" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Creamy eggnog top ellipse -->
+          <ellipse cx="80" cy="28" rx="40" ry="9" fill="#f0dfc2" stroke="#c8ad84" stroke-width="1"/>
+          <!-- Delicate foam sheen -->
+          <ellipse cx="80" cy="28" rx="34" ry="6.2" fill="#f8ecd5" opacity="0.65"/>
+          <!-- Freshly grated nutmeg dusting -->
+          <g fill="#7c4720">
+            <circle cx="66" cy="27" r="1.2"/><circle cx="71" cy="29" r="0.9"/><circle cx="76" cy="26" r="1.1"/>
+            <circle cx="80" cy="28.5" r="1.3"/><circle cx="84" cy="25.5" r="1"/><circle cx="88" cy="29" r="1.1"/>
+            <circle cx="93" cy="27.2" r="0.9"/><circle cx="74" cy="30.5" r="0.8"/><circle cx="83" cy="30.8" r="1"/>
+            <circle cx="78" cy="25" r="0.8"/><circle cx="90" cy="26.5" r="0.7"/><circle cx="69" cy="25.8" r="0.7"/>
+          </g>
+          <!-- Delicate gold rim -->
+          <ellipse cx="80" cy="28" rx="40.3" ry="9.2" fill="none" stroke="url(#goldRim)" stroke-width="2.8"/>
+          <path d="M48 22.8 C58 19.2, 70 18.2, 80 18.2" stroke="#fff3c4" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Ingredients Checklist -->
+    <section class="card" aria-labelledby="ingredients-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="ingredients-heading">Ingredients</h2>
+          <div class="check-progress" id="checkProgress">0 of 7 checked</div>
+        </div>
+        <div class="unit-toggle" role="group" aria-label="Measurement units">
+          <button type="button" class="unit-btn active" data-unit="oz">Ounces</button>
+          <button type="button" class="unit-btn" data-unit="g">Grams</button>
+          <button type="button" class="unit-btn" data-unit="vol">Volume</button>
+        </div>
+      </div>
+
+      <ul class="ing-list" id="ingList"></ul>
+      <p class="unit-footnote" id="unitFootnote">Showing original recipe measurements in ounces (Half Batch).</p>
+    </section>
+
+    <!-- Interactive Step-by-Step Walkthrough -->
+    <section class="card walkthrough-card" id="walkthroughCard" aria-labelledby="wt-heading">
+      <div class="wt-topbar">
+        <span class="wt-step-tag" id="stepTag">Step 1 of 6</span>
+        <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough" title="Close walkthrough">&times;</button>
+      </div>
+
+      <div class="stage" id="stage" aria-live="polite"></div>
+
+      <div class="step-content">
+        <h3 class="step-title" id="stepTitle"></h3>
+        <p class="step-instruction" id="stepInstruction"></p>
+        <p class="step-tip" id="stepTip"></p>
+      </div>
+
+      <div class="wt-controls">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">&#8592; Prev</button>
+        <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
+        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">Next &#8594;</button>
+      </div>
+
+      <div class="hint-row">Use arrow keys or swipe left / right to step through</div>
+    </section>
+
+    <!-- Done Mixing Card -->
+    <section class="card done-card" id="doneCard" aria-live="polite">
+      <svg width="88" height="106" viewBox="0 0 160 195" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="80" cy="178" rx="40" ry="7" fill="#5e462d" opacity="0.18"/>
+        <ellipse cx="80" cy="173" rx="38" ry="9" fill="#ece4d6" stroke="#a3937e" stroke-width="1.3"/>
+        <path d="M69 170 C72 162, 74 155, 74.5 148 L85.5 148 C86 155, 88 162, 91 170 Z" fill="#efe9df" stroke="#a89882" stroke-width="1"/>
+        <ellipse cx="80" cy="147.5" rx="8.5" ry="3.2" fill="#efe9df" stroke="#9e8e78" stroke-width="1"/>
+        <path d="M72.5 147 C72 141, 70 138, 70 134.5 C70 130.5, 73 128, 74.5 126.5 L85.5 126.5 C87 128, 90 130.5, 90 134.5 C90 138, 88 141, 87.5 147 Z" fill="#efe9df" stroke="#9e8e78" stroke-width="1"/>
+        <ellipse cx="80" cy="123" rx="11.5" ry="3.5" fill="#efe9df" stroke="#9e8e78" stroke-width="1"/>
+        <path d="M72 122 L73 114 L87 114 L88 122 Z" fill="#efe9df" stroke="#a89882" stroke-width="0.9"/>
+        <path d="M40 28 C44 58, 51 89, 57 104 C62 114, 70 117, 80 117 C90 117, 98 114, 103 104 C109 89, 116 58, 120 28 Z" fill="#e5caa0" stroke="#9e8d77" stroke-width="1.2"/>
+        <ellipse cx="80" cy="28" rx="40" ry="9" fill="#f1e1c4" stroke="#c8ad84" stroke-width="1"/>
+        <g fill="#7c4720">
+          <circle cx="68" cy="27" r="1.2"/><circle cx="75" cy="28.5" r="1.2"/><circle cx="81" cy="26.5" r="1.3"/><circle cx="88" cy="28" r="1.1"/><circle cx="92" cy="26.5" r="1"/>
+        </g>
+        <ellipse cx="80" cy="28" rx="40.3" ry="9.2" fill="none" stroke="#c69a47" stroke-width="2.8"/>
+      </svg>
+      <h3>Done mixing</h3>
+      <p>Your Half Batch of Clyde Common's Eggnog is ready to chill overnight and pour into chilled gold-rimmed stemmed flared cordial / sherry glasses with freshly grated nutmeg.</p>
+      <button type="button" class="reopen-btn" id="reopenBtn">Reopen walkthrough</button>
+    </section>
+
+    <footer class="footer">
+      Clyde Common's Eggnog · Half Batch · Recipe by @jeffmorgen (posted by pour_genius_mobile_bartending)
+    </footer>
+  </div>
+
+<script>
+(function () {
+  // Exact ingredients with Ounces (default verbatim), Grams, and Volume conversions
+  const ingredients = [
+    {
+      oz: "6 large eggs",
+      g: "6 large eggs (~300 g shelled)",
+      vol: "6 large eggs (~1¼ cups)",
+      note: ""
+    },
+    {
+      oz: "9 oz superfine or baker's sugar (225 grams)",
+      g: "225 g superfine or baker's sugar",
+      vol: "~1 cup superfine or baker's sugar (9 oz / 225 g)",
+      note: "Exact weight from recipe: 225 grams"
+    },
+    {
+      oz: "6 oz añejo tequila (@drinkcazcanes Añejo)",
+      g: "~170 g añejo tequila (@drinkcazcanes Añejo)",
+      vol: "¾ cup añejo tequila (@drinkcazcanes Añejo)",
+      note: "177 ml"
+    },
+    {
+      oz: "7.5 oz Amontillado sherry",
+      g: "~220 g Amontillado sherry",
+      vol: "~1 cup minus 1 tbsp Amontillado sherry",
+      note: "222 ml"
+    },
+    {
+      oz: "18 oz whole milk",
+      g: "~530 g whole milk",
+      vol: "2¼ cups whole milk",
+      note: "532 ml"
+    },
+    {
+      oz: "12 oz heavy cream",
+      g: "~340 g heavy cream",
+      vol: "1½ cups heavy cream",
+      note: "355 ml"
+    },
+    {
+      oz: "Freshly grated nutmeg for garnish",
+      g: "Freshly grated nutmeg for garnish",
+      vol: "Freshly grated nutmeg for garnish",
+      note: "Grate directly over each chilled glass"
+    }
+  ];
+
+  // Helper SVG fragment for the EXACT glassware from the reference photo:
+  // small stemmed flared cordial / sherry glass with wide footed base,
+  // decorative stepped baluster/knobbed stem, gracefully flared tulip bowl, delicate gold rim
+  function glassDefs(prefix) {
+    return `
+      <defs>
+        <linearGradient id="${prefix}Nog" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#cfb082"/>
+          <stop offset="30%" stop-color="#edd9b8"/>
+          <stop offset="72%" stop-color="#e3c89e"/>
+          <stop offset="100%" stop-color="#bfa070"/>
+        </linearGradient>
+        <linearGradient id="${prefix}Stem" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8b7d6b" stop-opacity="0.5"/>
+          <stop offset="42%" stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="78%" stop-color="#d8cdb8" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#6e5d4b" stop-opacity="0.55"/>
+        </linearGradient>
+        <linearGradient id="${prefix}Gold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#a67927"/>
+          <stop offset="35%" stop-color="#f7df94"/>
+          <stop offset="68%" stop-color="#d4a442"/>
+          <stop offset="100%" stop-color="#8d6218"/>
+        </linearGradient>
+        <radialGradient id="${prefix}Foot" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+          <stop offset="65%" stop-color="#dcd2c2" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#8e7a62" stop-opacity="0.38"/>
+        </radialGradient>
+        <clipPath id="${prefix}BowlClip">
+          <path d="M140 60 C144 90, 151 121, 157 136 C162 146, 170 149, 180 149 C190 149, 198 146, 203 136 C209 121, 216 90, 220 60 Z"/>
+        </clipPath>
+      </defs>
+    `;
+  }
+
+  // Exact verbatim instructions for Steps 1-6 with custom animated inline SVGs
+  const steps = [
+    {
+      title: "Beat Eggs Until Smooth",
+      instruction: "Beat eggs on low speed until smooth.",
+      tip: "Low speed breaks up the 6 large eggs without whipping in excess air.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="eggLiquid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7c94d"/>
+              <stop offset="100%" stop-color="#e59e1e"/>
+            </linearGradient>
+            <linearGradient id="bowlGlass1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#cbbba5" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+          <!-- Table shadow -->
+          <ellipse cx="180" cy="212" rx="90" ry="12" fill="#6b5239" opacity="0.16"/>
+          <!-- Mixing bowl back rim -->
+          <ellipse cx="180" cy="112" rx="96" ry="16" fill="#fffaf0" fill-opacity="0.6" stroke="#a69580" stroke-width="2"/>
+          <!-- Golden egg mixture -->
+          <path d="M92 142 C96 184, 128 206, 180 206 C232 206, 264 184, 268 142 Z" fill="url(#eggLiquid)"/>
+          <g class="anim-egg-surface">
+            <ellipse cx="180" cy="142" rx="88" ry="14" fill="#fbd86b"/>
+            <ellipse cx="164" cy="141" rx="18" ry="5" fill="#f3a91c" opacity="0.65"/>
+            <ellipse cx="198" cy="143" rx="15" ry="4.5" fill="#f3a91c" opacity="0.55"/>
+          </g>
+          <!-- Animated whisk -->
+          <g class="anim-whisk">
+            <rect x="175" y="18" width="10" height="58" rx="5" fill="#6e4d2e"/>
+            <line x1="180" y1="74" x2="180" y2="122" stroke="#8a8177" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M180 118 C162 126, 160 148, 180 156 C200 148, 198 126, 180 118 Z" stroke="#6f665c" stroke-width="2.2" fill="none"/>
+            <path d="M180 118 C170 128, 170 148, 180 156 C190 148, 190 128, 180 118 Z" stroke="#8a8177" stroke-width="2" fill="none"/>
+          </g>
+          <!-- Bowl front glass -->
+          <path d="M84 112 C88 182, 122 210, 180 210 C238 210, 272 182, 276 112 Z" fill="url(#bowlGlass1)" stroke="#9e8e78" stroke-width="2.2"/>
+          <path d="M104 128 C108 164, 122 186, 142 195" stroke="#ffffff" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round"/>
+          <!-- Rim highlight -->
+          <path d="M84 112 C84 126, 276 126, 276 112" stroke="#b5a38d" stroke-width="2" fill="none"/>
+        </svg>
+      `
+    },
+    {
+      title: "Add Sugar Until Dissolved",
+      instruction: "Slowly add sugar until dissolved.",
+      tip: "Add all 9 oz (225 grams) of superfine or baker's sugar in a steady stream.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="eggSugar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7da7c"/>
+              <stop offset="100%" stop-color="#e8b849"/>
+            </linearGradient>
+          </defs>
+          <!-- Table shadow -->
+          <ellipse cx="180" cy="212" rx="90" ry="12" fill="#6b5239" opacity="0.16"/>
+          <!-- Tilted sugar cup -->
+          <g transform="translate(115, 22) rotate(28)">
+            <path d="M0 0 L48 0 L42 36 L6 36 Z" fill="#ffffff" stroke="#b8a792" stroke-width="2"/>
+            <path d="M3 10 L45 10 L42 34 L6 34 Z" fill="#f7f2e8"/>
+            <path d="M46 8 C58 8, 58 24, 44 26" stroke="#b8a792" stroke-width="2.5" fill="none"/>
+          </g>
+          <!-- Sparkling sugar stream -->
+          <g fill="#ffffff" stroke="#e4d6bd" stroke-width="0.6">
+            <circle class="sugar-dot" cx="152" cy="70" r="2.6"/>
+            <circle class="sugar-dot d2" cx="159" cy="68" r="2.1"/>
+            <circle class="sugar-dot d3" cx="155" cy="74" r="2.8"/>
+            <circle class="sugar-dot d4" cx="163" cy="71" r="2.2"/>
+            <circle class="sugar-dot d5" cx="150" cy="72" r="2.3"/>
+            <circle class="sugar-dot d2" cx="166" cy="74" r="2.5"/>
+            <circle class="sugar-dot d4" cx="157" cy="66" r="2"/>
+          </g>
+          <!-- Mixing bowl -->
+          <ellipse cx="180" cy="118" rx="96" ry="16" fill="#fffaf0" fill-opacity="0.6" stroke="#a69580" stroke-width="2"/>
+          <path d="M92 146 C96 186, 128 206, 180 206 C232 206, 264 186, 268 146 Z" fill="url(#eggSugar)"/>
+          <ellipse cx="180" cy="146" rx="88" ry="14" fill="#fae295"/>
+          <ellipse cx="160" cy="146" rx="18" ry="4" fill="#ffffff" opacity="0.45"/>
+          <!-- Stirring whisk tip -->
+          <g class="anim-whisk">
+            <line x1="196" y1="54" x2="196" y2="124" stroke="#8a8177" stroke-width="3" stroke-linecap="round"/>
+            <path d="M196 120 C180 128, 179 148, 196 156 C213 148, 212 128, 196 120 Z" stroke="#756b60" stroke-width="2.1" fill="none"/>
+          </g>
+          <!-- Glass front -->
+          <path d="M84 118 C88 184, 122 210, 180 210 C238 210, 272 184, 276 118 Z" fill="#ffffff" fill-opacity="0.22" stroke="#9e8e78" stroke-width="2.2"/>
+          <path d="M104 132 C108 166, 122 188, 142 196" stroke="#ffffff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/>
+          <path d="M84 118 C84 132, 276 132, 276 118" stroke="#b5a38d" stroke-width="2" fill="none"/>
+        </svg>
+      `
+    },
+    {
+      title: "Incorporate Spirits & Dairy",
+      instruction: "Slowly incorporate sherry, tequila, milk, and cream.",
+      tip: "Combine 7.5 oz Amontillado sherry, 6 oz @drinkcazcanes Añejo tequila, 18 oz whole milk, and 12 oz heavy cream.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nogMix" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ebd4b0"/>
+              <stop offset="100%" stop-color="#cfa977"/>
+            </linearGradient>
+          </defs>
+          <!-- Table shadow -->
+          <ellipse cx="180" cy="214" rx="94" ry="12" fill="#6b5239" opacity="0.16"/>
+          <!-- Label dots at top -->
+          <g font-size="10" font-weight="700" text-anchor="middle" fill="#4d3826">
+            <text x="122" y="34">Sherry</text>
+            <text x="160" y="24">Tequila</text>
+            <text x="200" y="24">Milk</text>
+            <text x="238" y="34">Cream</text>
+          </g>
+          <!-- Four flowing streams -->
+          <path class="stream-dash" d="M122 42 C122 86, 138 110, 148 142" stroke="#9f511c" stroke-width="6" stroke-linecap="round"/>
+          <path class="stream-dash" d="M160 32 C160 78, 166 108, 168 140" stroke="#d9a03a" stroke-width="5.5" stroke-linecap="round"/>
+          <path class="stream-dash" d="M200 32 C200 78, 194 108, 192 140" stroke="#f7f2e8" stroke-width="6.5" stroke-linecap="round"/>
+          <path class="stream-dash" d="M238 42 C238 86, 222 110, 212 142" stroke="#fff9eb" stroke-width="7.5" stroke-linecap="round"/>
+          <!-- Mixing bowl -->
+          <ellipse cx="180" cy="116" rx="98" ry="16" fill="#fffaf0" fill-opacity="0.58" stroke="#a69580" stroke-width="2"/>
+          <path d="M90 140 C94 186, 128 208, 180 208 C232 208, 266 186, 270 140 Z" fill="url(#nogMix)"/>
+          <ellipse cx="180" cy="140" rx="90" ry="14.5" fill="#f1e0c1"/>
+          <!-- Animated blending ribbons -->
+          <g class="blend-ribbon">
+            <path d="M118 140 C140 132, 166 149, 196 140 C216 134, 232 142, 242 139" stroke="#a96024" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+            <path d="M126 144 C150 151, 182 133, 216 144" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          </g>
+          <path d="M82 116 C86 186, 122 212, 180 212 C238 212, 274 186, 278 116 Z" fill="#ffffff" fill-opacity="0.2" stroke="#9e8e78" stroke-width="2.2"/>
+          <path d="M102 130 C106 164, 120 186, 140 196" stroke="#ffffff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/>
+          <path d="M82 116 C82 130, 278 130, 278 116" stroke="#b5a38d" stroke-width="2" fill="none"/>
+        </svg>
+      `
+    },
+    {
+      title: "Refrigerate Overnight",
+      instruction: "Refrigerate overnight.",
+      tip: "Overnight chilling lets the sherry, añejo tequila, and cream marry into a silky texture.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chillBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e3eef5"/>
+              <stop offset="100%" stop-color="#c6d9e6"/>
+            </linearGradient>
+            <linearGradient id="carafeNog" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ceb083"/>
+              <stop offset="38%" stop-color="#eedcc0"/>
+              <stop offset="100%" stop-color="#c4a272"/>
+            </linearGradient>
+          </defs>
+          <!-- Cool fridge interior frame -->
+          <rect x="64" y="22" width="232" height="202" rx="18" fill="url(#chillBg)" stroke="#9ab3c4" stroke-width="2.5"/>
+          <!-- Shelf line -->
+          <line x1="78" y1="196" x2="282" y2="196" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <!-- Overnight crescent moon badge -->
+          <g class="moon-pulse">
+            <circle cx="268" cy="54" r="18" fill="#2c3e50" opacity="0.14"/>
+            <path d="M273 42 A12 12 0 1 0 278 62 A10 10 0 1 1 273 42 Z" fill="#c69a47"/>
+          </g>
+          <!-- Glass carafe filled with eggnog -->
+          <ellipse cx="180" cy="196" rx="46" ry="7" fill="#5e7687" opacity="0.24"/>
+          <path d="M158 58 L202 58 L200 84 C216 106, 224 134, 222 184 C222 192, 206 196, 180 196 C154 196, 138 192, 138 184 C136 134, 144 106, 160 84 Z" fill="#ffffff" fill-opacity="0.52" stroke="#7f96a6" stroke-width="2.2"/>
+          <!-- Eggnog fill inside carafe -->
+          <path d="M152 104 C143 124, 140 150, 141 183 C141 190, 156 193, 180 193 C204 193, 219 190, 219 183 C220 150, 217 124, 208 104 Z" fill="url(#carafeNog)"/>
+          <ellipse cx="180" cy="104" rx="28" ry="5.5" fill="#f3e5cb"/>
+          <!-- Cork / cap -->
+          <rect x="155" y="48" width="50" height="12" rx="4" fill="#c69a47" stroke="#9d7327" stroke-width="1.5"/>
+          <!-- Subtle glass highlight -->
+          <path d="M155 112 C148 134, 147 156, 148 180" stroke="#ffffff" stroke-opacity="0.72" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Animated chill sparkles -->
+          <g fill="#ffffff" stroke="#85a6bd" stroke-width="0.9">
+            <path class="chill-flake" d="M108 118 L112 108 L116 118 L126 122 L116 126 L112 136 L108 126 L98 122 Z"/>
+            <path class="chill-flake f2" d="M244 134 L247 127 L250 134 L257 137 L250 140 L247 147 L244 140 L237 137 Z"/>
+            <path class="chill-flake f3" d="M118 76 L120.5 70 L123 76 L129 78.5 L123 81 L120.5 87 L118 81 L112 78.5 Z"/>
+            <circle class="chill-flake f4" cx="242" cy="96" r="4"/>
+          </g>
+        </svg>
+      `
+    },
+    {
+      title: "Serve in Small Chilled Cups",
+      instruction: "Serve in small chilled cups.",
+      tip: "Pour into a chilled gold-rimmed stemmed flared cordial / sherry glass with no ice.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          ${glassDefs("p5")}
+          <!-- Marble-inspired tabletop -->
+          <ellipse cx="180" cy="212" rx="95" ry="12" fill="#5e462d" opacity="0.16"/>
+          <!-- Pouring stream -->
+          <path class="anim-pour" d="M180 18 L180 112" stroke="#ecd7b3" stroke-width="7.5" stroke-linecap="round"/>
+          <path class="anim-pour" d="M180 18 L180 112" stroke="#fff7e8" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <!-- Exact stemmed flared cordial / sherry glass -->
+          <!-- Wide footed base -->
+          <ellipse cx="180" cy="205" rx="39" ry="9.5" fill="url(#p5Foot)" stroke="#a3937e" stroke-width="1.2"/>
+          <ellipse cx="180" cy="203.5" rx="31" ry="6.2" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2"/>
+          <!-- Decorative stepped baluster / knobbed stem -->
+          <path d="M168 202 C172 194, 174 187, 174.5 180 L185.5 180 C186 187, 188 194, 192 202 Z" fill="url(#p5Stem)" stroke="#a89882" stroke-width="1"/>
+          <ellipse cx="180" cy="179.5" rx="8.5" ry="3.2" fill="url(#p5Stem)" stroke="#9e8e78" stroke-width="1"/>
+          <path d="M172.5 179 C172 173, 170 170, 170 166.5 C170 162.5, 173 160, 174.5 158.5 L185.5 158.5 C187 160, 190 162.5, 190 166.5 C190 170, 188 173, 187.5 179 Z" fill="url(#p5Stem)" stroke="#9e8e78" stroke-width="1"/>
+          <ellipse cx="180" cy="166.5" rx="10" ry="3.3" fill="#ffffff" fill-opacity="0.55" stroke="#a89882" stroke-width="0.9"/>
+          <ellipse cx="180" cy="155" rx="11.5" ry="3.5" fill="url(#p5Stem)" stroke="#9e8e78" stroke-width="1"/>
+          <path d="M172 154 L173 146 L187 146 L188 154 Z" fill="url(#p5Stem)" stroke="#a89882" stroke-width="0.9"/>
+          <!-- Empty glass bowl outline -->
+          <path d="M140 60 C144 90, 151 121, 157 136 C162 146, 170 149, 180 149 C190 149, 198 146, 203 136 C209 121, 216 90, 220 60 Z" fill="#ffffff" fill-opacity="0.3" stroke="#9e8d77" stroke-width="1.4"/>
+          <!-- Animated filling eggnog clipped inside bowl -->
+          <g clip-path="url(#p5BowlClip)">
+            <g class="anim-fill">
+              <rect x="132" y="64" width="96" height="95" fill="url(#p5Nog)"/>
+              <ellipse cx="180" cy="64" rx="44" ry="8.5" fill="#f3e3c6"/>
+            </g>
+          </g>
+          <!-- Glass highlights -->
+          <path d="M148 66 C151 92, 156 116, 162 132" stroke="#ffffff" stroke-opacity="0.62" stroke-width="4" stroke-linecap="round"/>
+          <path d="M211 70 C208 94, 203 117, 198 132" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Delicate gold rim -->
+          <ellipse cx="180" cy="60" rx="40.3" ry="9.2" fill="none" stroke="url(#p5Gold)" stroke-width="2.8"/>
+          <path d="M148 54.8 C158 51.2, 170 50.2, 180 50.2" stroke="#fff3c4" stroke-width="1.4" stroke-linecap="round" opacity="0.88"/>
+          <!-- Subtle chill sparkles -->
+          <g fill="#ffffff" stroke="#a6b9c7" stroke-width="0.7">
+            <circle class="chill-flake" cx="122" cy="96" r="3"/>
+            <circle class="chill-flake f3" cx="238" cy="112" r="2.6"/>
+          </g>
+        </svg>
+      `
+    },
+    {
+      title: "Dust With Fresh Nutmeg",
+      instruction: "Dust with fresh nutmeg before serving.",
+      tip: "Serve immediately in your chilled stemmed flared cordial / sherry glass.",
+      dark: true,
+      svg: `
+        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          ${glassDefs("p6")}
+          <!-- Warm bokeh lights behind glass (echoing photo mood) -->
+          <circle class="bokeh" cx="96" cy="58" r="22" fill="#f7df94" opacity="0.35"/>
+          <circle class="bokeh b2" cx="268" cy="66" r="28" fill="#e7c97f" opacity="0.28"/>
+          <circle class="bokeh b3" cx="242" cy="138" r="18" fill="#f3d285" opacity="0.22"/>
+          <circle class="bokeh b2" cx="118" cy="150" r="16" fill="#d9a653" opacity="0.2"/>
+          <!-- Soft tabletop base reflection -->
+          <ellipse cx="180" cy="210" rx="115" ry="16" fill="#d8c3a5" opacity="0.18"/>
+          <!-- Exact gold-rimmed stemmed flared cordial / sherry glass -->
+          <ellipse cx="180" cy="205" rx="39" ry="9.5" fill="url(#p6Foot)" stroke="#c7b69c" stroke-width="1.2"/>
+          <ellipse cx="180" cy="203.5" rx="31" ry="6.2" fill="none" stroke="#fff6df" stroke-opacity="0.7" stroke-width="1.2"/>
+          <!-- Stepped baluster / knobbed stem -->
+          <path d="M168 202 C172 194, 174 187, 174.5 180 L185.5 180 C186 187, 188 194, 192 202 Z" fill="url(#p6Stem)" stroke="#c7b69c" stroke-width="1"/>
+          <ellipse cx="180" cy="179.5" rx="8.5" ry="3.2" fill="url(#p6Stem)" stroke="#b5a389" stroke-width="1"/>
+          <path d="M172.5 179 C172 173, 170 170, 170 166.5 C170 162.5, 173 160, 174.5 158.5 L185.5 158.5 C187 160, 190 162.5, 190 166.5 C190 170, 188 173, 187.5 179 Z" fill="url(#p6Stem)" stroke="#b5a389" stroke-width="1"/>
+          <ellipse cx="180" cy="166.5" rx="10" ry="3.3" fill="#ffffff" fill-opacity="0.58" stroke="#c7b69c" stroke-width="0.9"/>
+          <ellipse cx="180" cy="155" rx="11.5" ry="3.5" fill="url(#p6Stem)" stroke="#b5a389" stroke-width="1"/>
+          <path d="M172 154 L173 146 L187 146 L188 154 Z" fill="url(#p6Stem)" stroke="#c7b69c" stroke-width="0.9"/>
+          <!-- Flared tulip bowl filled with creamy eggnog -->
+          <path d="M140 60 C144 90, 151 121, 157 136 C162 146, 170 149, 180 149 C190 149, 198 146, 203 136 C209 121, 216 90, 220 60 Z" fill="url(#p6Nog)" stroke="#cbb99e" stroke-width="1.2"/>
+          <path d="M148 66 C151 92, 156 116, 162 132" stroke="#ffffff" stroke-opacity="0.52" stroke-width="4" stroke-linecap="round"/>
+          <path d="M211 70 C208 94, 203 117, 198 132" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Creamy eggnog top -->
+          <ellipse cx="180" cy="60" rx="40" ry="9" fill="#f1e0c1" stroke="#c8ad84" stroke-width="1"/>
+          <!-- Settled nutmeg specks -->
+          <g fill="#7c4720">
+            <circle cx="166" cy="59" r="1.2"/><circle cx="171" cy="61" r="1"/><circle cx="176" cy="58" r="1.1"/>
+            <circle cx="180" cy="60.5" r="1.3"/><circle cx="184" cy="57.5" r="1"/><circle cx="189" cy="61" r="1.1"/>
+            <circle cx="194" cy="59.2" r="0.9"/><circle cx="174" cy="62.2" r="0.9"/><circle cx="183" cy="62.5" r="1"/>
+          </g>
+          <!-- Delicate gold rim -->
+          <ellipse cx="180" cy="60" rx="40.3" ry="9.2" fill="none" stroke="url(#p6Gold)" stroke-width="2.8"/>
+          <path d="M148 54.8 C158 51.2, 170 50.2, 180 50.2" stroke="#fff6d0" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+          <!-- Animated falling freshly grated nutmeg -->
+          <g fill="#b56c35">
+            <circle class="nutmeg-speck" cx="176" cy="18" r="1.7"/>
+            <circle class="nutmeg-speck n2" cx="183" cy="16" r="1.5"/>
+            <circle class="nutmeg-speck n3" cx="171" cy="20" r="1.4"/>
+            <circle class="nutmeg-speck n4" cx="188" cy="19" r="1.6"/>
+            <circle class="nutmeg-speck n5" cx="179" cy="14" r="1.3"/>
+            <circle class="nutmeg-speck n6" cx="167" cy="18" r="1.5"/>
+            <circle class="nutmeg-speck n7" cx="192" cy="17" r="1.3"/>
+          </g>
+        </svg>
+      `
+    }
+  ];
+
+  // State
+  let currentUnit = "oz";
+  let currentStep = 0;
+  const checkedState = ingredients.map(() => false);
+
+  const ingListEl = document.getElementById("ingList");
+  const checkProgressEl = document.getElementById("checkProgress");
+  const unitFootnoteEl = document.getElementById("unitFootnote");
+  const unitBtns = document.querySelectorAll(".unit-btn");
+
+  const walkthroughCard = document.getElementById("walkthroughCard");
+  const doneCard = document.getElementById("doneCard");
+  const stepTagEl = document.getElementById("stepTag");
+  const stageEl = document.getElementById("stage");
+  const stepTitleEl = document.getElementById("stepTitle");
+  const stepInstructionEl = document.getElementById("stepInstruction");
+  const stepTipEl = document.getElementById("stepTip");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const dotsEl = document.getElementById("dots");
+  const closeBtn = document.getElementById("closeBtn");
+  const reopenBtn = document.getElementById("reopenBtn");
+
+  function renderIngredients() {
+    ingListEl.innerHTML = "";
+    ingredients.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.className = "ing-item" + (checkedState[idx] ? " checked" : "");
+      li.setAttribute("role", "checkbox");
+      li.setAttribute("aria-checked", String(checkedState[idx]));
+      li.tabIndex = 0;
+
+      const text = item[currentUnit];
+      li.innerHTML = `
+        <input type="checkbox" ${checkedState[idx] ? "checked" : ""} aria-hidden="true" />
+        <span class="custom-check" aria-hidden="true"></span>
+        <span class="ing-text">
+          <span class="ing-amount">${text}</span>
+          ${item.note ? `<span class="ing-note">${item.note}</span>` : ""}
+        </span>
+      `;
+
+      const toggle = () => {
+        checkedState[idx] = !checkedState[idx];
+        renderIngredients();
+      };
+      li.addEventListener("click", toggle);
+      li.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+      ingListEl.appendChild(li);
+    });
+
+    const count = checkedState.filter(Boolean).length;
+    checkProgressEl.textContent = `${count} of ${ingredients.length} checked`;
+
+    if (currentUnit === "oz") {
+      unitFootnoteEl.textContent = "Showing original recipe measurements in ounces (Half Batch).";
+    } else if (currentUnit === "g") {
+      unitFootnoteEl.textContent = "Showing approximate gram equivalents (sugar exact at 225 g from original recipe).";
+    } else {
+      unitFootnoteEl.textContent = "Showing approximate US kitchen volume equivalents for Half Batch.";
+    }
+  }
+
+  unitBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentUnit = btn.dataset.unit;
+      unitBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderIngredients();
+    });
+  });
+
+  function renderDots() {
+    dotsEl.innerHTML = "";
+    steps.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dot-btn" + (idx === currentStep ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === currentStep));
+      btn.setAttribute("aria-label", `Go to step ${idx + 1}`);
+      btn.addEventListener("click", () => {
+        currentStep = idx;
+        renderStep();
+      });
+      dotsEl.appendChild(btn);
+    });
+  }
+
+  function renderStep() {
+    const s = steps[currentStep];
+    stepTagEl.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+    stageEl.classList.toggle("stage-dark", s.dark);
+    stageEl.innerHTML = s.svg;
+    stepTitleEl.textContent = s.title;
+    stepInstructionEl.textContent = s.instruction;
+    stepTipEl.textContent = s.tip;
+    prevBtn.disabled = currentStep === 0;
+    nextBtn.textContent = currentStep === steps.length - 1 ? "Finish ✓" : "Next \u2192";
+    renderDots();
+  }
+
+  function goPrev() {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      renderStep();
+    }
+  }
+
+  function goNext() {
+    if (currentStep < steps.length - 1) {
+      currentStep += 1;
+      renderStep();
+    } else {
+      closeWalkthrough();
+    }
+  }
+
+  function closeWalkthrough() {
+    walkthroughCard.classList.add("hidden");
+    doneCard.classList.add("visible");
+  }
+
+  function reopenWalkthrough() {
+    doneCard.classList.remove("visible");
+    walkthroughCard.classList.remove("hidden");
+    renderStep();
+  }
+
+  prevBtn.addEventListener("click", goPrev);
+  nextBtn.addEventListener("click", goNext);
+  closeBtn.addEventListener("click", closeWalkthrough);
+  reopenBtn.addEventListener("click", reopenWalkthrough);
+
+  // Keyboard arrow support
+  document.addEventListener("keydown", (e) => {
+    if (walkthroughCard.classList.contains("hidden")) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === "Escape") {
+      closeWalkthrough();
+    }
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+  walkthroughCard.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  walkthroughCard.addEventListener("touchend", (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const dx = touchEndX - touchStartX;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  }, { passive: true });
+
+  // Initial render
+  renderIngredients();
+  renderStep();
+})();
+</script>
+</body>
+</html>
