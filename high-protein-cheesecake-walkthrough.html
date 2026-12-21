@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>High-Protein Cheesecake — Step-by-Step Walkthrough</title>
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --bg-accent: #efe4d5;
+      --card: #fffdf9;
+      --card-soft: #faf4ec;
+      --ink: #2c2019;
+      --ink-muted: #6e5a4e;
+      --ink-subtle: #968274;
+      --chili: #b84423;
+      --chili-dark: #943419;
+      --chili-soft: #f9ebe4;
+      --sage: #586f4f;
+      --sage-soft: #edf3ea;
+      --gold: #c98a2c;
+      --border: #e6d9c8;
+      --shadow: 0 18px 50px rgba(61, 37, 22, 0.10), 0 4px 12px rgba(61, 37, 22, 0.05);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(201, 138, 44, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(184, 68, 35, 0.09), transparent 45%),
+        var(--bg);
+      color: var(--ink); font-family: var(--font-sans); line-height: 1.5;
+    }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; min-height: 100dvh;
+    }
+    .app-shell { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
+      display: flex; flex-direction: column; min-height: min(690px, calc(100dvh - 32px));
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); }
+    .brand-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .step-badge {
+      font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); background: var(--card-soft);
+      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums;
+    }
+    .close-btn {
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink-muted); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+    .close-btn:hover { background: var(--chili-soft); color: var(--chili); border-color: rgba(184, 68, 35, 0.35); transform: scale(1.05); }
+    .close-btn:active { transform: scale(0.95); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 16.67%; background: linear-gradient(90deg, var(--gold), var(--chili)); border-radius: 999px; transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .stage { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 18px 22px 12px; touch-action: pan-y; }
+    .step-view { flex: 1; display: flex; flex-direction: column; will-change: transform, opacity; }
+    .slide-in-right { animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-in-left { animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .fade-in { animation: fadeIn 0.28s ease both; }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .visual-box {
+      background: linear-gradient(180deg, #fbf4ea 0%, #f5eadc 100%);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      height: 176px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .visual-box.compact { height: 112px; margin-bottom: 14px; }
+    .visual-box svg { width: 100%; height: 100%; max-width: 260px; }
+    .step-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); margin-bottom: 4px; }
+    .step-title { font-family: var(--font-serif); font-size: clamp(1.42rem, 4vw, 1.85rem); font-weight: 700; line-height: 1.18; color: var(--ink); margin: 0 0 10px; }
+    .step-lead { font-size: 1.02rem; color: var(--ink-muted); margin: 0 0 16px; }
+    .ing-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .ing-count { font-size: 0.82rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .unit-pills { display: inline-flex; background: var(--card-soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+    .unit-pill {
+      border: none; background: transparent; color: var(--ink-muted); font-family: var(--font-sans);
+      font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .unit-pill.active { background: var(--card); color: var(--chili); box-shadow: 0 1px 4px rgba(44, 32, 25, 0.12); }
+    .ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .ing-item {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font-family: var(--font-sans); font-size: 0.92rem;
+      cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .ing-item:hover { background: var(--card-soft); }
+    .ing-item:active { transform: scale(0.99); }
+    .ing-item.checked { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.35); color: var(--ink-muted); }
+    .ing-check {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid #cdbba7;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--card); transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .ing-text { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+    .ing-name { font-weight: 500; }
+    .ing-item.checked .ing-name { text-decoration: line-through; }
+    .ing-amt { font-size: 0.82rem; font-weight: 600; color: var(--chili); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ing-item.checked .ing-amt { color: var(--sage); }
+    .note-box {
+      margin-top: 12px; padding: 11px 14px; border-radius: var(--radius-sm);
+      background: var(--chili-soft); border: 1px solid rgba(184, 68, 35, 0.18);
+      font-size: 0.85rem; color: #5e3525; line-height: 1.45;
+    }
+    .note-box.sage { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.22); color: #364731; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; background: var(--card-soft); border: 1px solid var(--border);
+      font-size: 0.87rem; font-weight: 500; color: var(--ink);
+    }
+    .chip.optional { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.25); color: #3b4f34; }
+    .chip-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--chili); flex-shrink: 0; }
+    .chip.optional .chip-dot { background: var(--sage); }
+    .action-list { margin: 0; padding-left: 20px; color: var(--ink); display: flex; flex-direction: column; gap: 9px; font-size: 0.97rem; }
+    .action-list li::marker { color: var(--chili); font-weight: 700; }
+    .quote-original { margin-top: auto; padding-top: 16px; font-size: 0.84rem; color: var(--ink-subtle); font-style: italic; }
+    .footer {
+      padding: 14px 20px 20px; border-top: 1px solid var(--bg-accent);
+      background: rgba(250, 244, 236, 0.65); display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .nav-btn {
+      min-width: 108px; height: 54px; padding: 0 18px; border-radius: 16px;
+      border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
+      font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--chili); color: var(--chili); transform: translateY(-1px); }
+    .nav-btn:active:not(:disabled) { transform: scale(0.96); }
+    .nav-btn.primary { background: var(--chili); border-color: var(--chili); color: #fff; box-shadow: 0 6px 18px rgba(184, 68, 35, 0.28); }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--chili-dark); border-color: var(--chili-dark); color: #fff; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .dots { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; flex-wrap: wrap; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: #d8c7b4; cursor: pointer;
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+    }
+    .dot.active { width: 22px; background: var(--chili); }
+    .dot:hover:not(.active) { background: #bfa78e; }
+    .closed-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; animation: fadeIn 0.3s ease both; }
+    .closed-icon { width: 78px; height: 78px; border-radius: 999px; background: var(--chili-soft); color: var(--chili); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .closed-title { font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 8px; color: var(--ink); }
+    .closed-text { color: var(--ink-muted); font-size: 0.96rem; max-width: 340px; margin: 0 0 26px; }
+    .closed-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px; }
+    .closed-actions .nav-btn { width: 100%; }
+    .hint-bar { text-align: center; font-size: 0.78rem; color: var(--ink-subtle); user-select: none; }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    @keyframes steamRise { 0% { opacity: 0; transform: translateY(8px) scaleX(0.95); } 35% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-22px) scaleX(1.08); } }
+    @keyframes chopMotion { 0%, 100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-7deg) translateY(-6px); } 55% { transform: rotate(2deg) translateY(4px); } 70% { transform: rotate(0deg) translateY(0); } }
+    @keyframes sizzleDot { 0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.9); } 50% { opacity: 1; transform: translateY(-5px) scale(1.25); } }
+    @keyframes dropBean { 0% { opacity: 0; transform: translateY(-26px) rotate(-18deg); } 35% { opacity: 1; } 75% { opacity: 1; transform: translateY(14px) rotate(12deg); } 100% { opacity: 0; transform: translateY(22px) rotate(18deg); } }
+    @keyframes stirSpoon { 0%, 100% { transform: translateX(-6px) rotate(-6deg); } 50% { transform: translateX(8px) rotate(7deg); } }
+    @keyframes bubblePop { 0% { opacity: 0; transform: translateY(6px) scale(0.4); } 45% { opacity: 0.9; transform: translateY(-4px) scale(1); } 85% { opacity: 0.85; transform: translateY(-14px) scale(1.15); } 100% { opacity: 0; transform: translateY(-18px) scale(1.3); } }
+    @keyframes flameGlow { 0%, 100% { transform: scaleY(1); opacity: 0.85; } 50% { transform: scaleY(1.18); opacity: 1; } }
+    @keyframes sparkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+    .anim-float { animation: floatSoft 3.4s ease-in-out infinite; transform-origin: center; }
+    .anim-chop { animation: chopMotion 2.4s ease-in-out infinite; transform-origin: 170px 72px; }
+    .anim-steam-1 { animation: steamRise 2.6s ease-out infinite; }
+    .anim-steam-2 { animation: steamRise 2.6s ease-out 0.8s infinite; }
+    .anim-steam-3 { animation: steamRise 2.6s ease-out 1.5s infinite; }
+    .anim-sizzle-1 { animation: sizzleDot 1.3s ease-in-out infinite; }
+    .anim-sizzle-2 { animation: sizzleDot 1.5s ease-in-out 0.4s infinite; }
+    .anim-sizzle-3 { animation: sizzleDot 1.2s ease-in-out 0.8s infinite; }
+    .anim-drop-1 { animation: dropBean 2.2s ease-in infinite; }
+    .anim-drop-2 { animation: dropBean 2.2s ease-in 0.7s infinite; }
+    .anim-drop-3 { animation: dropBean 2.2s ease-in 1.4s infinite; }
+    .anim-stir { animation: stirSpoon 2.8s ease-in-out infinite; transform-origin: 150px 58px; }
+    .anim-bubble-1 { animation: bubblePop 2.0s ease-in-out infinite; }
+    .anim-bubble-2 { animation: bubblePop 2.3s ease-in-out 0.6s infinite; }
+    .anim-bubble-3 { animation: bubblePop 1.9s ease-in-out 1.2s infinite; }
+    .anim-flame { animation: flameGlow 1.1s ease-in-out infinite; transform-origin: center bottom; }
+    .anim-sparkle-1 { animation: sparkle 2.4s ease-in-out infinite; }
+    .anim-sparkle-2 { animation: sparkle 2.8s ease-in-out 0.9s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 10px; align-items: stretch; }
+      .card { border-radius: 22px; min-height: calc(100dvh - 46px); }
+      .topbar { padding: 14px 16px 12px; }
+      .progress-wrap { padding: 0 16px; }
+      .stage { padding: 14px 16px 10px; }
+      .visual-box { height: 152px; }
+      .visual-box.compact { height: 96px; }
+      .footer { padding: 12px 16px 16px; }
+      .nav-btn { min-width: 78px; height: 50px; padding: 0 12px; font-size: 0.9rem; }
+      .nav-label { display: none; }
+      .hint-bar { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="card" id="appCard" aria-live="polite">
+      <header class="topbar" id="topbar">
+        <div class="brand">
+          <span class="brand-eyebrow">@firsttakehadrian • Dessert / Baking</span>
+          <span class="brand-title">High-Protein Cheesecake</span>
+        </div>
+        <div class="topbar-right">
+          <span class="step-badge" id="stepBadge">Overview</span>
+          <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough" title="Close walkthrough">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <section class="stage" id="stage"></section>
+      <footer class="footer" id="footer">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span class="nav-label">Back</span>
+        </button>
+        <div class="dots" id="dots" role="tablist" aria-label="Recipe steps"></div>
+        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">
+          <span class="nav-label" id="nextLabel">Start</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </footer>
+    </main>
+    <div class="hint-bar" id="hintBar">
+      Swipe or use ← / → arrow keys to move between steps • Esc to close
+    </div>
+  </div>
+  <script>
+    (function () {
+      const INGREDIENTS = [{"id": "yogurt", "name": "Plain Greek yogurt (high-protein / 0%)", "standard": "1 cup", "metric": "~225g", "oz": "~7.9 oz"}, {"id": "egg", "name": "Large egg", "standard": "1 egg", "metric": "—", "oz": "—"}, {"id": "honey", "name": "Honey", "standard": "2 tbsp", "metric": "~30g", "oz": "~1.1 oz"}, {"id": "vanilla", "name": "Vanilla extract", "standard": "½ tsp", "metric": "~2.5g", "oz": "~0.1 oz"}, {"id": "salt", "name": "Salt", "standard": "Tiny pinch", "metric": "—", "oz": "—"}, {"id": "berries", "name": "Fresh berries (optional topping)", "standard": "Optional", "metric": "—", "oz": "—"}];
+      const SVGS = {"chill": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"82\" y=\"26\" width=\"96\" height=\"126\" rx=\"16\" fill=\"#eef4f7\" stroke=\"#8c9ba5\" stroke-width=\"2.5\"/>\n        <line x1=\"82\" y1=\"72\" x2=\"178\" y2=\"72\" stroke=\"#8c9ba5\" stroke-width=\"2.5\"/>\n        <line x1=\"98\" y1=\"44\" x2=\"98\" y2=\"58\" stroke=\"#6c7b87\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"98\" y1=\"88\" x2=\"98\" y2=\"112\" stroke=\"#6c7b87\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <g class=\"anim-float\" stroke=\"#5b9bd5\" stroke-width=\"2.4\" stroke-linecap=\"round\">\n          <line x1=\"138\" y1=\"100\" x2=\"138\" y2=\"124\"/>\n          <line x1=\"126\" y1=\"112\" x2=\"150\" y2=\"112\"/>\n          <line x1=\"129.5\" y1=\"103.5\" x2=\"146.5\" y2=\"120.5\"/>\n          <line x1=\"146.5\" y1=\"103.5\" x2=\"129.5\" y2=\"120.5\"/>\n        </g>\n        <g class=\"anim-sparkle-1\" fill=\"#5b9bd5\"><circle cx=\"58\" cy=\"64\" r=\"3.5\"/></g>\n        <g class=\"anim-sparkle-2\" fill=\"#5b9bd5\"><circle cx=\"204\" cy=\"96\" r=\"4\"/></g>\n      </svg>", "mix": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <g class=\"anim-stir\">\n          <line x1=\"154\" y1=\"30\" x2=\"128\" y2=\"96\" stroke=\"#8f6a43\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n          <ellipse cx=\"126\" cy=\"96\" rx=\"12\" ry=\"6\" fill=\"#d8c3ad\" stroke=\"#8f6a43\" stroke-width=\"2\"/>\n        </g>\n        <path d=\"M62 88h136c0 38-28 58-68 58s-68-20-68-58z\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"88\" rx=\"68\" ry=\"13\" fill=\"#f5eadc\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"90\" rx=\"56\" ry=\"8\" fill=\"#e6cfa8\"/>\n        <circle class=\"anim-sizzle-1\" cx=\"102\" cy=\"70\" r=\"3\" fill=\"#c98a2c\"/>\n        <circle class=\"anim-sizzle-2\" cx=\"158\" cy=\"64\" r=\"2.8\" fill=\"#b84423\"/>\n        <rect x=\"104\" y=\"142\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#e3d3c1\"/>\n      </svg>", "overview": "<svg viewBox=\"0 0 260 120\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"68\" y=\"20\" width=\"124\" height=\"82\" rx=\"14\" fill=\"#fffdf9\" stroke=\"#d8c3ad\" stroke-width=\"2.5\"/>\n        <rect x=\"68\" y=\"20\" width=\"124\" height=\"20\" rx=\"10\" fill=\"#b84423\"/>\n        <rect x=\"68\" y=\"30\" width=\"124\" height=\"10\" fill=\"#b84423\"/>\n        <circle cx=\"84\" cy=\"30\" r=\"3\" fill=\"#f9ebe4\"/>\n        <circle cx=\"96\" cy=\"30\" r=\"3\" fill=\"#f9ebe4\"/>\n        <line x1=\"86\" y1=\"56\" x2=\"146\" y2=\"56\" stroke=\"#c9b49f\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"86\" y1=\"70\" x2=\"170\" y2=\"70\" stroke=\"#e2d3c2\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"86\" y1=\"84\" x2=\"158\" y2=\"84\" stroke=\"#e2d3c2\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <g class=\"anim-float\">\n          <circle cx=\"176\" cy=\"84\" r=\"14\" fill=\"#586f4f\"/>\n          <path d=\"M170 84l4 4 8-9\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        </g>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\">\n          <path d=\"M44 42l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/>\n        </g>\n        <g class=\"anim-sparkle-2\" fill=\"#b84423\">\n          <path d=\"M218 28l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/>\n        </g>\n      </svg>", "bake": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"58\" y=\"34\" width=\"144\" height=\"114\" rx=\"16\" fill=\"#4f433b\" stroke=\"#2c2019\" stroke-width=\"2.5\"/>\n        <rect x=\"74\" y=\"46\" width=\"112\" height=\"14\" rx=\"5\" fill=\"#2c2019\"/>\n        <circle cx=\"90\" cy=\"53\" r=\"3.5\" fill=\"#e08b26\"/>\n        <circle cx=\"106\" cy=\"53\" r=\"3.5\" fill=\"#e08b26\"/>\n        <circle cx=\"170\" cy=\"53\" r=\"3.5\" fill=\"#c9b49f\"/>\n        <rect x=\"74\" y=\"68\" width=\"112\" height=\"66\" rx=\"10\" fill=\"#2c2019\" stroke=\"#6e5a4e\" stroke-width=\"2\"/>\n        <rect x=\"82\" y=\"76\" width=\"96\" height=\"50\" rx=\"6\" fill=\"#f7c873\" fill-opacity=\"0.28\"/>\n        <rect x=\"92\" y=\"106\" width=\"76\" height=\"10\" rx=\"4\" fill=\"#d9a05b\" stroke=\"#8f5b28\" stroke-width=\"2\"/>\n        <path class=\"anim-steam-1\" d=\"M108 100c-4-8 6-12 2-19\" stroke=\"#f7c873\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-2\" d=\"M130 98c4-9-6-13-2-20\" stroke=\"#e08b26\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-3\" d=\"M152 100c-4-8 5-12 1-19\" stroke=\"#f7c873\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n        <line x1=\"88\" y1=\"74\" x2=\"172\" y2=\"74\" stroke=\"#f5eadc\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      </svg>", "combine": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <g class=\"anim-drop-1\"><circle cx=\"96\" cy=\"52\" r=\"8\" fill=\"#cf4327\" stroke=\"#962b16\" stroke-width=\"2\"/></g>\n        <g class=\"anim-drop-2\"><ellipse cx=\"124\" cy=\"48\" rx=\"9\" ry=\"5.5\" fill=\"#c98a2c\" stroke=\"#8a5a18\" stroke-width=\"1.8\"/></g>\n        <g class=\"anim-drop-3\"><circle cx=\"152\" cy=\"52\" r=\"5\" fill=\"#7aa062\"/></g>\n        <g class=\"anim-stir\">\n          <line x1=\"152\" y1=\"30\" x2=\"132\" y2=\"96\" stroke=\"#b88454\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n          <line x1=\"152\" y1=\"30\" x2=\"132\" y2=\"96\" stroke=\"#d4a373\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </g>\n        <path d=\"M56 106h-10a6 6 0 0 1 0-12h10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <path d=\"M204 106h10a6 6 0 0 0 0-12h-10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"60\" y=\"88\" width=\"140\" height=\"62\" rx=\"18\" fill=\"#b84423\" stroke=\"#852e16\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"88\" rx=\"70\" ry=\"12\" fill=\"#8f3018\" stroke=\"#6f220f\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"89\" rx=\"60\" ry=\"8\" fill=\"#d2522e\"/>\n        <rect x=\"62\" y=\"106\" width=\"136\" height=\"6\" rx=\"3\" fill=\"#c95d3c\" opacity=\"0.5\"/>\n      </svg>", "plate_sweet": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <path class=\"anim-steam-1\" d=\"M108 74c-6-12 6-18 2-30\" stroke=\"#c9a574\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-2\" d=\"M150 74c6-12-6-18-2-30\" stroke=\"#b84423\" stroke-opacity=\"0.45\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"130\" cy=\"126\" rx=\"78\" ry=\"18\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"124\" rx=\"60\" ry=\"11\" fill=\"#f5eadc\"/>\n        <g class=\"anim-float\">\n          <ellipse cx=\"130\" cy=\"108\" rx=\"46\" ry=\"20\" fill=\"#d99a56\" stroke=\"#9e622b\" stroke-width=\"2.5\"/>\n          <circle cx=\"114\" cy=\"104\" r=\"4\" fill=\"#5a3420\"/>\n          <circle cx=\"136\" cy=\"100\" r=\"4.5\" fill=\"#5a3420\"/>\n          <circle cx=\"150\" cy=\"112\" r=\"3.5\" fill=\"#5a3420\"/>\n          <circle cx=\"122\" cy=\"114\" r=\"3.5\" fill=\"#5a3420\"/>\n        </g>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\"><path d=\"M52 72l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/></g>\n        <g class=\"anim-sparkle-2\" fill=\"#b84423\"><path d=\"M210 66l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/></g>\n      </svg>"};
+      const STEPS = [{"id": "overview", "badge": "Overview", "nextLabel": "Start", "type": "overview"}, {"id": "mix", "badge": "Step 1 of 5", "kicker": "Step 1 • Mix", "title": "Mix until completely smooth", "lead": "Mix Greek yogurt, egg, honey, vanilla extract, and a tiny pinch of salt really well in a bowl until smooth.", "svgKey": "mix", "nextLabel": "Next"}, {"id": "pour", "badge": "Step 2 of 5", "kicker": "Step 2 • Pour", "title": "Pour into a ramekin", "lead": "Pour the mixture into a lightly greased small ramekin or oven-safe dish.", "svgKey": "combine", "nextLabel": "Next"}, {"id": "bake", "badge": "Step 3 of 5", "kicker": "Step 3 • Bake", "title": "Bake at 325°F (165°C)", "lead": "Bake for 20 minutes until the edges are set and the center still has a slight jiggle.", "svgKey": "bake", "nextLabel": "Next"}, {"id": "chill", "badge": "Step 4 of 5", "kicker": "Step 4 • Chill", "title": "Cool & refrigerate 2+ hours", "lead": "Let it cool completely, then refrigerate at least 2 hours (overnight is even better) to firm up.", "svgKey": "chill", "nextLabel": "Next"}, {"id": "serve", "badge": "Step 5 of 5", "kicker": "Step 5 • Serve", "title": "Top with fresh berries", "lead": "Top with fresh berries and enjoy cold and creamy!", "svgKey": "plate_sweet", "nextLabel": "Done"}];
+      const RECIPE_TITLE = "High-Protein Cheesecake";
+      const OVERVIEW_KICKER = "Ingredients \u2022 1 Generous Serving";
+      const OVERVIEW_NOTE = "<strong>Macros (est.):</strong> ~302 cal | 30g P | 38g C | 4g F | 1g Fiber \u2022 Verdict: 9.1/10 (Ep. 225).";
+      const OVERVIEW_NOTE_CLASS = "sage";
+      const DONE_NOTE = "Source: @firsttakehadrian on Instagram (Hype or Hoax \u2013 Episode 225).";
+
+      let state = { stepIndex: 0, unit: "standard", checked: {}, closed: false, direction: "none" };
+
+      const topbarEl = document.getElementById("topbar");
+      const progressWrapEl = document.getElementById("progressWrap");
+      const progressBarEl = document.getElementById("progressBar");
+      const progressFillEl = document.getElementById("progressFill");
+      const stepBadgeEl = document.getElementById("stepBadge");
+      const stageEl = document.getElementById("stage");
+      const footerEl = document.getElementById("footer");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const nextLabelEl = document.getElementById("nextLabel");
+      const dotsEl = document.getElementById("dots");
+      const closeBtn = document.getElementById("closeBtn");
+      const hintBarEl = document.getElementById("hintBar");
+
+      function getCheckedCount() {
+        return INGREDIENTS.filter((item) => Boolean(state.checked[item.id])).length;
+      }
+
+      function renderDots() {
+        dotsEl.innerHTML = STEPS.map((step, i) => `
+          <button type="button" class="dot ${i === state.stepIndex ? "active" : ""}" role="tab"
+            aria-selected="${i === state.stepIndex ? "true" : "false"}"
+            aria-label="Go to ${step.badge}" data-step="${i}"></button>
+        `).join("");
+        dotsEl.querySelectorAll(".dot").forEach((dot) => {
+          dot.addEventListener("click", () => goToStep(Number(dot.getAttribute("data-step"))));
+        });
+      }
+
+      function renderOverviewHTML() {
+        const count = getCheckedCount();
+        const itemsHtml = INGREDIENTS.map((item) => {
+          const isChecked = Boolean(state.checked[item.id]);
+          const amt = item[state.unit];
+          return `
+            <li>
+              <button type="button" class="ing-item ${isChecked ? "checked" : ""}" data-ing="${item.id}" aria-pressed="${isChecked}">
+                <span class="ing-check" aria-hidden="true">
+                  ${isChecked ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                </span>
+                <span class="ing-text">
+                  <span class="ing-name">${item.name}</span>
+                  <span class="ing-amt">${amt}</span>
+                </span>
+              </button>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <div class="visual-box compact">${SVGS.overview}</div>
+          <div class="step-kicker">${OVERVIEW_KICKER}</div>
+          <h1 class="step-title">${RECIPE_TITLE}</h1>
+          <div class="ing-header">
+            <span class="ing-count" id="ingCount">${count} / ${INGREDIENTS.length} gathered</span>
+            <div class="unit-pills" role="group" aria-label="Measurement units">
+              <button type="button" class="unit-pill ${state.unit === "standard" ? "active" : ""}" data-unit="standard">Volume</button>
+              <button type="button" class="unit-pill ${state.unit === "metric" ? "active" : ""}" data-unit="metric">Grams</button>
+              <button type="button" class="unit-pill ${state.unit === "oz" ? "active" : ""}" data-unit="oz">Ounces</button>
+            </div>
+          </div>
+          <ul class="ing-list">${itemsHtml}</ul>
+          <div class="note-box ${OVERVIEW_NOTE_CLASS}">${OVERVIEW_NOTE}</div>
+        `;
+      }
+
+      function renderStepHTML(step) {
+        const chipsHtml = step.chips
+          ? `<div class="chip-group">${step.chips.map((c) => `<span class="chip ${c.optional ? "optional" : ""}"><span class="chip-dot" aria-hidden="true"></span>${c.label}</span>`).join("")}</div>`
+          : "";
+        const bulletsHtml = step.bullets
+          ? `<ul class="action-list">${step.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`
+          : "";
+        const noteHtml = step.note
+          ? `<div class="note-box ${step.noteType === "sage" ? "sage" : ""}">${step.note}</div>`
+          : "";
+        const originalHtml = step.original
+          ? `<div class="quote-original">${step.original}</div>`
+          : "";
+
+        return `
+          <div class="visual-box">${SVGS[step.svgKey] || SVGS.overview}</div>
+          <div class="step-kicker">${step.kicker}</div>
+          <h1 class="step-title">${step.title}</h1>
+          <p class="step-lead">${step.lead}</p>
+          ${chipsHtml}
+          ${bulletsHtml}
+          ${noteHtml}
+          ${originalHtml}
+        `;
+      }
+
+      function renderClosedView() {
+        topbarEl.style.display = "none";
+        progressWrapEl.style.display = "none";
+        footerEl.style.display = "none";
+        hintBarEl.textContent = DONE_NOTE;
+
+        stageEl.innerHTML = `
+          <div class="closed-view">
+            <div class="closed-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h1 class="closed-title">Done cooking</h1>
+            <p class="closed-text">${RECIPE_TITLE} walkthrough is closed. Want to run through it again?</p>
+            <div class="closed-actions">
+              <button type="button" class="nav-btn primary" id="reopenStep1Btn">Reopen Step 1</button>
+              <button type="button" class="nav-btn" id="reopenOverviewBtn">Back to Ingredients</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("reopenStep1Btn").addEventListener("click", () => {
+          state.closed = false; state.stepIndex = 1; state.direction = "none"; render();
+        });
+        document.getElementById("reopenOverviewBtn").addEventListener("click", () => {
+          state.closed = false; state.stepIndex = 0; state.direction = "none"; render();
+        });
+      }
+
+      function attachOverviewListeners() {
+        stageEl.querySelectorAll(".ing-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-ing");
+            state.checked[id] = !state.checked[id];
+            state.direction = "none";
+            render();
+          });
+        });
+        stageEl.querySelectorAll(".unit-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const unit = pill.getAttribute("data-unit");
+            if (unit && unit !== state.unit) { state.unit = unit; state.direction = "none"; render(); }
+          });
+        });
+      }
+
+      function render() {
+        if (state.closed) { renderClosedView(); return; }
+        topbarEl.style.display = "flex";
+        progressWrapEl.style.display = "block";
+        footerEl.style.display = "flex";
+        hintBarEl.textContent = "Swipe or use ← / → arrow keys to move between steps • Esc to close";
+        const step = STEPS[state.stepIndex];
+        stepBadgeEl.textContent = step.badge;
+        const pct = ((state.stepIndex + 1) / STEPS.length) * 100;
+        progressFillEl.style.width = `${pct}%`;
+        progressBarEl.setAttribute("aria-valuenow", String(state.stepIndex + 1));
+        const animClass = state.direction === "next" ? "slide-in-right" : state.direction === "prev" ? "slide-in-left" : "fade-in";
+        stageEl.innerHTML = `<div class="step-view ${animClass}">${step.type === "overview" ? renderOverviewHTML() : renderStepHTML(step)}</div>`;
+        stageEl.scrollTop = 0;
+        if (step.type === "overview") attachOverviewListeners();
+        prevBtn.disabled = state.stepIndex === 0;
+        nextLabelEl.textContent = step.nextLabel;
+        renderDots();
+      }
+
+      function goToStep(index) {
+        if (state.closed) return;
+        const clamped = Math.max(0, Math.min(STEPS.length - 1, index));
+        if (clamped === state.stepIndex) return;
+        state.direction = clamped > state.stepIndex ? "next" : "prev";
+        state.stepIndex = clamped;
+        render();
+      }
+      function handleNext() { if (!state.closed) { if (state.stepIndex < STEPS.length - 1) goToStep(state.stepIndex + 1); else { state.closed = true; render(); } } }
+      function handlePrev() { if (!state.closed && state.stepIndex > 0) goToStep(state.stepIndex - 1); }
+      function handleClose() { state.closed = true; render(); }
+
+      prevBtn.addEventListener("click", handlePrev);
+      nextBtn.addEventListener("click", handleNext);
+      closeBtn.addEventListener("click", handleClose);
+
+      document.addEventListener("keydown", (e) => {
+        if (state.closed) return;
+        if (e.key === "ArrowRight") { e.preventDefault(); handleNext(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); handlePrev(); }
+        else if (e.key === "Escape") { e.preventDefault(); handleClose(); }
+      });
+
+      let touchStartX = null, touchStartY = null;
+      stageEl.addEventListener("touchstart", (e) => {
+        if (state.closed || !e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stageEl.addEventListener("touchend", (e) => {
+        if (state.closed || touchStartX === null || touchStartY === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null; touchStartY = null;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) handleNext(); else handlePrev();
+        }
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
