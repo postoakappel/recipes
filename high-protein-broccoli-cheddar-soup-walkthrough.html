@@ -10,7 +10,8 @@
     :root {
       --bg: #f6efe6;
       --bg-accent: #efe4d5;
-      --card: #fffdf9;
+      --card: #F1EFE8;
+      --surface: #F1EFE8;
       --card-soft: #faf4ec;
       --ink: #2c2019;
       --ink-muted: #6e5a4e;
@@ -70,20 +71,34 @@
     .progress-fill { height: 100%; width: 16.67%; background: linear-gradient(90deg, var(--gold), var(--chili)); border-radius: 999px; transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
     .stage { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 18px 22px 12px; touch-action: pan-y; }
     .step-view { flex: 1; display: flex; flex-direction: column; will-change: transform, opacity; }
-    .slide-in-right { animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .slide-in-left { animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .fade-in { animation: fadeIn 0.28s ease both; }
-    @keyframes slideInRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .visual-box {
-      background: linear-gradient(180deg, #fbf4ea 0%, #f5eadc 100%);
-      border: 1px solid var(--border); border-radius: var(--radius-md);
-      height: 176px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px; position: relative; overflow: hidden; flex-shrink: 0;
+      background: #F1EFE8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
     }
-    .visual-box.compact { height: 112px; margin-bottom: 14px; }
-    .visual-box svg { width: 100%; height: 100%; max-width: 260px; }
+    .visual-box.compact {
+      margin-bottom: 14px;
+    }
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
+    }
     .step-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); margin-bottom: 4px; }
     .step-title { font-family: var(--font-serif); font-size: clamp(1.42rem, 4vw, 1.85rem); font-weight: 700; line-height: 1.18; color: var(--ink); margin: 0 0 10px; }
     .step-lead { font-size: 1.02rem; color: var(--ink-muted); margin: 0 0 16px; }
@@ -160,40 +175,13 @@
     }
     .dot.active { width: 22px; background: var(--chili); }
     .dot:hover:not(.active) { background: #bfa78e; }
-    .closed-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; animation: fadeIn 0.3s ease both; }
+    .closed-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; }
     .closed-icon { width: 78px; height: 78px; border-radius: 999px; background: var(--chili-soft); color: var(--chili); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
     .closed-title { font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 8px; color: var(--ink); }
     .closed-text { color: var(--ink-muted); font-size: 0.96rem; max-width: 340px; margin: 0 0 26px; }
     .closed-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px; }
     .closed-actions .nav-btn { width: 100%; }
     .hint-bar { text-align: center; font-size: 0.78rem; color: var(--ink-subtle); user-select: none; }
-    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-    @keyframes steamRise { 0% { opacity: 0; transform: translateY(8px) scaleX(0.95); } 35% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-22px) scaleX(1.08); } }
-    @keyframes chopMotion { 0%, 100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-7deg) translateY(-6px); } 55% { transform: rotate(2deg) translateY(4px); } 70% { transform: rotate(0deg) translateY(0); } }
-    @keyframes sizzleDot { 0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.9); } 50% { opacity: 1; transform: translateY(-5px) scale(1.25); } }
-    @keyframes dropBean { 0% { opacity: 0; transform: translateY(-26px) rotate(-18deg); } 35% { opacity: 1; } 75% { opacity: 1; transform: translateY(14px) rotate(12deg); } 100% { opacity: 0; transform: translateY(22px) rotate(18deg); } }
-    @keyframes stirSpoon { 0%, 100% { transform: translateX(-6px) rotate(-6deg); } 50% { transform: translateX(8px) rotate(7deg); } }
-    @keyframes bubblePop { 0% { opacity: 0; transform: translateY(6px) scale(0.4); } 45% { opacity: 0.9; transform: translateY(-4px) scale(1); } 85% { opacity: 0.85; transform: translateY(-14px) scale(1.15); } 100% { opacity: 0; transform: translateY(-18px) scale(1.3); } }
-    @keyframes flameGlow { 0%, 100% { transform: scaleY(1); opacity: 0.85; } 50% { transform: scaleY(1.18); opacity: 1; } }
-    @keyframes sparkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
-    .anim-float { animation: floatSoft 3.4s ease-in-out infinite; transform-origin: center; }
-    .anim-chop { animation: chopMotion 2.4s ease-in-out infinite; transform-origin: 170px 72px; }
-    .anim-steam-1 { animation: steamRise 2.6s ease-out infinite; }
-    .anim-steam-2 { animation: steamRise 2.6s ease-out 0.8s infinite; }
-    .anim-steam-3 { animation: steamRise 2.6s ease-out 1.5s infinite; }
-    .anim-sizzle-1 { animation: sizzleDot 1.3s ease-in-out infinite; }
-    .anim-sizzle-2 { animation: sizzleDot 1.5s ease-in-out 0.4s infinite; }
-    .anim-sizzle-3 { animation: sizzleDot 1.2s ease-in-out 0.8s infinite; }
-    .anim-drop-1 { animation: dropBean 2.2s ease-in infinite; }
-    .anim-drop-2 { animation: dropBean 2.2s ease-in 0.7s infinite; }
-    .anim-drop-3 { animation: dropBean 2.2s ease-in 1.4s infinite; }
-    .anim-stir { animation: stirSpoon 2.8s ease-in-out infinite; transform-origin: 150px 58px; }
-    .anim-bubble-1 { animation: bubblePop 2.0s ease-in-out infinite; }
-    .anim-bubble-2 { animation: bubblePop 2.3s ease-in-out 0.6s infinite; }
-    .anim-bubble-3 { animation: bubblePop 1.9s ease-in-out 1.2s infinite; }
-    .anim-flame { animation: flameGlow 1.1s ease-in-out infinite; transform-origin: center bottom; }
-    .anim-sparkle-1 { animation: sparkle 2.4s ease-in-out infinite; }
-    .anim-sparkle-2 { animation: sparkle 2.8s ease-in-out 0.9s infinite; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
@@ -203,8 +191,6 @@
       .topbar { padding: 14px 16px 12px; }
       .progress-wrap { padding: 0 16px; }
       .stage { padding: 14px 16px 10px; }
-      .visual-box { height: 152px; }
-      .visual-box.compact { height: 96px; }
       .footer { padding: 12px 16px 16px; }
       .nav-btn { min-width: 78px; height: 50px; padding: 0 12px; font-size: 0.9rem; }
       .nav-label { display: none; }
@@ -259,8 +245,8 @@
   <script>
     (function () {
       const INGREDIENTS = [{"id": "chicken", "name": "Cooked skinless chicken breast, shredded", "standard": "½ cup", "metric": "70g", "oz": "~2.50 oz"}, {"id": "cheddar", "name": "Reduced-fat sharp cheddar, grated", "standard": "~⅓ cup", "metric": "35g", "oz": "~1.20 oz"}, {"id": "cottage", "name": "0% fat-free cottage cheese", "standard": "~¼ cup", "metric": "50g", "oz": "~1.80 oz"}, {"id": "broccoli", "name": "Broccoli florets, chopped", "standard": "~¾ cup", "metric": "75g", "oz": "~2.60 oz"}, {"id": "carrot", "name": "Shredded carrot", "standard": "~¼ cup", "metric": "30g", "oz": "~1.10 oz"}, {"id": "broth", "name": "Chicken broth (210 ml)", "standard": "~⅞ cup", "metric": "210g", "oz": "~7.10 fl oz"}, {"id": "sp", "name": "Salt & black pepper", "standard": "To taste", "metric": "—", "oz": "—"}];
-      const SVGS = {"serve": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <path class=\"anim-steam-1\" d=\"M104 82c-8-14 8-22 2-36\" stroke=\"#b99c84\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-2\" d=\"M130 78c8-15-8-24-2-38\" stroke=\"#b84423\" stroke-opacity=\"0.5\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n        <path class=\"anim-steam-3\" d=\"M156 82c-7-13 8-22 1-35\" stroke=\"#b99c84\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n        <path d=\"M58 96h144c0 34-28 54-72 54s-72-20-72-54z\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <path d=\"M76 118c10 14 28 22 54 22\" stroke=\"#f0e4d6\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"104\" y=\"146\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#e3d3c1\"/>\n        <ellipse cx=\"130\" cy=\"96\" rx=\"72\" ry=\"15\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"96\" rx=\"64\" ry=\"11\" fill=\"#b84423\"/>\n        <circle cx=\"110\" cy=\"96\" r=\"4.5\" fill=\"#7e2824\"/>\n        <circle cx=\"138\" cy=\"98\" r=\"4\" fill=\"#e58c3c\"/>\n        <circle cx=\"148\" cy=\"94\" r=\"3\" fill=\"#7aa062\"/>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\"><path d=\"M48 74l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/></g>\n        <g class=\"anim-sparkle-2\" fill=\"#b84423\"><path d=\"M212 66l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/></g>\n      </svg>", "simmer": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <circle class=\"anim-bubble-1\" cx=\"102\" cy=\"76\" r=\"5\" fill=\"#fffdf9\" fill-opacity=\"0.7\" stroke=\"#b84423\" stroke-width=\"1.8\"/>\n        <circle class=\"anim-bubble-2\" cx=\"132\" cy=\"70\" r=\"7\" fill=\"#fffdf9\" fill-opacity=\"0.7\" stroke=\"#b84423\" stroke-width=\"1.8\"/>\n        <circle class=\"anim-bubble-3\" cx=\"160\" cy=\"77\" r=\"4.5\" fill=\"#fffdf9\" fill-opacity=\"0.7\" stroke=\"#b84423\" stroke-width=\"1.8\"/>\n        <path d=\"M56 100h-10a6 6 0 0 1 0-12h10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <path d=\"M204 100h10a6 6 0 0 0 0-12h-10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"60\" y=\"82\" width=\"140\" height=\"58\" rx=\"18\" fill=\"#a83d1f\" stroke=\"#782913\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"82\" rx=\"70\" ry=\"12\" fill=\"#822c15\" stroke=\"#63200d\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"83\" rx=\"60\" ry=\"8\" fill=\"#cb4b27\"/>\n        <ellipse cx=\"114\" cy=\"83\" rx=\"12\" ry=\"3\" fill=\"#e5714c\" opacity=\"0.55\"/>\n        <g class=\"anim-flame\">\n          <path d=\"M98 158c0-9 6-14 6-14s6 5 6 14a6 6 0 1 1-12 0z\" fill=\"#e08b26\"/>\n          <path d=\"M124 158c0-11 7-17 7-17s7 6 7 17a7 7 0 1 1-14 0z\" fill=\"#d94e28\"/>\n          <path d=\"M152 158c0-9 6-14 6-14s6 5 6 14a6 6 0 1 1-12 0z\" fill=\"#e08b26\"/>\n        </g>\n      </svg>", "mix": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <g class=\"anim-stir\">\n          <line x1=\"154\" y1=\"30\" x2=\"128\" y2=\"96\" stroke=\"#8f6a43\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n          <ellipse cx=\"126\" cy=\"96\" rx=\"12\" ry=\"6\" fill=\"#d8c3ad\" stroke=\"#8f6a43\" stroke-width=\"2\"/>\n        </g>\n        <path d=\"M62 88h136c0 38-28 58-68 58s-68-20-68-58z\" fill=\"#fffdf9\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"88\" rx=\"68\" ry=\"13\" fill=\"#f5eadc\" stroke=\"#c8b39e\" stroke-width=\"3\"/>\n        <ellipse cx=\"130\" cy=\"90\" rx=\"56\" ry=\"8\" fill=\"#e6cfa8\"/>\n        <circle class=\"anim-sizzle-1\" cx=\"102\" cy=\"70\" r=\"3\" fill=\"#c98a2c\"/>\n        <circle class=\"anim-sizzle-2\" cx=\"158\" cy=\"64\" r=\"2.8\" fill=\"#b84423\"/>\n        <rect x=\"104\" y=\"142\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#e3d3c1\"/>\n      </svg>", "overview": "<svg viewBox=\"0 0 260 120\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"68\" y=\"20\" width=\"124\" height=\"82\" rx=\"14\" fill=\"#fffdf9\" stroke=\"#d8c3ad\" stroke-width=\"2.5\"/>\n        <rect x=\"68\" y=\"20\" width=\"124\" height=\"20\" rx=\"10\" fill=\"#b84423\"/>\n        <rect x=\"68\" y=\"30\" width=\"124\" height=\"10\" fill=\"#b84423\"/>\n        <circle cx=\"84\" cy=\"30\" r=\"3\" fill=\"#f9ebe4\"/>\n        <circle cx=\"96\" cy=\"30\" r=\"3\" fill=\"#f9ebe4\"/>\n        <line x1=\"86\" y1=\"56\" x2=\"146\" y2=\"56\" stroke=\"#c9b49f\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"86\" y1=\"70\" x2=\"170\" y2=\"70\" stroke=\"#e2d3c2\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <line x1=\"86\" y1=\"84\" x2=\"158\" y2=\"84\" stroke=\"#e2d3c2\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        <g class=\"anim-float\">\n          <circle cx=\"176\" cy=\"84\" r=\"14\" fill=\"#586f4f\"/>\n          <path d=\"M170 84l4 4 8-9\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        </g>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\">\n          <path d=\"M44 42l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z\"/>\n        </g>\n        <g class=\"anim-sparkle-2\" fill=\"#b84423\">\n          <path d=\"M218 28l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"/>\n        </g>\n      </svg>", "blend": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <rect x=\"92\" y=\"118\" width=\"76\" height=\"32\" rx=\"10\" fill=\"#4f433b\" stroke=\"#2c2019\" stroke-width=\"2.5\"/>\n        <circle cx=\"130\" cy=\"134\" r=\"7\" fill=\"#b84423\"/>\n        <path d=\"M96 48h68l-8 70h-52l-8-70z\" fill=\"#eef4f7\" fill-opacity=\"0.85\" stroke=\"#8c9ba5\" stroke-width=\"2.5\"/>\n        <path d=\"M92 48h76a4 4 0 0 0 0-8h-76a4 4 0 0 0 0 8z\" fill=\"#4f433b\"/>\n        <path d=\"M102 78h56l-5 38h-46l-5-38z\" fill=\"#f4e0b8\" opacity=\"0.9\"/>\n        <g class=\"anim-sparkle-1\" fill=\"#c98a2c\">\n          <circle cx=\"118\" cy=\"92\" r=\"3.5\"/>\n        </g>\n        <g class=\"anim-sparkle-2\" fill=\"#586f4f\">\n          <circle cx=\"142\" cy=\"98\" r=\"3\"/>\n        </g>\n        <path class=\"anim-stir\" d=\"M130 112v-22\" stroke=\"#8f6a43\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n      </svg>", "combine": "<svg viewBox=\"0 0 260 176\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n        <g class=\"anim-drop-1\"><circle cx=\"96\" cy=\"52\" r=\"8\" fill=\"#cf4327\" stroke=\"#962b16\" stroke-width=\"2\"/></g>\n        <g class=\"anim-drop-2\"><ellipse cx=\"124\" cy=\"48\" rx=\"9\" ry=\"5.5\" fill=\"#c98a2c\" stroke=\"#8a5a18\" stroke-width=\"1.8\"/></g>\n        <g class=\"anim-drop-3\"><circle cx=\"152\" cy=\"52\" r=\"5\" fill=\"#7aa062\"/></g>\n        <g class=\"anim-stir\">\n          <line x1=\"152\" y1=\"30\" x2=\"132\" y2=\"96\" stroke=\"#b88454\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n          <line x1=\"152\" y1=\"30\" x2=\"132\" y2=\"96\" stroke=\"#d4a373\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </g>\n        <path d=\"M56 106h-10a6 6 0 0 1 0-12h10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <path d=\"M204 106h10a6 6 0 0 0 0-12h-10\" stroke=\"#4c3d34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n        <rect x=\"60\" y=\"88\" width=\"140\" height=\"62\" rx=\"18\" fill=\"#b84423\" stroke=\"#852e16\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"88\" rx=\"70\" ry=\"12\" fill=\"#8f3018\" stroke=\"#6f220f\" stroke-width=\"2.5\"/>\n        <ellipse cx=\"130\" cy=\"89\" rx=\"60\" ry=\"8\" fill=\"#d2522e\"/>\n        <rect x=\"62\" y=\"106\" width=\"136\" height=\"6\" rx=\"3\" fill=\"#c95d3c\" opacity=\"0.5\"/>\n      </svg>"};
-      const STEPS = [{"id": "overview", "badge": "Overview", "nextLabel": "Start", "type": "overview"}, {"id": "simmer", "badge": "Step 1 of 5", "kicker": "Step 1 • Simmer", "title": "Simmer the vegetables", "lead": "Pour chicken broth into a saucepan over medium-high heat with chopped broccoli and shredded carrot.", "svgKey": "simmer", "nextLabel": "Next", "bullets": ["Bring to a boil, then lower heat and simmer 8–10 minutes until tender."]}, {"id": "warm", "badge": "Step 2 of 5", "kicker": "Step 2 • Warm", "title": "Add shredded chicken", "lead": "Stir in the shredded cooked skinless chicken breast and heat through for 2 minutes.", "svgKey": "combine", "nextLabel": "Next", "chips": [{"label": "½ c. (70g) cooked chicken", "optional": false}]}, {"id": "blend", "badge": "Step 3 of 5", "kicker": "Step 3 • Blend", "title": "Blend cottage cheese smooth", "lead": "While the veggies simmer, blend the 0% fat-free cottage cheese until completely smooth.", "svgKey": "blend", "nextLabel": "Next", "note": "Add 1–2 tablespoons of warm broth if it needs help blending.", "noteType": "sage"}, {"id": "cheese", "badge": "Step 4 of 5", "kicker": "Step 4 • Off Heat", "title": "Stir in cheeses off heat", "lead": "Remove the pan from heat completely so the low-fat dairy doesn’t split.", "svgKey": "mix", "nextLabel": "Next", "bullets": ["Stir in the blended cottage cheese first.", "Gradually fold in grated cheddar until smooth and melted.", "Season with salt and black pepper."]}, {"id": "serve", "badge": "Step 5 of 5", "kicker": "Step 5 • Serve", "title": "Enjoy warm & creamy", "lead": "Ladle into a bowl and enjoy (~305 cal / ~41g protein).", "svgKey": "serve", "nextLabel": "Done"}];
+      const OVERVIEW_IMG = `<img src="high-protein-broccoli-cheddar-soup-walkthrough.jpg" alt="High Protein Broccoli Cheddar Soup" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />`;
+const STEPS = [{"id": "overview", "badge": "Overview", "nextLabel": "Start", "type": "overview"}, {"id": "simmer", "badge": "Step 1 of 5", "kicker": "Step 1 • Simmer", "title": "Simmer the vegetables", "lead": "Pour chicken broth into a saucepan over medium-high heat with chopped broccoli and shredded carrot.", "svgKey": "simmer", "nextLabel": "Next", "bullets": ["Bring to a boil, then lower heat and simmer 8–10 minutes until tender."], "img": "high-protein-broccoli-cheddar-soup-step-1.jpg", "imgAlt": "Simmering broccoli florets and shredded carrots in golden chicken broth"}, {"id": "warm", "badge": "Step 2 of 5", "kicker": "Step 2 • Warm", "title": "Add shredded chicken", "lead": "Stir in the shredded cooked skinless chicken breast and heat through for 2 minutes.", "svgKey": "combine", "nextLabel": "Next", "chips": [{"label": "½ c. (70g) cooked chicken", "optional": false}], "img": "high-protein-broccoli-cheddar-soup-step-2.jpg", "imgAlt": "Adding shredded cooked chicken breast to the simmering broccoli-carrot soup"}, {"id": "blend", "badge": "Step 3 of 5", "kicker": "Step 3 • Blend", "title": "Blend cottage cheese smooth", "lead": "While the veggies simmer, blend the 0% fat-free cottage cheese until completely smooth.", "svgKey": "blend", "nextLabel": "Next", "note": "Add 1–2 tablespoons of warm broth if it needs help blending.", "noteType": "sage", "img": "high-protein-broccoli-cheddar-soup-step-3.jpg", "imgAlt": "Blending fat-free cottage cheese until velvety smooth in a countertop blender"}, {"id": "cheese", "badge": "Step 4 of 5", "kicker": "Step 4 • Off Heat", "title": "Stir in cheeses off heat", "lead": "Remove the pan from heat completely so the low-fat dairy doesn’t split.", "svgKey": "mix", "nextLabel": "Next", "bullets": ["Stir in the blended cottage cheese first.", "Gradually fold in grated cheddar until smooth and melted.", "Season with salt and black pepper."], "img": "high-protein-broccoli-cheddar-soup-step-4.jpg", "imgAlt": "Stirring blended cottage cheese, shredded cheddar, salt, and pepper into the soup off heat"}, {"id": "serve", "badge": "Step 5 of 5", "kicker": "Step 5 • Serve", "title": "Enjoy warm & creamy", "lead": "Ladle into a bowl and enjoy (~305 cal / ~41g protein).", "svgKey": "serve", "nextLabel": "Done", "img": "high-protein-broccoli-cheddar-soup-step-5.jpg", "imgAlt": "Steaming bowl of creamy high-protein broccoli cheddar soup with napkin and spoon"}];
       const RECIPE_TITLE = "High Protein Broccoli Cheddar Soup";
       const OVERVIEW_KICKER = "Ingredients \u2022 1 Serving (~305 cal / ~41g P)";
       const OVERVIEW_NOTE = "<strong>Macros (est.):</strong> ~305 cal | ~41g P | ~10g C | ~9g F | ~2.8g Fibre \u2022 Verdict: 9.24/10.";
@@ -319,7 +305,7 @@
         }).join("");
 
         return `
-          <div class="visual-box compact">${SVGS.overview}</div>
+          <div class="visual-box compact">${OVERVIEW_IMG}</div>
           <div class="step-kicker">${OVERVIEW_KICKER}</div>
           <h1 class="step-title">${RECIPE_TITLE}</h1>
           <div class="ing-header">
@@ -350,7 +336,7 @@
           : "";
 
         return `
-          <div class="visual-box">${SVGS[step.svgKey] || SVGS.overview}</div>
+          <div class="visual-box"><img src="${step.img}" alt="${step.imgAlt}" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
           <div class="step-kicker">${step.kicker}</div>
           <h1 class="step-title">${step.title}</h1>
           <p class="step-lead">${step.lead}</p>
