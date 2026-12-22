@@ -74,12 +74,35 @@
     .fav-btn.is-fav { color: var(--fav); background: var(--fav-soft); border-color: var(--fav); }
     .hidden { display: none !important; }
     #empty { display: none; color: var(--muted); padding: 2rem 0; text-align: center; }
+    .header-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .sync-area { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+    .sync-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 999px; padding: 0.38rem 0.85rem; font-size: 0.85rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    .sync-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .sync-btn:disabled { opacity: 0.6; cursor: wait; }
+    .sync-status { font-size: 0.78rem; color: var(--muted); min-height: 1.1em; }
+    .sync-status.ok { color: var(--accent); }
+    .sync-status.err { color: var(--fav); }
   </style>
 </head>
 <body>
   <header>
-    <h1>Recipe Walkthroughs</h1>
-    <p class="subtitle">Search by dish, category, or ingredient</p>
+    <div class="header-row">
+      <div>
+        <h1>Recipe Walkthroughs</h1>
+        <p class="subtitle">Search by dish, category, or ingredient</p>
+      </div>
+      <div class="sync-area">
+        <button type="button" id="sync-btn" class="sync-btn" title="Sync Drive changes to GitHub Pages">&#8635; Sync</button>
+        <span id="sync-status" class="sync-status" aria-live="polite"></span>
+      </div>
+    </div>
   </header>
   <div class="controls">
     <div class="controls-inner">
@@ -147,6 +170,56 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(favorites)));
         } catch (_) {}
+      }
+
+      const syncBtn = document.getElementById('sync-btn');
+      const syncStatusEl = document.getElementById('sync-status');
+
+      function setSyncStatus(text, cls) {
+        if (!syncStatusEl) return;
+        syncStatusEl.textContent = text || '';
+        syncStatusEl.className = 'sync-status' + (cls ? ' ' + cls : '');
+      }
+
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function() {
+          if (!FAVORITES_API_URL) {
+            setSyncStatus('Sync URL not configured.', 'err');
+            return;
+          }
+          const passcode = getPasscode();
+          if (!passcode) return;
+
+          syncBtn.disabled = true;
+          syncBtn.textContent = 'Syncing…';
+          setSyncStatus('Checking Drive & pushing changes…', '');
+
+          fetch(FAVORITES_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'sync', passcode: passcode })
+          })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+              if (data && data.unauthorized) {
+                try { localStorage.removeItem(PASSCODE_KEY); } catch (_) {}
+                setSyncStatus('Incorrect passphrase.', 'err');
+                return;
+              }
+              if (data && data.ok) {
+                setSyncStatus('Synced ' + (data.count || 0) + ' pages! Refresh in ~1–2 min.', 'ok');
+                return;
+              }
+              setSyncStatus((data && data.error) ? 'Sync failed: ' + data.error : 'Sync failed — try again.', 'err');
+            })
+            .catch(function() {
+              setSyncStatus('Sync failed or timed out — try again.', 'err');
+            })
+            .finally(function() {
+              syncBtn.disabled = false;
+              syncBtn.innerHTML = '&#8635; Sync';
+            });
+        });
       }
 
       function renderFavoritesUI() {
