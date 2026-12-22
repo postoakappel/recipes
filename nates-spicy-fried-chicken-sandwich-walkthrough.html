@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nate’s Spicy Fried Chicken Sandwich</title>
+  <meta name="category" content="Entrée, Sandwich" />
+  <meta name="tags" content="Chicken, Fried, Spicy, Pickles, Spice Blend" />
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --bg-accent: #efe4d5;
+      --card: #F1EFE8;
+      --card-soft: #faf4ec;
+      --ink: #2c2019;
+      --ink-muted: #6e5a4e;
+      --ink-subtle: #968274;
+      --chili: #b84423;
+      --chili-dark: #943419;
+      --chili-soft: #f9ebe4;
+      --sage: #586f4f;
+      --sage-soft: #edf3ea;
+      --gold: #c98a2c;
+      --border: #e0d6c7;
+      --shadow: 0 18px 50px rgba(61, 37, 22, 0.10), 0 4px 12px rgba(61, 37, 22, 0.05);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(201, 138, 44, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(184, 68, 35, 0.09), transparent 45%),
+        var(--bg);
+      color: var(--ink); font-family: var(--font-sans); line-height: 1.5;
+    }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; min-height: 100dvh;
+    }
+    .app-shell { width: 100%; max-width: 580px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
+      display: flex; flex-direction: column; min-height: min(720px, calc(100dvh - 32px));
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); }
+    .brand-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .step-badge {
+      font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); background: var(--card-soft);
+      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums;
+    }
+    .close-btn {
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink-muted); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+    .close-btn:hover { background: var(--chili-soft); color: var(--chili); border-color: rgba(184, 68, 35, 0.35); transform: scale(1.05); }
+    .close-btn:active { transform: scale(0.95); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 14.3%; background: linear-gradient(90deg, var(--gold), var(--chili)); border-radius: 999px; transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .stage { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 18px 22px 12px; touch-action: pan-y; }
+    .step-view { flex: 1; display: flex; flex-direction: column; }
+    .visual-box {
+      background: #F1EFE8;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .visual-box.compact { margin-bottom: 12px; }
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
+    }
+    .step-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chili); margin-bottom: 4px; }
+    .step-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
+    .step-lead { font-size: 0.98rem; color: var(--ink-muted); margin: 0 0 12px; line-height: 1.5; }
+    .section-label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-subtle); margin: 12px 0 6px; }
+    .note-box {
+      background: var(--chili-soft); border: 1px solid rgba(184, 68, 35, 0.16); border-radius: var(--radius-sm);
+      padding: 10px 13px; font-size: 0.86rem; color: var(--ink-muted); margin-top: 10px; line-height: 1.45;
+    }
+    .note-box.sage { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.22); }
+    .note-box strong { color: var(--ink); }
+    .controls-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin: 8px 0 6px;
+    }
+    .ing-count { font-size: 0.8rem; font-weight: 600; color: var(--ink-subtle); font-variant-numeric: tabular-nums; }
+    .pill-group { display: inline-flex; background: var(--bg-accent); border-radius: 999px; padding: 3px; gap: 2px; }
+    .pill-btn {
+      border: none; background: transparent; color: var(--ink-muted); font-size: 0.74rem; font-weight: 700;
+      padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: background 0.16s ease, color 0.16s ease;
+    }
+    .pill-btn.active { background: #fffdf9; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .ing-item {
+      width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 11px; cursor: pointer; color: var(--ink); font-family: inherit;
+      transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .ing-item:hover { border-color: rgba(184, 68, 35, 0.35); }
+    .ing-item.checked { opacity: 0.62; background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.28); }
+    .ing-check {
+      width: 20px; height: 20px; border-radius: 6px; border: 1.8px solid var(--border);
+      background: #fffdf9; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: #fffdf9;
+    }
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); }
+    .ing-text { display: flex; flex-direction: column; min-width: 0; }
+    .ing-name { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+    .ing-item.checked .ing-name { text-decoration: line-through; }
+    .ing-amt { font-size: 0.8rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .sub-card {
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px 14px; margin-top: 12px;
+    }
+    .sub-card h2 { font-family: var(--font-serif); font-size: 1.1rem; margin: 0 0 6px; color: var(--ink); }
+    .sub-list { margin: 6px 0 8px; padding-left: 18px; font-size: 0.86rem; color: var(--ink-muted); line-height: 1.5; }
+    .footer {
+      padding: 12px 20px 18px; border-top: 1px solid var(--border); background: var(--card);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: var(--border); cursor: pointer; transition: width 0.2s ease, background 0.2s ease;
+    }
+    .dot.active { width: 20px; background: var(--chili); }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+      background: #fffdf9; color: var(--ink); font-size: 0.9rem; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: rgba(184, 68, 35, 0.4); }
+    .nav-btn:active:not(:disabled) { transform: scale(0.97); }
+    .nav-btn.primary { background: var(--chili); color: #fffdf9; border-color: var(--chili); }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--chili-dark); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .hint-bar { text-align: center; font-size: 0.76rem; color: var(--ink-subtle); }
+    .closed-card { padding: 48px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .closed-card h2 { font-family: var(--font-serif); margin: 0; font-size: 1.5rem; }
+    .closed-card p { margin: 0; color: var(--ink-muted); max-width: 340px; }
+    .hidden { display: none !important; }
+    @media (max-width: 480px) {
+      body { padding: 10px; align-items: stretch; }
+      .card { border-radius: 22px; min-height: calc(100dvh - 46px); }
+      .topbar { padding: 14px 16px 12px; }
+      .progress-wrap { padding: 0 16px; }
+      .stage { padding: 14px 16px 10px; }
+      .footer { padding: 10px 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="card" id="card">
+      <header class="topbar" id="topbar">
+        <div class="brand">
+          <span class="brand-eyebrow">Turkey and the Wolf • New Orleans</span>
+          <span class="brand-title">Nate’s Spicy Fried Chicken Sandwich</span>
+        </div>
+        <div class="topbar-right">
+          <span class="step-badge" id="stepBadge">Overview</span>
+          <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <section class="stage" id="stage" aria-live="polite"></section>
+
+      <footer class="footer" id="footer">
+        <button type="button" class="nav-btn" id="prevBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Back</span>
+        </button>
+        <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
+        <button type="button" class="nav-btn primary" id="nextBtn">
+          <span id="nextLabel">Start</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </footer>
+    </main>
+    <div class="hint-bar" id="hintBar">Use ← / → arrow keys or swipe left/right to move between steps.</div>
+  </div>
+
+  <script>
+    (function () {
+      const HERO_IMG = "nates-spicy-fried-chicken-sandwich-walkthrough.jpg";
+      const SPICES_IMG = "nates-spicy-fried-chicken-sandwich-walkthrough-spices.jpg";
+      const BASE_SERVINGS = 4;
+
+      const INGREDIENTS = [
+        { group: "For Brining the Chicken", id: "brine_water", name: "Water (brine)", unit: "cup", baseVal: 4, ozVal: 32, gVal: 946 },
+        { group: "For Brining the Chicken", id: "brine_salt", name: "Kosher salt (Diamond Crystal, or ~half Morton)", unit: "cup", baseVal: 0.25, ozVal: 1.3, gVal: 36 },
+        { group: "For Brining the Chicken", id: "brine_sugar", name: "White sugar", unit: "tbsp", baseVal: 2, ozVal: 0.9, gVal: 25 },
+        { group: "For Brining the Chicken", id: "thighs", name: "Boneless skinless chicken thighs", altStandard: (s) => `${fmt(4 * s)} thighs (~${fmt(1.5 * s)} lbs)`, ozVal: 24, gVal: 680 },
+        { group: "For Frying the Chicken", id: "oil", name: "Vegetable oil for deep-frying", altStandard: (s) => `~${fmt(2 * s)} qt`, ozVal: 64, gVal: 1840 },
+        { group: "For Frying the Chicken", id: "cornstarch", name: "Cornstarch", unit: "cup", baseVal: 1, ozVal: 4.5, gVal: 128 },
+        { group: "For Frying the Chicken", id: "flour", name: "All-purpose flour", unit: "cup", baseVal: 0.5, ozVal: 2.1, gVal: 60 },
+        { group: "For Frying the Chicken", id: "fry_pepper", name: "Freshly ground black pepper", unit: "tsp", baseVal: 2, ozVal: 0.16, gVal: 4.5 },
+        { group: "For Frying the Chicken", id: "fry_salt", name: "Kosher salt (Diamond Crystal, or ~half Morton)", unit: "tsp", baseVal: 1, ozVal: 0.1, gVal: 3 },
+        { group: "For Frying the Chicken", id: "fry_cayenne", name: "Cayenne pepper", unit: "tsp", baseVal: 0.25, ozVal: 0.02, gVal: 0.5 },
+        { group: "For Frying the Chicken", id: "garlic_pwd", name: "Garlic powder", unit: "tsp", baseVal: 0.5, ozVal: 0.05, gVal: 1.5 },
+        { group: "For Frying the Chicken", id: "batter_water", name: "Water (batter)", unit: "cup", baseVal: 1, ozVal: 8, gVal: 237 },
+        { group: "For Frying the Chicken", id: "spice_blend_use", name: "Nate’s Spicy Chicken Spices (heaping)", unit: "cup", baseVal: 0.25, ozVal: 1.4, gVal: 40 },
+        { group: "Sandwiches", id: "butter", name: "Unsalted butter (room-temp, mayo-soft)", unit: "tsp", baseVal: 4, ozVal: 0.67, gVal: 19 },
+        { group: "Sandwiches", id: "rolls", name: "Martin’s potato sandwich rolls", altStandard: (s) => `${fmt(4 * s)} rolls`, ozVal: null, gVal: null },
+        { group: "Sandwiches", id: "mayo", name: "Mayo (Duke’s or bust, ~1 tsp per roll half)", unit: "tsp", baseVal: 8, ozVal: 1.3, gVal: 38 },
+        { group: "Sandwiches", id: "lettuce", name: "Bun-size pieces iceberg lettuce", altStandard: (s) => `${fmt(8 * s)} pieces`, ozVal: null, gVal: null },
+        { group: "Sandwiches", id: "pickles", name: "Drained dill pickle chips", altStandard: (s) => `${fmt(12 * s)}–${fmt(16 * s)} chips`, ozVal: null, gVal: null },
+        { group: "Sandwiches", id: "lemon", name: "Juicy lemon", altStandard: (s) => `${fmt(0.5 * s)} lemon`, ozVal: null, gVal: null }
+      ];
+
+      const SPICE_INGREDIENTS = [
+        { name: "Granulated chicken bouillon (preferably Totole; optional but optimal)", std: "1 tbsp", oz: "0.4 oz", g: "11 g" },
+        { name: "Lawry’s Seasoned Salt", std: "1/4 cup", oz: "1.9 oz", g: "55 g" },
+        { name: "Packed dark brown sugar (or light)", std: "1/4 cup", oz: "1.9 oz", g: "55 g" },
+        { name: "Cayenne pepper", std: "3 tbsp", oz: "0.6 oz", g: "16 g" },
+        { name: "Smoked Spanish paprika", std: "3 tbsp", oz: "0.7 oz", g: "20 g" },
+        { name: "Kosher salt (Diamond Crystal, or ~half Morton)", std: "2 tbsp", oz: "0.6 oz", g: "18 g" },
+        { name: "Freshly ground black pepper", std: "1 tbsp", oz: "0.24 oz", g: "7 g" }
+      ];
+
+      const STEPS = [
+        { id: "overview", badge: "Overview", nextLabel: "Start", type: "overview" },
+        { id: "spices", badge: "Sub-Recipe", kicker: "Sub-Recipe • Makes ~1 cup", title: "Nate’s Spicy Chicken Spices", lead: "Grind the chicken bouillon to the texture of sand (spice grinder, mortar & pestle, or sealed bag & whack it), sprinkle into a bowl, add the remaining spices, and mix well, breaking up any clumps.", img: SPICES_IMG, imgAlt: "Bowl of Nate's Spicy Chicken Spices beside a mortar and pestle", type: "spices", nextLabel: "Step 1" },
+        { id: "brine", badge: "Step 1 of 5", kicker: "Step 1 • Brine", title: "Brine the chicken thighs", lead: "Heat 4 cups water with the salt and sugar in a medium pot until dissolved; cool completely. Submerge chicken thighs (or use a large resealable bag) and refrigerate 2–12 hours.", img: "nates-spicy-fried-chicken-sandwich-walkthrough-step-1.jpg", imgAlt: "Boneless skinless chicken thighs submerged in brine inside a bowl", nextLabel: "Next" },
+        { id: "batter", badge: "Step 2 of 5", kicker: "Step 2 • Batter & Oil", title: "Prep batter & heat oil to 350°F", lead: "1 hour before frying, drain chicken, pat dry, and bring to room temp. Heat 2 inches of oil to 350°F in a medium heavy pot. Whisk cornstarch, flour, black pepper, salt, cayenne, garlic powder, and 1 cup water in a medium bowl.", img: "nates-spicy-fried-chicken-sandwich-walkthrough-step-2.jpg", imgAlt: "Whisking cornstarch batter in a bowl beside a heavy pot of frying oil", nextLabel: "Next" },
+        { id: "fry", badge: "Step 3 of 5", kicker: "Step 3 • Fry & Spice", title: "Fry crackly & toss in spices", lead: "Dunk thighs individually in batter; fry 2 first, wait 2–3 minutes, then add the other 2. Maintain ~325°F until super-crackly, light brown, and cooked through (~15 min). Drain, transfer to a mixing bowl, and immediately toss with a heaping 1/4 cup Nate’s Spicy Chicken Spices.", img: "nates-spicy-fried-chicken-sandwich-walkthrough-step-3.jpg", imgAlt: "Crispy fried chicken thighs tossed in red spicy seasoning blend in a mixing bowl", nextLabel: "Next" },
+        { id: "toast", badge: "Step 4 of 5", kicker: "Step 4 • Toast Rolls", title: "Butter & toast Martin’s rolls", lead: "Heat a cast-iron skillet or griddle over medium. Swipe 1/2 tsp room-temp butter onto the cut side of each roll half; toast in batches 30 sec–1 min until dark golden brown.", img: "nates-spicy-fried-chicken-sandwich-walkthrough-step-4.jpg", imgAlt: "Buttered potato roll halves toasting golden brown on a cast-iron skillet", nextLabel: "Next" },
+        { id: "assemble", badge: "Step 5 of 5", kicker: "Step 5 • Assemble", title: "Build & finish with lemon", lead: "Swipe ~1 tsp Duke’s mayo on each roll half. On each bottom roll, pile 2 iceberg lettuce leaves, 3–4 pickle chips, and a spicy chicken thigh. Squeeze a generous spritz of lemon juice over the chicken and top with the roll crown.", img: HERO_IMG, imgAlt: "Finished Nate's Spicy Fried Chicken Sandwich on a toasted potato roll with lettuce and pickles", nextLabel: "Done" }
+      ];
+
+      let state = { stepIndex: 0, unit: "standard", scale: 1, checked: {}, closed: false };
+
+      const topbarEl = document.getElementById("topbar");
+      const progressWrapEl = document.getElementById("progressWrap");
+      const progressBarEl = document.getElementById("progressBar");
+      const progressFillEl = document.getElementById("progressFill");
+      const stepBadgeEl = document.getElementById("stepBadge");
+      const stageEl = document.getElementById("stage");
+      const footerEl = document.getElementById("footer");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const nextLabelEl = document.getElementById("nextLabel");
+      const dotsEl = document.getElementById("dots");
+      const closeBtn = document.getElementById("closeBtn");
+      const hintBarEl = document.getElementById("hintBar");
+
+      function fmt(n) {
+        if (Math.abs(n - Math.round(n)) < 0.02) return String(Math.round(n));
+        if (Math.abs(n - 0.25) < 0.02) return "1/4";
+        if (Math.abs(n - 0.5) < 0.02) return "1/2";
+        if (Math.abs(n - 0.75) < 0.02) return "3/4";
+        return String(Math.round(n * 100) / 100).replace(/\.0+$/, "");
+      }
+
+      function formatAmount(item) {
+        const s = state.scale;
+        if (state.unit === "standard") {
+          if (item.altStandard) return item.altStandard(s);
+          const v = item.baseVal * s;
+          const u = item.unit + (v === 1 || item.unit === "tbsp" || item.unit === "tsp" ? "" : "s");
+          return `${fmt(v)} ${u}`;
+        }
+        if (state.unit === "oz") {
+          if (item.ozVal != null) return `${fmt(item.ozVal * s)} oz`;
+          return item.altStandard ? item.altStandard(s) : "";
+        }
+        if (item.gVal != null) return `${fmt(item.gVal * s)} g`;
+        return item.altStandard ? item.altStandard(s) : "";
+      }
+
+      function getCheckedCount() {
+        return INGREDIENTS.filter((item) => Boolean(state.checked[item.id])).length;
+      }
+
+      function renderDots() {
+        dotsEl.innerHTML = STEPS.map((step, i) => `
+          <button type="button" class="dot ${i === state.stepIndex ? "active" : ""}" role="tab"
+            aria-selected="${i === state.stepIndex ? "true" : "false"}"
+            aria-label="Go to ${step.badge}" data-step="${i}"></button>
+        `).join("");
+        dotsEl.querySelectorAll(".dot").forEach((dot) => {
+          dot.addEventListener("click", () => goToStep(Number(dot.getAttribute("data-step"))));
+        });
+      }
+
+      function renderOverviewHTML() {
+        const count = getCheckedCount();
+        const servings = BASE_SERVINGS * state.scale;
+        const groups = ["For Brining the Chicken", "For Frying the Chicken", "Sandwiches"];
+        const groupedHtml = groups.map((g) => {
+          const items = INGREDIENTS.filter((i) => i.group === g).map((item) => {
+            const isChecked = Boolean(state.checked[item.id]);
+            const amt = formatAmount(item);
+            return `
+              <li>
+                <button type="button" class="ing-item ${isChecked ? "checked" : ""}" data-ing="${item.id}" aria-pressed="${isChecked}">
+                  <span class="ing-check" aria-hidden="true">
+                    ${isChecked ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                  </span>
+                  <span class="ing-text">
+                    <span class="ing-name">${item.name}</span>
+                    <span class="ing-amt">${amt}</span>
+                  </span>
+                </button>
+              </li>
+            `;
+          }).join("");
+          return `<div class="section-label">${g}</div><ul class="ing-list">${items}</ul>`;
+        }).join("");
+
+        return `
+          <div class="visual-box compact"><img src="${HERO_IMG}" alt="Nate’s Spicy Fried Chicken Sandwich" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
+          <div class="step-kicker">Ingredients • ${servings} sandwiches</div>
+          <h1 class="step-title">Nate’s Spicy Fried Chicken Sandwich</h1>
+          <div class="controls-row">
+            <span class="ing-count" id="ingCount">${count} / ${INGREDIENTS.length} gathered</span>
+            <div class="pill-group" role="group" aria-label="Scale recipe">
+              <button type="button" class="pill-btn ${state.scale === 1 ? "active" : ""}" data-scale="1">1x</button>
+              <button type="button" class="pill-btn ${state.scale === 2 ? "active" : ""}" data-scale="2">2x</button>
+              <button type="button" class="pill-btn ${state.scale === 4 ? "active" : ""}" data-scale="4">4x</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="Measurement units">
+              <button type="button" class="pill-btn ${state.unit === "standard" ? "active" : ""}" data-unit="standard">Volume</button>
+              <button type="button" class="pill-btn ${state.unit === "oz" ? "active" : ""}" data-unit="oz">Ounces</button>
+              <button type="button" class="pill-btn ${state.unit === "metric" ? "active" : ""}" data-unit="metric">Grams</button>
+            </div>
+          </div>
+          ${groupedHtml}
+          <div class="note-box sage"><strong>Source:</strong> Turkey and the Wolf cookbook, New Orleans (p. 197 & p. 230). Cornstarch batter credited to Michael Solomonov / Federal Donuts.</div>
+        `;
+      }
+
+      function renderSpicesHTML(step) {
+        const listHtml = SPICE_INGREDIENTS.map((i) => {
+          const amt = state.unit === "oz" ? i.oz : (state.unit === "metric" ? i.g : i.std);
+          return `<li><strong>${amt}</strong> ${i.name}</li>`;
+        }).join("");
+        return `
+          <div class="visual-box"><img src="${step.img}" alt="${step.imgAlt}" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
+          <div class="step-kicker">${step.kicker}</div>
+          <h1 class="step-title">${step.title}</h1>
+          <div class="sub-card">
+            <h2>Spice Blend Ingredients</h2>
+            <ul class="sub-list">${listHtml}</ul>
+            <p class="step-lead" style="margin-bottom:0;">${step.lead}</p>
+          </div>
+          <div class="note-box">How long do spices last? That’s how long this lasts.</div>
+        `;
+      }
+
+      function renderStepHTML(step) {
+        return `
+          <div class="visual-box"><img src="${step.img}" alt="${step.imgAlt}" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
+          <div class="step-kicker">${step.kicker}</div>
+          <h1 class="step-title">${step.title}</h1>
+          <p class="step-lead">${step.lead}</p>
+        `;
+      }
+
+      function render() {
+        if (state.closed) {
+          topbarEl.classList.add("hidden");
+          progressWrapEl.classList.add("hidden");
+          footerEl.classList.add("hidden");
+          hintBarEl.classList.add("hidden");
+          stageEl.innerHTML = `
+            <div class="closed-card">
+              <h2>Walkthrough closed</h2>
+              <p>Ready to fry again whenever you are.</p>
+              <button type="button" class="nav-btn primary" id="reopenBtn">Reopen recipe</button>
+            </div>
+          `;
+          document.getElementById("reopenBtn").addEventListener("click", () => {
+            state.closed = false;
+            render();
+          });
+          return;
+        }
+
+        topbarEl.classList.remove("hidden");
+        progressWrapEl.classList.remove("hidden");
+        footerEl.classList.remove("hidden");
+        hintBarEl.classList.remove("hidden");
+
+        const step = STEPS[state.stepIndex];
+        stepBadgeEl.textContent = step.badge;
+        const pct = ((state.stepIndex + 1) / STEPS.length) * 100;
+        progressFillEl.style.width = `${pct}%`;
+        progressBarEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+
+        prevBtn.disabled = state.stepIndex === 0;
+        nextLabelEl.textContent = step.nextLabel;
+        renderDots();
+
+        let bodyHtml = "";
+        if (step.type === "overview") bodyHtml = renderOverviewHTML();
+        else if (step.type === "spices") bodyHtml = renderSpicesHTML(step);
+        else bodyHtml = renderStepHTML(step);
+
+        stageEl.innerHTML = `<div class="step-view">${bodyHtml}</div>`;
+        stageEl.scrollTop = 0;
+
+        if (step.type === "overview") {
+          stageEl.querySelectorAll(".ing-item").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-ing");
+              state.checked[id] = !state.checked[id];
+              render();
+            });
+          });
+          stageEl.querySelectorAll("[data-unit]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.unit = btn.getAttribute("data-unit");
+              render();
+            });
+          });
+          stageEl.querySelectorAll("[data-scale]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.scale = Number(btn.getAttribute("data-scale"));
+              render();
+            });
+          });
+        }
+      }
+
+      function goToStep(index) {
+        if (index < 0 || index >= STEPS.length) return;
+        state.stepIndex = index;
+        render();
+      }
+
+      prevBtn.addEventListener("click", () => goToStep(state.stepIndex - 1));
+      nextBtn.addEventListener("click", () => {
+        if (state.stepIndex === STEPS.length - 1) goToStep(0);
+        else goToStep(state.stepIndex + 1);
+      });
+      closeBtn.addEventListener("click", () => { state.closed = true; render(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (state.closed) return;
+        if (e.key === "ArrowRight") goToStep(state.stepIndex + 1);
+        if (e.key === "ArrowLeft") goToStep(state.stepIndex - 1);
+        if (e.key === "Escape") { state.closed = true; render(); }
+      });
+
+      let touchStartX = null;
+      stageEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stageEl.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (dx < -48) goToStep(state.stepIndex + 1);
+        if (dx > 48) goToStep(state.stepIndex - 1);
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
