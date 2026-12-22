@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Angus Barn Chocolate Chess Pie</title>
+  <meta name="category" content="Dessert, Pie" />
+  <meta name="tags" content="Chocolate, Baked, Whipped Cream" />
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --bg-accent: #efe4d5;
+      --card: #F1EFE8;
+      --card-soft: #faf4ec;
+      --ink: #2c2019;
+      --ink-muted: #6e5a4e;
+      --ink-subtle: #968274;
+      --chili: #8f472c;
+      --chili-dark: #6e331d;
+      --chili-soft: #f5ebe5;
+      --sage: #586f4f;
+      --sage-soft: #edf3ea;
+      --gold: #c98a2c;
+      --border: #e0d6c7;
+      --shadow: 0 18px 50px rgba(61, 37, 22, 0.10), 0 4px 12px rgba(61, 37, 22, 0.05);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(201, 138, 44, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(143, 71, 44, 0.09), transparent 45%),
+        var(--bg);
+      color: var(--ink); font-family: var(--font-sans); line-height: 1.5;
+    }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; min-height: 100dvh;
+    }
+    .app-shell { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
+      display: flex; flex-direction: column; min-height: min(690px, calc(100dvh - 32px));
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); }
+    .brand-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .step-badge {
+      font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); background: var(--card-soft);
+      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums;
+    }
+    .close-btn {
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink-muted); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+    .close-btn:hover { background: var(--chili-soft); color: var(--chili); border-color: rgba(143, 71, 44, 0.35); transform: scale(1.05); }
+    .close-btn:active { transform: scale(0.95); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 16.67%; background: linear-gradient(90deg, var(--gold), var(--chili)); border-radius: 999px; transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .stage { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 18px 22px 12px; touch-action: pan-y; }
+    .step-view { flex: 1; display: flex; flex-direction: column; }
+    .visual-box {
+      background: #F1EFE8;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .visual-box.compact {
+      margin-bottom: 14px;
+    }
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
+    }
+    .step-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chili); margin-bottom: 4px; }
+    .step-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
+    .step-lead { font-size: 1rem; color: var(--ink-muted); margin: 0 0 12px; line-height: 1.5; }
+    .note-box {
+      background: var(--chili-soft); border: 1px solid rgba(143, 71, 44, 0.16); border-radius: var(--radius-sm);
+      padding: 10px 13px; font-size: 0.87rem; color: var(--ink-muted); margin-top: 10px; line-height: 1.45;
+    }
+    .note-box.sage { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.22); }
+    .note-box strong { color: var(--ink); }
+    .controls-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin: 10px 0 8px;
+    }
+    .ing-count { font-size: 0.82rem; font-weight: 600; color: var(--ink-subtle); font-variant-numeric: tabular-nums; }
+    .pill-group { display: inline-flex; background: var(--bg-accent); border-radius: 999px; padding: 3px; gap: 2px; }
+    .pill-btn {
+      border: none; background: transparent; color: var(--ink-muted); font-size: 0.75rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: background 0.16s ease, color 0.16s ease;
+    }
+    .pill-btn.active { background: #fffdf9; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .ing-item {
+      width: 100%; display: flex; align-items: center; gap: 11px; text-align: left;
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; cursor: pointer; color: var(--ink); font-family: inherit;
+      transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .ing-item:hover { border-color: rgba(143, 71, 44, 0.35); }
+    .ing-item.checked { opacity: 0.62; background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.28); }
+    .ing-check {
+      width: 22px; height: 22px; border-radius: 7px; border: 1.8px solid var(--border);
+      background: #fffdf9; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: #fffdf9;
+    }
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); }
+    .ing-text { display: flex; flex-direction: column; min-width: 0; }
+    .ing-name { font-size: 0.94rem; font-weight: 600; color: var(--ink); }
+    .ing-item.checked .ing-name { text-decoration: line-through; }
+    .ing-amt { font-size: 0.82rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .footer {
+      padding: 12px 20px 18px; border-top: 1px solid var(--border); background: var(--card);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: var(--border); cursor: pointer; transition: width 0.2s ease, background 0.2s ease;
+    }
+    .dot.active { width: 20px; background: var(--chili); }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+      background: #fffdf9; color: var(--ink); font-size: 0.9rem; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: rgba(143, 71, 44, 0.4); }
+    .nav-btn:active:not(:disabled) { transform: scale(0.97); }
+    .nav-btn.primary { background: var(--chili); color: #fffdf9; border-color: var(--chili); }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--chili-dark); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .hint-bar { text-align: center; font-size: 0.76rem; color: var(--ink-subtle); }
+    .closed-card { padding: 48px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .closed-card h2 { font-family: var(--font-serif); margin: 0; font-size: 1.5rem; }
+    .closed-card p { margin: 0; color: var(--ink-muted); max-width: 340px; }
+    .hidden { display: none !important; }
+    @media (max-width: 480px) {
+      body { padding: 10px; align-items: stretch; }
+      .card { border-radius: 22px; min-height: calc(100dvh - 46px); }
+      .topbar { padding: 14px 16px 12px; }
+      .progress-wrap { padding: 0 16px; }
+      .stage { padding: 14px 16px 10px; }
+      .footer { padding: 10px 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="card" id="card">
+      <header class="topbar" id="topbar">
+        <div class="brand">
+          <span class="brand-eyebrow">The Angus Barn • Raleigh, NC</span>
+          <span class="brand-title">Angus Barn Chocolate Chess Pie</span>
+        </div>
+        <div class="topbar-right">
+          <span class="step-badge" id="stepBadge">Overview</span>
+          <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <section class="stage" id="stage" aria-live="polite"></section>
+
+      <footer class="footer" id="footer">
+        <button type="button" class="nav-btn" id="prevBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Back</span>
+        </button>
+        <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
+        <button type="button" class="nav-btn primary" id="nextBtn">
+          <span id="nextLabel">Start</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </footer>
+    </main>
+    <div class="hint-bar" id="hintBar">Use ← / → arrow keys or swipe left/right to move between steps.</div>
+  </div>
+
+  <script>
+    (function () {
+      const HERO_IMG = "angus-barn-chocolate-chess-pie-walkthrough.jpg";
+      const BASE_SERVINGS = 8;
+      const INGREDIENTS = [
+        { id: "crust", name: "Unbaked regular pie crust", unit: "crust", baseVal: 1, ozVal: null, gVal: null, label: { standard: "pie crust", oz: "pie crust", metric: "pie crust" } },
+        { id: "butter", name: "Salted butter", unit: "stick", baseVal: 0.75, altStandard: (s) => `${fmt(0.75 * s)} stick (${fmt(6 * s)} tbsp)`, ozVal: 3, gVal: 85 },
+        { id: "chocolate", name: "Semi-sweet chocolate", unit: "oz", baseVal: 2.5, ozVal: 2.5, gVal: 71 },
+        { id: "sugar", name: "Sugar", unit: "cup", baseVal: 1.25, ozVal: 8.8, gVal: 250 },
+        { id: "eggs", name: "Eggs, beaten", unit: "egg", baseVal: 2, ozVal: null, gVal: null, label: { standard: "beaten", oz: "beaten", metric: "beaten" } },
+        { id: "vanilla", name: "Vanilla extract", unit: "tsp", baseVal: 1, ozVal: 0.17, gVal: 4.2 },
+        { id: "salt", name: "Salt", text: "Dash (scaled to taste)" }
+      ];
+
+      const STEPS = [
+        { id: "overview", badge: "Overview", nextLabel: "Start", type: "overview" },
+        { id: "melt", badge: "Step 1 of 5", kicker: "Step 1 • Melt", title: "Melt butter & chocolate", lead: "Melt 3/4 stick salted butter and 2.5 oz semi-sweet chocolate together, then set aside.", img: "angus-barn-chocolate-chess-pie-walkthrough-step-1.jpg", imgAlt: "Melting salted butter and semi-sweet chocolate in a small saucepan", nextLabel: "Next" },
+        { id: "mix", badge: "Step 2 of 5", kicker: "Step 2 • Mix", title: "Mix the remaining ingredients", lead: "In a separate bowl, mix the sugar, beaten eggs, vanilla extract, and dash of salt together.", img: "angus-barn-chocolate-chess-pie-walkthrough-step-2.jpg", imgAlt: "Whisking beaten eggs, sugar, vanilla, and pinch of salt in a mixing bowl", nextLabel: "Next" },
+        { id: "combine", badge: "Step 3 of 5", kicker: "Step 3 • Combine", title: "Add melted butter & chocolate", lead: "Pour the melted butter and chocolate mixture into the bowl of sugar and egg mixture.", img: "angus-barn-chocolate-chess-pie-walkthrough-step-3.jpg", imgAlt: "Pouring melted chocolate-butter mixture into the bowl of sugar and egg mixture", nextLabel: "Next" },
+        { id: "bake", badge: "Step 4 of 5", kicker: "Step 4 • Bake", title: "Mix well, pour & bake at 350°F", lead: "Mix well. Pour into the unbaked regular pie crust and bake for 35 minutes at 350°F.", img: "angus-barn-chocolate-chess-pie-walkthrough-step-4.jpg", imgAlt: "Pouring glossy chocolate filling into an unbaked crimped pie crust in a pie dish", note: "Watch the bake time closely if scaling to multiple pies in the same oven.", noteType: "sage", nextLabel: "Next" },
+        { id: "serve", badge: "Step 5 of 5", kicker: "Step 5 • Serve", title: "Top with whipped cream", lead: "Top with freshly whipped cream, slice, and enjoy!", img: "angus-barn-chocolate-chess-pie-walkthrough-step-5.jpg", imgAlt: "Finished baked chocolate chess pie topped with whipped cream and a pie server", nextLabel: "Done" }
+      ];
+
+      let state = { stepIndex: 0, unit: "standard", scale: 1, checked: {}, closed: false };
+
+      const topbarEl = document.getElementById("topbar");
+      const progressWrapEl = document.getElementById("progressWrap");
+      const progressBarEl = document.getElementById("progressBar");
+      const progressFillEl = document.getElementById("progressFill");
+      const stepBadgeEl = document.getElementById("stepBadge");
+      const stageEl = document.getElementById("stage");
+      const footerEl = document.getElementById("footer");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const nextLabelEl = document.getElementById("nextLabel");
+      const dotsEl = document.getElementById("dots");
+      const closeBtn = document.getElementById("closeBtn");
+      const hintBarEl = document.getElementById("hintBar");
+
+      function fmt(n) {
+        if (Math.abs(n - Math.round(n)) < 0.01) return String(Math.round(n));
+        return String(Math.round(n * 100) / 100).replace(/\.0+$/, "");
+      }
+
+      function formatAmount(item) {
+        if (item.text) return item.text;
+        const s = state.scale;
+        if (state.unit === "standard") {
+          if (item.altStandard) return item.altStandard(s);
+          const v = item.baseVal * s;
+          const u = item.unit + (v === 1 || item.unit === "oz" || item.unit === "tsp" ? "" : "s");
+          return `${fmt(v)} ${u}`;
+        }
+        if (state.unit === "oz") {
+          if (item.ozVal != null) return `${fmt(item.ozVal * s)} oz`;
+          const v = item.baseVal * s;
+          return `${fmt(v)} ${item.unit}${v === 1 ? "" : "s"}`;
+        }
+        if (item.gVal != null) return `${fmt(item.gVal * s)} g`;
+        const v = item.baseVal * s;
+        return `${fmt(v)} ${item.unit}${v === 1 ? "" : "s"}`;
+      }
+
+      function getCheckedCount() {
+        return INGREDIENTS.filter((item) => Boolean(state.checked[item.id])).length;
+      }
+
+      function renderDots() {
+        dotsEl.innerHTML = STEPS.map((step, i) => `
+          <button type="button" class="dot ${i === state.stepIndex ? "active" : ""}" role="tab"
+            aria-selected="${i === state.stepIndex ? "true" : "false"}"
+            aria-label="Go to ${step.badge}" data-step="${i}"></button>
+        `).join("");
+        dotsEl.querySelectorAll(".dot").forEach((dot) => {
+          dot.addEventListener("click", () => goToStep(Number(dot.getAttribute("data-step"))));
+        });
+      }
+
+      function renderOverviewHTML() {
+        const count = getCheckedCount();
+        const pieCount = state.scale;
+        const servings = BASE_SERVINGS * state.scale;
+        const itemsHtml = INGREDIENTS.map((item) => {
+          const isChecked = Boolean(state.checked[item.id]);
+          const amt = formatAmount(item);
+          return `
+            <li>
+              <button type="button" class="ing-item ${isChecked ? "checked" : ""}" data-ing="${item.id}" aria-pressed="${isChecked}">
+                <span class="ing-check" aria-hidden="true">
+                  ${isChecked ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                </span>
+                <span class="ing-text">
+                  <span class="ing-name">${item.name}</span>
+                  <span class="ing-amt">${amt}</span>
+                </span>
+              </button>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <div class="visual-box compact"><img src="${HERO_IMG}" alt="Angus Barn Chocolate Chess Pie" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
+          <div class="step-kicker">Ingredients • ${pieCount} ${pieCount === 1 ? "pie" : "pies"} (${servings} servings)</div>
+          <h1 class="step-title">Angus Barn Chocolate Chess Pie</h1>
+          <div class="controls-row">
+            <span class="ing-count" id="ingCount">${count} / ${INGREDIENTS.length} gathered</span>
+            <div class="pill-group" role="group" aria-label="Scale recipe">
+              <button type="button" class="pill-btn ${state.scale === 1 ? "active" : ""}" data-scale="1">1x</button>
+              <button type="button" class="pill-btn ${state.scale === 2 ? "active" : ""}" data-scale="2">2x</button>
+              <button type="button" class="pill-btn ${state.scale === 4 ? "active" : ""}" data-scale="4">4x</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="Measurement units">
+              <button type="button" class="pill-btn ${state.unit === "standard" ? "active" : ""}" data-unit="standard">Volume</button>
+              <button type="button" class="pill-btn ${state.unit === "oz" ? "active" : ""}" data-unit="oz">Ounces</button>
+              <button type="button" class="pill-btn ${state.unit === "metric" ? "active" : ""}" data-unit="metric">Grams</button>
+            </div>
+          </div>
+          <ul class="ing-list">${itemsHtml}</ul>
+          <div class="note-box sage"><strong>Source:</strong> The Angus Barn Ltd., 9401 Glenwood Ave., Raleigh, NC 27617 • 919-781-2444 • www.angusbarn.com</div>
+        `;
+      }
+
+      function renderStepHTML(step) {
+        const noteHtml = step.note
+          ? `<div class="note-box ${step.noteType === "sage" ? "sage" : ""}">${step.note}</div>`
+          : "";
+        return `
+          <div class="visual-box"><img src="${step.img}" alt="${step.imgAlt}" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
+          <div class="step-kicker">${step.kicker}</div>
+          <h1 class="step-title">${step.title}</h1>
+          <p class="step-lead">${step.lead}</p>
+          ${noteHtml}
+        `;
+      }
+
+      function render() {
+        if (state.closed) {
+          topbarEl.classList.add("hidden");
+          progressWrapEl.classList.add("hidden");
+          footerEl.classList.add("hidden");
+          hintBarEl.classList.add("hidden");
+          stageEl.innerHTML = `
+            <div class="closed-card">
+              <h2>Walkthrough closed</h2>
+              <p>Ready to bake again whenever you are.</p>
+              <button type="button" class="nav-btn primary" id="reopenBtn">Reopen recipe</button>
+            </div>
+          `;
+          document.getElementById("reopenBtn").addEventListener("click", () => {
+            state.closed = false;
+            render();
+          });
+          return;
+        }
+
+        topbarEl.classList.remove("hidden");
+        progressWrapEl.classList.remove("hidden");
+        footerEl.classList.remove("hidden");
+        hintBarEl.classList.remove("hidden");
+
+        const step = STEPS[state.stepIndex];
+        stepBadgeEl.textContent = step.badge;
+        const pct = ((state.stepIndex + 1) / STEPS.length) * 100;
+        progressFillEl.style.width = `${pct}%`;
+        progressBarEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+
+        prevBtn.disabled = state.stepIndex === 0;
+        nextLabelEl.textContent = step.nextLabel;
+        renderDots();
+
+        stageEl.innerHTML = `<div class="step-view">${step.type === "overview" ? renderOverviewHTML() : renderStepHTML(step)}</div>`;
+        stageEl.scrollTop = 0;
+
+        if (step.type === "overview") {
+          stageEl.querySelectorAll(".ing-item").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-ing");
+              state.checked[id] = !state.checked[id];
+              render();
+            });
+          });
+          stageEl.querySelectorAll("[data-unit]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.unit = btn.getAttribute("data-unit");
+              render();
+            });
+          });
+          stageEl.querySelectorAll("[data-scale]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.scale = Number(btn.getAttribute("data-scale"));
+              render();
+            });
+          });
+        }
+      }
+
+      function goToStep(index) {
+        if (index < 0 || index >= STEPS.length) return;
+        state.stepIndex = index;
+        render();
+      }
+
+      prevBtn.addEventListener("click", () => goToStep(state.stepIndex - 1));
+      nextBtn.addEventListener("click", () => {
+        if (state.stepIndex === STEPS.length - 1) {
+          goToStep(0);
+        } else {
+          goToStep(state.stepIndex + 1);
+        }
+      });
+      closeBtn.addEventListener("click", () => {
+        state.closed = true;
+        render();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (state.closed) return;
+        if (e.key === "ArrowRight") goToStep(state.stepIndex + 1);
+        if (e.key === "ArrowLeft") goToStep(state.stepIndex - 1);
+        if (e.key === "Escape") { state.closed = true; render(); }
+      });
+
+      let touchStartX = null;
+      stageEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stageEl.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (dx < -48) goToStep(state.stepIndex + 1);
+        if (dx > 48) goToStep(state.stepIndex - 1);
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
