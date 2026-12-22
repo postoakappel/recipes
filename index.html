@@ -84,6 +84,11 @@
       border-radius: 999px; padding: 0.38rem 0.85rem; font-size: 0.85rem;
       cursor: pointer; white-space: nowrap;
     }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.85rem; cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
     .sync-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .sync-btn:disabled { opacity: 0.6; cursor: wait; }
     .sync-status { font-size: 0.78rem; color: var(--muted); min-height: 1.1em; }
@@ -162,7 +167,7 @@
       const favButtons = Array.from(document.querySelectorAll('.fav-btn'));
       const favCountEl = document.getElementById('fav-count');
       const emptyEl = document.getElementById('empty');
-      let activeFilter = 'all';
+      const activeFilters = new Set();
       let favorites = loadLocalFavorites();
 
       function loadLocalFavorites() {
@@ -244,15 +249,35 @@
         applyFilters();
       }
 
+      function syncPillStates() {
+        pills.forEach(function(p) {
+          const f = p.dataset.filter;
+          if (f === 'all') {
+            p.classList.toggle('active', activeFilters.size === 0);
+          } else {
+            p.classList.toggle('active', activeFilters.has(f));
+          }
+        });
+      }
+
       function applyFilters() {
         const q = searchEl.value.trim().toLowerCase();
         let visibleTotal = 0;
 
         cards.forEach(function(card) {
           const cats = (card.dataset.categories || '').split('|');
-          const matchesCat =
-            activeFilter === 'all' ||
-            (activeFilter === '__favorites__' ? favorites.has(card.dataset.slug) : cats.indexOf(activeFilter) !== -1);
+
+          // AND matching: card must match EVERY selected pill (including Favorites)
+          let matchesCat = true;
+          activeFilters.forEach(function(f) {
+            if (!matchesCat) return;
+            if (f === '__favorites__') {
+              if (!favorites.has(card.dataset.slug)) matchesCat = false;
+            } else if (cats.indexOf(f) === -1) {
+              matchesCat = false;
+            }
+          });
+
           const matchesQuery = !q || card.dataset.search.indexOf(q) !== -1;
           const show = matchesCat && matchesQuery;
           card.classList.toggle('hidden', !show);
@@ -339,8 +364,15 @@
       searchEl.addEventListener('input', applyFilters);
       pills.forEach(function(pill) {
         pill.addEventListener('click', function() {
-          activeFilter = pill.dataset.filter;
-          pills.forEach(function(p) { p.classList.toggle('active', p === pill); });
+          const f = pill.dataset.filter;
+          if (f === 'all') {
+            activeFilters.clear();
+          } else if (activeFilters.has(f)) {
+            activeFilters.delete(f);
+          } else {
+            activeFilters.add(f);
+          }
+          syncPillStates();
           applyFilters();
         });
       });
