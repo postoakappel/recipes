@@ -8,7 +8,7 @@
     :root {
       --bg: #faf9f6; --surface: #ffffff; --text: #1f2328; --muted: #5c636a;
       --border: #e5e1d8; --accent: #2c5234; --accent-soft: #e6efe8; --chip-bg: #f1efe9;
-      --cat-bg: #eef2f6; --cat-text: #334155;
+      --cat-bg: #eef2f6; --cat-text: #334155; --fav: #c0392b; --fav-soft: #fdecea;
     }
     * { box-sizing: border-box; }
     body {
@@ -18,10 +18,6 @@
     header { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 0.75rem; }
     h1 { margin: 0 0 0.25rem; font-size: 1.85rem; }
     .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .card-img {
-      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-      border-radius: 6px; background: #faf9f6; display: block;
-    }
     .controls {
       position: sticky; top: 0; z-index: 10; background: var(--bg);
       border-bottom: 1px solid var(--border); padding: 0.85rem 1rem;
@@ -39,19 +35,25 @@
       border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.85rem; cursor: pointer;
     }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill-fav.active { background: var(--fav); border-color: var(--fav); color: #fff; }
     .count { opacity: 0.75; font-size: 0.78rem; margin-left: 0.2rem; }
     main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 0.65rem;
     }
+    .card-wrap { position: relative; display: flex; }
     .card {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;
+      width: 100%; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.45rem;
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 0.85rem 0.95rem; text-decoration: none; color: inherit;
     }
     .card:hover { border-color: var(--accent); }
-    .card-title { font-weight: 600; font-size: 0.98rem; }
+    .card-img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 6px; background: #faf9f6; display: block;
+    }
+    .card-title { font-weight: 600; font-size: 0.98rem; padding-right: 1.8rem; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .chip {
       font-size: 0.72rem; color: var(--muted); background: var(--chip-bg);
@@ -59,6 +61,17 @@
     }
     .chip-accent { color: var(--accent); background: var(--accent-soft); }
     .chip-cat { color: var(--cat-text); background: var(--cat-bg); }
+    .fav-btn {
+      position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2;
+      width: 2rem; height: 2rem; border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--muted); font-size: 1.05rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .fav-btn:hover { color: var(--fav); border-color: var(--fav); }
+    .fav-btn.is-fav { color: var(--fav); background: var(--fav-soft); border-color: var(--fav); }
     .hidden { display: none !important; }
     #empty { display: none; color: var(--muted); padding: 2rem 0; text-align: center; }
   </style>
@@ -73,6 +86,7 @@
       <input id="search" type="search" placeholder="Search by dish, category, or ingredient" aria-label="Search">
       <div class="pills" role="group" aria-label="Filter by category">
       <button type="button" class="pill active" data-filter="all">All <span class="count">13</span></button>
+      <button type="button" class="pill pill-fav" data-filter="__favorites__">&#9829; Favorites <span class="count" id="fav-count">0</span></button>
       <button type="button" class="pill" data-filter="entrée">Entrée <span class="count">6</span></button>
       <button type="button" class="pill" data-filter="soup">Soup <span class="count">2</span></button>
       <button type="button" class="pill" data-filter="pasta">Pasta <span class="count">3</span></button>
@@ -89,29 +103,63 @@
   </div>
   <main>
     <div class="grid">
-      <a class="card" href="bakery-style-chocolate-chip-cookies-walkthrough.html" data-categories="dessert|baking" data-search="bakery style chocolate chip cookies dessert baking  cookies, chocolate chip, recipeincaption"><img class="card-img" src="bakery-style-chocolate-chip-cookies-walkthrough.jpg" alt="Bakery Style Chocolate Chip Cookies" loading="lazy"><span class="card-title">Bakery Style Chocolate Chip Cookies</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">cookies</span><span class="chip">chocolate chip</span><span class="chip">recipeincaption</span></div></a>
-      <a class="card" href="creamy-garlic-chicken-parmesan-pasta-walkthrough.html" data-categories="pasta|entrée" data-search="creamy garlic chicken parmesan pasta pasta entrée  chicken, parmesan, garlic, one-pan, meatlicious"><img class="card-img" src="creamy-garlic-chicken-parmesan-pasta-walkthrough.jpg" alt="Creamy Garlic Chicken Parmesan Pasta" loading="lazy"><span class="card-title">Creamy Garlic Chicken Parmesan Pasta</span><div class="meta-row"><span class="chip chip-cat">Pasta</span><span class="chip chip-cat">Entrée</span><span class="chip">chicken</span><span class="chip">parmesan</span><span class="chip">garlic</span></div></a>
-      <a class="card" href="grandma-pats-chili-soup-walkthrough.html" data-categories="soup|entrée" data-search="grandma pat&#39;s chili soup soup entrée grandma pat chili, beef, kidney beans, family recipe"><img class="card-img" src="grandma-pats-chili-soup-walkthrough.jpg" alt="Grandma Pat&#39;s Chili Soup" loading="lazy"><span class="card-title">Grandma Pat&#39;s Chili Soup</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip chip-cat">Soup</span><span class="chip chip-cat">Entrée</span><span class="chip">chili</span><span class="chip">beef</span><span class="chip">kidney beans</span></div></a>
-      <a class="card" href="grandma-pats-goulash-walkthrough.html" data-categories="pasta|entrée" data-search="grandma pat’s goulash pasta entrée grandma pat beef, macaroni, family recipe"><img class="card-img" src="grandma-pats-goulash-walkthrough.jpg" alt="Grandma Pat’s Goulash" loading="lazy"><span class="card-title">Grandma Pat’s Goulash</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip chip-cat">Pasta</span><span class="chip chip-cat">Entrée</span><span class="chip">beef</span><span class="chip">macaroni</span><span class="chip">family recipe</span></div></a>
-      <a class="card" href="grandma-pats-rhubarb-crumble-walkthrough.html" data-categories="dessert|baking" data-search="grandma pat’s rhubarb crumble dessert baking grandma pat rhubarb, crumble, family recipe"><img class="card-img" src="grandma-pats-rhubarb-crumble-walkthrough.jpg" alt="Grandma Pat’s Rhubarb Crumble" loading="lazy"><span class="card-title">Grandma Pat’s Rhubarb Crumble</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">rhubarb</span><span class="chip">crumble</span><span class="chip">family recipe</span></div></a>
-      <a class="card" href="high-protein-broccoli-cheddar-soup-walkthrough.html" data-categories="soup|entrée" data-search="high protein broccoli cheddar soup soup entrée  high-protein, chicken, cheddar, broccoli, firsttakehadrian"><img class="card-img" src="high-protein-broccoli-cheddar-soup-walkthrough.jpg" alt="High Protein Broccoli Cheddar Soup" loading="lazy"><span class="card-title">High Protein Broccoli Cheddar Soup</span><div class="meta-row"><span class="chip chip-cat">Soup</span><span class="chip chip-cat">Entrée</span><span class="chip">high-protein</span><span class="chip">chicken</span><span class="chip">cheddar</span></div></a>
-      <a class="card" href="high-protein-pad-see-ew-walkthrough.html" data-categories="noodles|entrée" data-search="high protein pad see ew noodles entrée  high-protein, chicken, stir-fry, thai, rpl.fit"><img class="card-img" src="high-protein-pad-see-ew-walkthrough.jpg" alt="High Protein Pad See Ew" loading="lazy"><span class="card-title">High Protein Pad See Ew</span><div class="meta-row"><span class="chip chip-cat">Noodles</span><span class="chip chip-cat">Entrée</span><span class="chip">high-protein</span><span class="chip">chicken</span><span class="chip">stir-fry</span></div></a>
-      <a class="card" href="high-protein-cheesecake-walkthrough.html" data-categories="dessert|baking" data-search="high-protein cheesecake dessert baking  high-protein, cheesecake, greek yogurt, firsttakehadrian"><img class="card-img" src="high-protein-cheesecake-walkthrough.jpg" alt="High-Protein Cheesecake" loading="lazy"><span class="card-title">High-Protein Cheesecake</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">high-protein</span><span class="chip">cheesecake</span><span class="chip">Greek yogurt</span></div></a>
-      <a class="card" href="la-farm-white-chocolate-mini-baguettes-walkthrough.html" data-categories="bread|baking" data-search="la farm white chocolate mini-baguettes bread baking  la farm, kevin neveu, white chocolate, baguette"><img class="card-img" src="la-farm-white-chocolate-mini-baguettes-walkthrough.jpg" alt="La Farm White Chocolate Mini-Baguettes" loading="lazy"><span class="card-title">La Farm White Chocolate Mini-Baguettes</span><div class="meta-row"><span class="chip chip-cat">Bread</span><span class="chip chip-cat">Baking</span><span class="chip">La Farm</span><span class="chip">Kevin Neveu</span><span class="chip">white chocolate</span></div></a>
-      <a class="card" href="lemon-protein-pancakes-walkthrough.html" data-categories="breakfast|pancakes" data-search="lemon protein pancakes breakfast pancakes  high-protein, lemon, oats, cottage cheese, firsttakehadrian"><img class="card-img" src="lemon-protein-pancakes-walkthrough.jpg" alt="Lemon Protein Pancakes" loading="lazy"><span class="card-title">Lemon Protein Pancakes</span><div class="meta-row"><span class="chip chip-cat">Breakfast</span><span class="chip chip-cat">Pancakes</span><span class="chip">high-protein</span><span class="chip">lemon</span><span class="chip">oats</span></div></a>
-      <a class="card" href="protein-cinnamon-roll-walkthrough.html" data-categories="dessert|baking" data-search="protein cinnamon roll dessert baking  high-protein, cinnamon roll, greek yogurt, firsttakehadrian"><img class="card-img" src="protein-cinnamon-roll-walkthrough.jpg" alt="Protein Cinnamon Roll" loading="lazy"><span class="card-title">Protein Cinnamon Roll</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">high-protein</span><span class="chip">cinnamon roll</span><span class="chip">Greek yogurt</span></div></a>
-      <a class="card" href="protein-ranch-dressing-walkthrough.html" data-categories="sauce|dressing" data-search="protein ranch dressing sauce dressing  high-protein, ranch, greek yogurt, fontyfitness"><img class="card-img" src="protein-ranch-dressing-walkthrough.jpg" alt="Protein Ranch Dressing" loading="lazy"><span class="card-title">Protein Ranch Dressing</span><div class="meta-row"><span class="chip chip-cat">Sauce</span><span class="chip chip-cat">Dressing</span><span class="chip">high-protein</span><span class="chip">ranch</span><span class="chip">Greek yogurt</span></div></a>
-      <a class="card" href="tuscan-beef-gnocchi-walkthrough.html" data-categories="pasta|entrée" data-search="tuscan beef &amp; gnocchi pasta entrée  high-protein, beef, gnocchi, tuscan, adamwolfefitness"><img class="card-img" src="tuscan-beef-gnocchi-walkthrough.jpg" alt="Tuscan Beef &amp; Gnocchi" loading="lazy"><span class="card-title">Tuscan Beef &amp; Gnocchi</span><div class="meta-row"><span class="chip chip-cat">Pasta</span><span class="chip chip-cat">Entrée</span><span class="chip">high-protein</span><span class="chip">beef</span><span class="chip">gnocchi</span></div></a>
+      <div class="card-wrap" data-slug="bakery-style-chocolate-chip-cookies-walkthrough" data-categories="dessert|baking" data-search="bakery style chocolate chip cookies dessert baking  cookies, chocolate chip, recipeincaption"><a class="card" href="bakery-style-chocolate-chip-cookies-walkthrough.html"><img class="card-img" src="bakery-style-chocolate-chip-cookies-walkthrough.jpg" alt="Bakery Style Chocolate Chip Cookies" loading="lazy"><span class="card-title">Bakery Style Chocolate Chip Cookies</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">cookies</span><span class="chip">chocolate chip</span><span class="chip">recipeincaption</span></div></a><button type="button" class="fav-btn" data-slug="bakery-style-chocolate-chip-cookies-walkthrough" aria-label="Toggle favorite for Bakery Style Chocolate Chip Cookies" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="creamy-garlic-chicken-parmesan-pasta-walkthrough" data-categories="pasta|entrée" data-search="creamy garlic chicken parmesan pasta pasta entrée  chicken, parmesan, garlic, one-pan, meatlicious"><a class="card" href="creamy-garlic-chicken-parmesan-pasta-walkthrough.html"><img class="card-img" src="creamy-garlic-chicken-parmesan-pasta-walkthrough.jpg" alt="Creamy Garlic Chicken Parmesan Pasta" loading="lazy"><span class="card-title">Creamy Garlic Chicken Parmesan Pasta</span><div class="meta-row"><span class="chip chip-cat">Pasta</span><span class="chip chip-cat">Entrée</span><span class="chip">chicken</span><span class="chip">parmesan</span><span class="chip">garlic</span></div></a><button type="button" class="fav-btn" data-slug="creamy-garlic-chicken-parmesan-pasta-walkthrough" aria-label="Toggle favorite for Creamy Garlic Chicken Parmesan Pasta" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="grandma-pats-chili-soup-walkthrough" data-categories="soup|entrée" data-search="grandma pat&#39;s chili soup soup entrée grandma pat chili, beef, kidney beans, family recipe"><a class="card" href="grandma-pats-chili-soup-walkthrough.html"><img class="card-img" src="grandma-pats-chili-soup-walkthrough.jpg" alt="Grandma Pat&#39;s Chili Soup" loading="lazy"><span class="card-title">Grandma Pat&#39;s Chili Soup</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip chip-cat">Soup</span><span class="chip chip-cat">Entrée</span><span class="chip">chili</span><span class="chip">beef</span><span class="chip">kidney beans</span></div></a><button type="button" class="fav-btn" data-slug="grandma-pats-chili-soup-walkthrough" aria-label="Toggle favorite for Grandma Pat&#39;s Chili Soup" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="grandma-pats-goulash-walkthrough" data-categories="pasta|entrée" data-search="grandma pat’s goulash pasta entrée grandma pat beef, macaroni, family recipe"><a class="card" href="grandma-pats-goulash-walkthrough.html"><img class="card-img" src="grandma-pats-goulash-walkthrough.jpg" alt="Grandma Pat’s Goulash" loading="lazy"><span class="card-title">Grandma Pat’s Goulash</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip chip-cat">Pasta</span><span class="chip chip-cat">Entrée</span><span class="chip">beef</span><span class="chip">macaroni</span><span class="chip">family recipe</span></div></a><button type="button" class="fav-btn" data-slug="grandma-pats-goulash-walkthrough" aria-label="Toggle favorite for Grandma Pat’s Goulash" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="grandma-pats-rhubarb-crumble-walkthrough" data-categories="dessert|baking" data-search="grandma pat’s rhubarb crumble dessert baking grandma pat rhubarb, crumble, family recipe"><a class="card" href="grandma-pats-rhubarb-crumble-walkthrough.html"><img class="card-img" src="grandma-pats-rhubarb-crumble-walkthrough.jpg" alt="Grandma Pat’s Rhubarb Crumble" loading="lazy"><span class="card-title">Grandma Pat’s Rhubarb Crumble</span><div class="meta-row"><span class="chip chip-accent">Grandma Pat</span><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">rhubarb</span><span class="chip">crumble</span><span class="chip">family recipe</span></div></a><button type="button" class="fav-btn" data-slug="grandma-pats-rhubarb-crumble-walkthrough" aria-label="Toggle favorite for Grandma Pat’s Rhubarb Crumble" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="high-protein-broccoli-cheddar-soup-walkthrough" data-categories="soup|entrée" data-search="high protein broccoli cheddar soup soup entrée  high-protein, chicken, cheddar, broccoli, firsttakehadrian"><a class="card" href="high-protein-broccoli-cheddar-soup-walkthrough.html"><img class="card-img" src="high-protein-broccoli-cheddar-soup-walkthrough.jpg" alt="High Protein Broccoli Cheddar Soup" loading="lazy"><span class="card-title">High Protein Broccoli Cheddar Soup</span><div class="meta-row"><span class="chip chip-cat">Soup</span><span class="chip chip-cat">Entrée</span><span class="chip">high-protein</span><span class="chip">chicken</span><span class="chip">cheddar</span></div></a><button type="button" class="fav-btn" data-slug="high-protein-broccoli-cheddar-soup-walkthrough" aria-label="Toggle favorite for High Protein Broccoli Cheddar Soup" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="high-protein-pad-see-ew-walkthrough" data-categories="noodles|entrée" data-search="high protein pad see ew noodles entrée  high-protein, chicken, stir-fry, thai, rpl.fit"><a class="card" href="high-protein-pad-see-ew-walkthrough.html"><img class="card-img" src="high-protein-pad-see-ew-walkthrough.jpg" alt="High Protein Pad See Ew" loading="lazy"><span class="card-title">High Protein Pad See Ew</span><div class="meta-row"><span class="chip chip-cat">Noodles</span><span class="chip chip-cat">Entrée</span><span class="chip">high-protein</span><span class="chip">chicken</span><span class="chip">stir-fry</span></div></a><button type="button" class="fav-btn" data-slug="high-protein-pad-see-ew-walkthrough" aria-label="Toggle favorite for High Protein Pad See Ew" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="high-protein-cheesecake-walkthrough" data-categories="dessert|baking" data-search="high-protein cheesecake dessert baking  high-protein, cheesecake, greek yogurt, firsttakehadrian"><a class="card" href="high-protein-cheesecake-walkthrough.html"><img class="card-img" src="high-protein-cheesecake-walkthrough.jpg" alt="High-Protein Cheesecake" loading="lazy"><span class="card-title">High-Protein Cheesecake</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">high-protein</span><span class="chip">cheesecake</span><span class="chip">Greek yogurt</span></div></a><button type="button" class="fav-btn" data-slug="high-protein-cheesecake-walkthrough" aria-label="Toggle favorite for High-Protein Cheesecake" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="la-farm-white-chocolate-mini-baguettes-walkthrough" data-categories="bread|baking" data-search="la farm white chocolate mini-baguettes bread baking  la farm, kevin neveu, white chocolate, baguette"><a class="card" href="la-farm-white-chocolate-mini-baguettes-walkthrough.html"><img class="card-img" src="la-farm-white-chocolate-mini-baguettes-walkthrough.jpg" alt="La Farm White Chocolate Mini-Baguettes" loading="lazy"><span class="card-title">La Farm White Chocolate Mini-Baguettes</span><div class="meta-row"><span class="chip chip-cat">Bread</span><span class="chip chip-cat">Baking</span><span class="chip">La Farm</span><span class="chip">Kevin Neveu</span><span class="chip">white chocolate</span></div></a><button type="button" class="fav-btn" data-slug="la-farm-white-chocolate-mini-baguettes-walkthrough" aria-label="Toggle favorite for La Farm White Chocolate Mini-Baguettes" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="lemon-protein-pancakes-walkthrough" data-categories="breakfast|pancakes" data-search="lemon protein pancakes breakfast pancakes  high-protein, lemon, oats, cottage cheese, firsttakehadrian"><a class="card" href="lemon-protein-pancakes-walkthrough.html"><img class="card-img" src="lemon-protein-pancakes-walkthrough.jpg" alt="Lemon Protein Pancakes" loading="lazy"><span class="card-title">Lemon Protein Pancakes</span><div class="meta-row"><span class="chip chip-cat">Breakfast</span><span class="chip chip-cat">Pancakes</span><span class="chip">high-protein</span><span class="chip">lemon</span><span class="chip">oats</span></div></a><button type="button" class="fav-btn" data-slug="lemon-protein-pancakes-walkthrough" aria-label="Toggle favorite for Lemon Protein Pancakes" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="protein-cinnamon-roll-walkthrough" data-categories="dessert|baking" data-search="protein cinnamon roll dessert baking  high-protein, cinnamon roll, greek yogurt, firsttakehadrian"><a class="card" href="protein-cinnamon-roll-walkthrough.html"><img class="card-img" src="protein-cinnamon-roll-walkthrough.jpg" alt="Protein Cinnamon Roll" loading="lazy"><span class="card-title">Protein Cinnamon Roll</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Baking</span><span class="chip">high-protein</span><span class="chip">cinnamon roll</span><span class="chip">Greek yogurt</span></div></a><button type="button" class="fav-btn" data-slug="protein-cinnamon-roll-walkthrough" aria-label="Toggle favorite for Protein Cinnamon Roll" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="protein-ranch-dressing-walkthrough" data-categories="sauce|dressing" data-search="protein ranch dressing sauce dressing  high-protein, ranch, greek yogurt, fontyfitness"><a class="card" href="protein-ranch-dressing-walkthrough.html"><img class="card-img" src="protein-ranch-dressing-walkthrough.jpg" alt="Protein Ranch Dressing" loading="lazy"><span class="card-title">Protein Ranch Dressing</span><div class="meta-row"><span class="chip chip-cat">Sauce</span><span class="chip chip-cat">Dressing</span><span class="chip">high-protein</span><span class="chip">ranch</span><span class="chip">Greek yogurt</span></div></a><button type="button" class="fav-btn" data-slug="protein-ranch-dressing-walkthrough" aria-label="Toggle favorite for Protein Ranch Dressing" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="tuscan-beef-gnocchi-walkthrough" data-categories="pasta|entrée" data-search="tuscan beef &amp; gnocchi pasta entrée  high-protein, beef, gnocchi, tuscan, adamwolfefitness"><a class="card" href="tuscan-beef-gnocchi-walkthrough.html"><img class="card-img" src="tuscan-beef-gnocchi-walkthrough.jpg" alt="Tuscan Beef &amp; Gnocchi" loading="lazy"><span class="card-title">Tuscan Beef &amp; Gnocchi</span><div class="meta-row"><span class="chip chip-cat">Pasta</span><span class="chip chip-cat">Entrée</span><span class="chip">high-protein</span><span class="chip">beef</span><span class="chip">gnocchi</span></div></a><button type="button" class="fav-btn" data-slug="tuscan-beef-gnocchi-walkthrough" aria-label="Toggle favorite for Tuscan Beef &amp; Gnocchi" aria-pressed="false" title="Favorite">&#9825;</button></div>
     </div>
     <p id="empty">No matching entries found.</p>
   </main>
   <script>
     (function() {
+      const FAVORITES_API_URL = "";
+      const STORAGE_KEY = "postoakappel_recipes_favorites";
       const searchEl = document.getElementById('search');
       const pills = Array.from(document.querySelectorAll('.pill'));
-      const cards = Array.from(document.querySelectorAll('.card'));
+      const cards = Array.from(document.querySelectorAll('.card-wrap'));
+      const favButtons = Array.from(document.querySelectorAll('.fav-btn'));
+      const favCountEl = document.getElementById('fav-count');
       const emptyEl = document.getElementById('empty');
       let activeFilter = 'all';
+      let favorites = loadLocalFavorites();
+
+      function loadLocalFavorites() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(function(s) { return String(s).toLowerCase(); }) : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function saveLocalFavorites() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(favorites)));
+        } catch (_) {}
+      }
+
+      function renderFavoritesUI() {
+        let count = 0;
+        favButtons.forEach(function(btn) {
+          const isFav = favorites.has(btn.dataset.slug);
+          btn.classList.toggle('is-fav', isFav);
+          btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+          btn.innerHTML = isFav ? '&#9829;' : '&#9825;';
+          if (isFav) count++;
+        });
+        if (favCountEl) favCountEl.textContent = String(count);
+        applyFilters();
+      }
 
       function applyFilters() {
         const q = searchEl.value.trim().toLowerCase();
@@ -119,7 +167,9 @@
 
         cards.forEach(function(card) {
           const cats = (card.dataset.categories || '').split('|');
-          const matchesCat = activeFilter === 'all' || cats.indexOf(activeFilter) !== -1;
+          const matchesCat =
+            activeFilter === 'all' ||
+            (activeFilter === '__favorites__' ? favorites.has(card.dataset.slug) : cats.indexOf(activeFilter) !== -1);
           const matchesQuery = !q || card.dataset.search.indexOf(q) !== -1;
           const show = matchesCat && matchesQuery;
           card.classList.toggle('hidden', !show);
@@ -129,6 +179,55 @@
         emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
       }
 
+      function syncFromServer() {
+        if (!FAVORITES_API_URL) return;
+        fetch(FAVORITES_API_URL, { method: 'GET' })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && Array.isArray(data.favorites)) {
+              favorites = new Set(data.favorites.map(function(s) { return String(s).toLowerCase(); }));
+              saveLocalFavorites();
+              renderFavoritesUI();
+            }
+          })
+          .catch(function() { /* Graceful fallback to local cache */ });
+      }
+
+      function toggleFavorite(slug) {
+        const willBeFav = !favorites.has(slug);
+        if (willBeFav) {
+          favorites.add(slug);
+        } else {
+          favorites.delete(slug);
+        }
+        saveLocalFavorites();
+        renderFavoritesUI();
+
+        if (!FAVORITES_API_URL) return;
+        fetch(FAVORITES_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'set', slug: slug, favorite: willBeFav })
+        })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && Array.isArray(data.favorites)) {
+              favorites = new Set(data.favorites.map(function(s) { return String(s).toLowerCase(); }));
+              saveLocalFavorites();
+              renderFavoritesUI();
+            }
+          })
+          .catch(function() { /* Keep optimistic local state if offline */ });
+      }
+
+      favButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.slug);
+        });
+      });
+
       searchEl.addEventListener('input', applyFilters);
       pills.forEach(function(pill) {
         pill.addEventListener('click', function() {
@@ -137,6 +236,9 @@
           applyFilters();
         });
       });
+
+      renderFavoritesUI();
+      syncFromServer();
     })();
   </script>
 </body>
