@@ -193,45 +193,6 @@
       will-change: transform, opacity;
     }
 
-    .slide-in-right {
-      animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .slide-in-left {
-      animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.28s ease both;
-    }
-
-    @keyframes slideInRight {
-      from {
-        opacity: 0;
-        transform: translateX(34px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes slideInLeft {
-      from {
-        opacity: 0;
-        transform: translateX(-34px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* Illustration Panel */
     .visual-box {
       background: #F1EFE8;
@@ -615,7 +576,6 @@
       justify-content: center;
       text-align: center;
       padding: 36px 28px;
-      animation: fadeIn 0.3s ease both;
     }
 
     .closed-icon {
@@ -663,83 +623,9 @@
       user-select: none;
     }
 
-    /* Step-specific SVG Animations */
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-
-    @keyframes steamRise {
-      0% { opacity: 0; transform: translateY(8px) scaleX(0.95); }
-      35% { opacity: 0.8; }
-      100% { opacity: 0; transform: translateY(-22px) scaleX(1.08); }
-    }
-
-    @keyframes chopMotion {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      30% { transform: rotate(-7deg) translateY(-6px); }
-      55% { transform: rotate(2deg) translateY(4px); }
-      70% { transform: rotate(0deg) translateY(0); }
-    }
-
-    @keyframes sizzleDot {
-      0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.9); }
-      50% { opacity: 1; transform: translateY(-5px) scale(1.25); }
-    }
-
-    @keyframes dropBean {
-      0% { opacity: 0; transform: translateY(-26px) rotate(-18deg); }
-      35% { opacity: 1; }
-      75% { opacity: 1; transform: translateY(14px) rotate(12deg); }
-      100% { opacity: 0; transform: translateY(22px) rotate(18deg); }
-    }
-
-    @keyframes stirSpoon {
-      0%, 100% { transform: translateX(-6px) rotate(-6deg); }
-      50% { transform: translateX(8px) rotate(7deg); }
-    }
-
-    @keyframes bubblePop {
-      0% { opacity: 0; transform: translateY(6px) scale(0.4); }
-      45% { opacity: 0.9; transform: translateY(-4px) scale(1); }
-      85% { opacity: 0.85; transform: translateY(-14px) scale(1.15); }
-      100% { opacity: 0; transform: translateY(-18px) scale(1.3); }
-    }
-
-    @keyframes flameGlow {
-      0%, 100% { transform: scaleY(1); opacity: 0.85; }
-      50% { transform: scaleY(1.18); opacity: 1; }
-    }
-
-    @keyframes sparkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .anim-float { animation: floatSoft 3.4s ease-in-out infinite; transform-origin: center; }
-    .anim-chop { animation: chopMotion 2.4s ease-in-out infinite; transform-origin: 170px 72px; }
-    .anim-steam-1 { animation: steamRise 2.6s ease-out infinite; }
-    .anim-steam-2 { animation: steamRise 2.6s ease-out 0.8s infinite; }
-    .anim-steam-3 { animation: steamRise 2.6s ease-out 1.5s infinite; }
-    .anim-sizzle-1 { animation: sizzleDot 1.3s ease-in-out infinite; }
-    .anim-sizzle-2 { animation: sizzleDot 1.5s ease-in-out 0.4s infinite; }
-    .anim-sizzle-3 { animation: sizzleDot 1.2s ease-in-out 0.8s infinite; }
-    .anim-drop-1 { animation: dropBean 2.2s ease-in infinite; }
-    .anim-drop-2 { animation: dropBean 2.2s ease-in 0.7s infinite; }
-    .anim-drop-3 { animation: dropBean 2.2s ease-in 1.4s infinite; }
-    .anim-stir { animation: stirSpoon 2.8s ease-in-out infinite; transform-origin: 150px 58px; }
-    .anim-bubble-1 { animation: bubblePop 2.0s ease-in-out infinite; }
-    .anim-bubble-2 { animation: bubblePop 2.3s ease-in-out 0.6s infinite; }
-    .anim-bubble-3 { animation: bubblePop 1.9s ease-in-out 1.2s infinite; }
-    .anim-flame { animation: flameGlow 1.1s ease-in-out infinite; transform-origin: center bottom; }
-    .anim-sparkle-1 { animation: sparkle 2.4s ease-in-out infinite; }
-    .anim-sparkle-2 { animation: sparkle 2.8s ease-in-out 0.9s infinite; }
-
     /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
     }
