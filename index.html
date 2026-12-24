@@ -34,24 +34,61 @@
     .sync-status.ok { color: var(--accent); }
     .sync-status.err { color: var(--fav); }
     .controls {
-      position: sticky; top: 0; z-index: 10; background: var(--bg);
+      position: sticky; top: 0; z-index: 20; background: var(--bg);
       border-bottom: 1px solid var(--border); padding: 0.85rem 1rem;
     }
-    .controls-inner { max-width: 960px; margin: 0 auto; }
+    .controls-inner { max-width: 960px; margin: 0 auto; position: relative; }
     #search {
       width: 100%; padding: 0.65rem 0.9rem; font-size: 1rem;
       border: 1px solid var(--border); border-radius: 10px;
       background: var(--surface); color: var(--text);
     }
     #search:focus { outline: 2px solid var(--accent); border-color: transparent; }
-    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+    .pills {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 0.45rem; margin-top: 0.7rem;
+    }
     .pill {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.85rem; cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
+    .pill:hover { border-color: var(--accent); }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .pill-fav.active { background: var(--fav); border-color: var(--fav); color: #fff; }
+    .pill-menu-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 500;
+    }
+    .pill-menu-btn.has-active {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+    .pill-menu-btn .caret { font-size: 0.7rem; transition: transform 0.15s ease; }
+    .pill-menu-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+    .pill-clear {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.82rem; padding: 0.3rem 0.5rem; cursor: pointer; text-decoration: underline;
+    }
+    .pill-clear:hover { color: var(--text); }
+    .active-chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .active-chip {
+      border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .active-chip .x { opacity: 0.85; font-size: 0.85rem; line-height: 1; }
+    .filter-menu {
+      margin-top: 0.6rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      display: flex; flex-direction: column; gap: 0.85rem;
+      max-height: 60vh; overflow-y: auto;
+    }
+    .filter-group-title {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .filter-group-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .menu-pill { font-size: 0.82rem; padding: 0.28rem 0.7rem; }
     .count { opacity: 0.75; font-size: 0.78rem; margin-left: 0.2rem; }
     main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
     .grid {
@@ -108,41 +145,21 @@
   <div class="controls">
     <div class="controls-inner">
       <input id="search" type="search" placeholder="Search by dish, category, or ingredient" aria-label="Search">
-      <div class="pills" role="group" aria-label="Filter by category">
-      <button type="button" class="pill active" data-filter="all">All <span class="count">25</span></button>
-      <button type="button" class="pill pill-fav" data-filter="__favorites__">&#9829; Favorites <span class="count" id="fav-count">0</span></button>
-      <button type="button" class="pill" data-filter="entrée">Entrée <span class="count">10</span></button>
-      <button type="button" class="pill" data-filter="soup">Soup <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="pasta">Pasta <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="noodles">Noodles <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="breakfast">Breakfast <span class="count">5</span></button>
-      <button type="button" class="pill" data-filter="pancakes">Pancakes <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="bread">Bread <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="dessert">Dessert <span class="count">8</span></button>
-      <button type="button" class="pill" data-filter="baking">Baking <span class="count">11</span></button>
-      <button type="button" class="pill" data-filter="sauce">Sauce <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="dressing">Dressing <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="artisan">Artisan <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="beef">Beef <span class="count">5</span></button>
-      <button type="button" class="pill" data-filter="burger">Burger <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="cake">Cake <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="cheesecake">Cheesecake <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="chicken">Chicken <span class="count">4</span></button>
-      <button type="button" class="pill" data-filter="cookies">Cookies <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="crumble">Crumble <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="family recipe">Family Recipe <span class="count">4</span></button>
-      <button type="button" class="pill" data-filter="fish">Fish <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="gluten-free">Gluten-Free <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="high-protein">High-Protein <span class="count">7</span></button>
-      <button type="button" class="pill" data-filter="no-bake">No-Bake <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="pastries">Pastries <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="pie">Pie <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="potatoes">Potatoes <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="salad">Salad <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="sandwich">Sandwich <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="side dish">Side Dish <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="snack">Snack <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="vegetarian">Vegetarian <span class="count">2</span></button>
+      <div class="pills" role="group" aria-label="Filter controls">
+        <button type="button" class="pill active" data-filter="all">All <span class="count">25</span></button>
+        <button type="button" class="pill pill-fav" data-filter="__favorites__">&#9829; Favorites <span class="count" id="fav-count">0</span></button>
+        <button type="button" id="filter-menu-btn" class="pill pill-menu-btn" aria-expanded="false" aria-controls="filter-menu">
+          Filters <span id="filter-menu-count" class="count hidden"></span> <span class="caret">&#9662;</span>
+        </button>
+        <div id="active-chips" class="active-chips"></div>
+        <button type="button" id="clear-filters-btn" class="pill-clear hidden">Clear</button>
+      </div>
+      <div id="filter-menu" class="filter-menu hidden" role="region" aria-label="All filters by category">
+        <div class="filter-group"><div class="filter-group-title">Meal</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="breakfast" data-label="Breakfast">Breakfast <span class="count">5</span></button><button type="button" class="pill menu-pill" data-filter="pancakes" data-label="Pancakes">Pancakes <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="entrée" data-label="Entrée">Entrée <span class="count">10</span></button><button type="button" class="pill menu-pill" data-filter="soup" data-label="Soup">Soup <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="pasta" data-label="Pasta">Pasta <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="noodles" data-label="Noodles">Noodles <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="sandwich" data-label="Sandwich">Sandwich <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="burger" data-label="Burger">Burger <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="sauce" data-label="Sauce">Sauce <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="dressing" data-label="Dressing">Dressing <span class="count">1</span></button></div></div>
+          <div class="filter-group"><div class="filter-group-title">Protein</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="chicken" data-label="Chicken">Chicken <span class="count">4</span></button><button type="button" class="pill menu-pill" data-filter="beef" data-label="Beef">Beef <span class="count">5</span></button><button type="button" class="pill menu-pill" data-filter="fish" data-label="Fish">Fish <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="high-protein" data-label="High-Protein">High-Protein <span class="count">7</span></button></div></div>
+          <div class="filter-group"><div class="filter-group-title">Baking &amp; Sweets</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="baking" data-label="Baking">Baking <span class="count">12</span></button><button type="button" class="pill menu-pill" data-filter="bread" data-label="Bread">Bread <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="dessert" data-label="Dessert">Dessert <span class="count">8</span></button><button type="button" class="pill menu-pill" data-filter="no-bake" data-label="No-Bake">No-Bake <span class="count">1</span></button></div></div>
+          <div class="filter-group"><div class="filter-group-title">Dietary &amp; Tags</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="family recipe" data-label="Family Recipe">Family Recipe <span class="count">4</span></button><button type="button" class="pill menu-pill" data-filter="gluten-free" data-label="Gluten-Free">Gluten-Free <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="vegetarian" data-label="Vegetarian">Vegetarian <span class="count">2</span></button></div></div>
+          <div class="filter-group"><div class="filter-group-title">Other</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="artisan" data-label="Artisan">Artisan <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="cake" data-label="Cake">Cake <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="cheesecake" data-label="Cheesecake">Cheesecake <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="cookies" data-label="Cookies">Cookies <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="crumble" data-label="Crumble">Crumble <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="pastries" data-label="Pastries">Pastries <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="pie" data-label="Pie">Pie <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="potatoes" data-label="Potatoes">Potatoes <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="salad" data-label="Salad">Salad <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="side dish" data-label="Side Dish">Side Dish <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="snack" data-label="Snack">Snack <span class="count">1</span></button></div></div>
       </div>
     </div>
   </div>
@@ -163,7 +180,7 @@
       <div class="card-wrap" data-slug="high-protein-broccoli-cheddar-soup-walkthrough" data-categories="entrée|soup|high-protein|chicken" data-search="high protein broccoli cheddar soup entrée soup  high-protein, chicken, cheddar, broccoli, firsttakehadrian, instagram"><a class="card" href="high-protein-broccoli-cheddar-soup-walkthrough.html"><img class="card-img" src="high-protein-broccoli-cheddar-soup-walkthrough.jpg" alt="High Protein Broccoli Cheddar Soup" loading="lazy"><span class="card-title">High Protein Broccoli Cheddar Soup</span><div class="meta-row"><span class="chip chip-cat">Entrée</span><span class="chip chip-cat">Soup</span><span class="chip">High-Protein</span><span class="chip">Chicken</span><span class="chip">Cheddar</span></div></a><button type="button" class="fav-btn" data-slug="high-protein-broccoli-cheddar-soup-walkthrough" aria-label="Toggle favorite for High Protein Broccoli Cheddar Soup" aria-pressed="false" title="Favorite">&#9825;</button></div>
       <div class="card-wrap" data-slug="high-protein-pad-see-ew-walkthrough" data-categories="entrée|noodles|high-protein|chicken" data-search="high protein pad see ew entrée noodles  high-protein, chicken, stir-fry, thai, rpl.fit, instagram"><a class="card" href="high-protein-pad-see-ew-walkthrough.html"><img class="card-img" src="high-protein-pad-see-ew-walkthrough.jpg" alt="High Protein Pad See Ew" loading="lazy"><span class="card-title">High Protein Pad See Ew</span><div class="meta-row"><span class="chip chip-cat">Entrée</span><span class="chip chip-cat">Noodles</span><span class="chip">High-Protein</span><span class="chip">Chicken</span><span class="chip">Stir-Fry</span></div></a><button type="button" class="fav-btn" data-slug="high-protein-pad-see-ew-walkthrough" aria-label="Toggle favorite for High Protein Pad See Ew" aria-pressed="false" title="Favorite">&#9825;</button></div>
       <div class="card-wrap" data-slug="high-protein-cheesecake-walkthrough" data-categories="dessert|cheesecake|high-protein|baking" data-search="high-protein cheesecake dessert cheesecake  high-protein, greek yogurt, baking, firsttakehadrian, instagram"><a class="card" href="high-protein-cheesecake-walkthrough.html"><img class="card-img" src="high-protein-cheesecake-walkthrough.jpg" alt="High-Protein Cheesecake" loading="lazy"><span class="card-title">High-Protein Cheesecake</span><div class="meta-row"><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Cheesecake</span><span class="chip">High-Protein</span><span class="chip">Greek Yogurt</span><span class="chip">Baking</span></div></a><button type="button" class="fav-btn" data-slug="high-protein-cheesecake-walkthrough" aria-label="Toggle favorite for High-Protein Cheesecake" aria-pressed="false" title="Favorite">&#9825;</button></div>
-      <div class="card-wrap" data-slug="honeys-white-trash-walkthrough" data-categories="dessert|snack|no-bake|family recipe" data-search="honey’s white trash dessert snack honey white chocolate, no-bake, family recipe"><a class="card" href="honeys-white-trash-walkthrough.html"><img class="card-img" src="honeys-white-trash-walkthrough.jpg" alt="Honey’s White Trash" loading="lazy"><span class="card-title">Honey’s White Trash</span><div class="meta-row"><span class="chip chip-accent">Honey</span><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Snack</span><span class="chip">White Chocolate</span><span class="chip">No-Bake</span><span class="chip">Family Recipe</span></div></a><button type="button" class="fav-btn" data-slug="honeys-white-trash-walkthrough" aria-label="Toggle favorite for Honey’s White Trash" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="honeys-white-trash-walkthrough" data-categories="dessert|snack|no-bake|family recipe|baking" data-search="honey’s white trash dessert snack honey white chocolate, no-bake, family recipe"><a class="card" href="honeys-white-trash-walkthrough.html"><img class="card-img" src="honeys-white-trash-walkthrough.jpg" alt="Honey’s White Trash" loading="lazy"><span class="card-title">Honey’s White Trash</span><div class="meta-row"><span class="chip chip-accent">Honey</span><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Snack</span><span class="chip">White Chocolate</span><span class="chip">No-Bake</span><span class="chip">Family Recipe</span></div></a><button type="button" class="fav-btn" data-slug="honeys-white-trash-walkthrough" aria-label="Toggle favorite for Honey’s White Trash" aria-pressed="false" title="Favorite">&#9825;</button></div>
       <div class="card-wrap" data-slug="joyfoodsunshine-chocolate-chip-cookies-walkthrough" data-categories="dessert|cookies|baking|vegetarian" data-search="joyfoodsunshine’s chocolate chip cookies dessert cookies joyfoodsunshine chocolate chip, baking, vegetarian, joyfoodsunshine, laura sandford"><a class="card" href="joyfoodsunshine-chocolate-chip-cookies-walkthrough.html"><img class="card-img" src="joyfoodsunshine-chocolate-chip-cookies-walkthrough.jpg" alt="JoyFoodSunshine’s Chocolate Chip Cookies" loading="lazy"><span class="card-title">JoyFoodSunshine’s Chocolate Chip Cookies</span><div class="meta-row"><span class="chip chip-accent">JoyFoodSunshine</span><span class="chip chip-cat">Dessert</span><span class="chip chip-cat">Cookies</span><span class="chip">Chocolate Chip</span><span class="chip">Baking</span><span class="chip">Vegetarian</span></div></a><button type="button" class="fav-btn" data-slug="joyfoodsunshine-chocolate-chip-cookies-walkthrough" aria-label="Toggle favorite for JoyFoodSunshine’s Chocolate Chip Cookies" aria-pressed="false" title="Favorite">&#9825;</button></div>
       <div class="card-wrap" data-slug="la-farm-white-chocolate-mini-baguettes-walkthrough" data-categories="bread|artisan|baking" data-search="la farm white chocolate mini-baguettes bread artisan  white chocolate, baking, la farm, kevin neveu, cary, north carolina"><a class="card" href="la-farm-white-chocolate-mini-baguettes-walkthrough.html"><img class="card-img" src="la-farm-white-chocolate-mini-baguettes-walkthrough.jpg" alt="La Farm White Chocolate Mini-Baguettes" loading="lazy"><span class="card-title">La Farm White Chocolate Mini-Baguettes</span><div class="meta-row"><span class="chip chip-cat">Bread</span><span class="chip chip-cat">Artisan</span><span class="chip">White Chocolate</span><span class="chip">Baking</span><span class="chip">La Farm</span></div></a><button type="button" class="fav-btn" data-slug="la-farm-white-chocolate-mini-baguettes-walkthrough" aria-label="Toggle favorite for La Farm White Chocolate Mini-Baguettes" aria-pressed="false" title="Favorite">&#9825;</button></div>
       <div class="card-wrap" data-slug="lemon-protein-pancakes-walkthrough" data-categories="breakfast|pancakes|high-protein" data-search="lemon protein pancakes breakfast pancakes  high-protein, lemon, firsttakehadrian, instagram"><a class="card" href="lemon-protein-pancakes-walkthrough.html"><img class="card-img" src="lemon-protein-pancakes-walkthrough.jpg" alt="Lemon Protein Pancakes" loading="lazy"><span class="card-title">Lemon Protein Pancakes</span><div class="meta-row"><span class="chip chip-cat">Breakfast</span><span class="chip chip-cat">Pancakes</span><span class="chip">High-Protein</span><span class="chip">Lemon</span><span class="chip">firsttakehadrian</span></div></a><button type="button" class="fav-btn" data-slug="lemon-protein-pancakes-walkthrough" aria-label="Toggle favorite for Lemon Protein Pancakes" aria-pressed="false" title="Favorite">&#9825;</button></div>
@@ -182,13 +199,48 @@
       const STORAGE_KEY = "postoakappel_recipes_favorites";
       const PASSCODE_KEY = STORAGE_KEY + '_passcode';
       const searchEl = document.getElementById('search');
-      const pills = Array.from(document.querySelectorAll('.pill'));
+      const pills = Array.from(document.querySelectorAll('.pill[data-filter]'));
+      const menuBtn = document.getElementById('filter-menu-btn');
+      const menuEl = document.getElementById('filter-menu');
+      const menuCountEl = document.getElementById('filter-menu-count');
+      const activeChipsEl = document.getElementById('active-chips');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const controlsInner = document.querySelector('.controls-inner');
       const cards = Array.from(document.querySelectorAll('.card-wrap'));
       const favButtons = Array.from(document.querySelectorAll('.fav-btn'));
       const favCountEl = document.getElementById('fav-count');
       const emptyEl = document.getElementById('empty');
       const activeFilters = new Set();
+      const labelMap = {};
+      pills.forEach(function(p) {
+        if (p.dataset.filter && p.dataset.label) {
+          labelMap[p.dataset.filter] = p.dataset.label;
+        }
+      });
       let favorites = loadLocalFavorites();
+
+      function setMenuOpen(open) {
+        if (!menuEl || !menuBtn) return;
+        menuEl.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (menuBtn && menuEl) {
+        menuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          setMenuOpen(menuEl.classList.contains('hidden'));
+        });
+        document.addEventListener('click', function(e) {
+          if (!menuEl.classList.contains('hidden') && controlsInner && !controlsInner.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && !menuEl.classList.contains('hidden')) {
+            setMenuOpen(false);
+          }
+        });
+      }
 
       function loadLocalFavorites() {
         try {
@@ -269,6 +321,37 @@
         applyFilters();
       }
 
+      function renderActiveChips() {
+        if (!activeChipsEl) return;
+        activeChipsEl.innerHTML = '';
+        let menuSelectedCount = 0;
+
+        activeFilters.forEach(function(f) {
+          if (f === '__favorites__') return;
+          menuSelectedCount++;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'active-chip';
+          chip.innerHTML = (labelMap[f] || f) + ' <span class="x" aria-hidden="true">&times;</span>';
+          chip.setAttribute('aria-label', 'Remove filter ' + (labelMap[f] || f));
+          chip.addEventListener('click', function() {
+            activeFilters.delete(f);
+            syncPillStates();
+            applyFilters();
+          });
+          activeChipsEl.appendChild(chip);
+        });
+
+        if (menuBtn && menuCountEl) {
+          menuBtn.classList.toggle('has-active', menuSelectedCount > 0);
+          menuCountEl.classList.toggle('hidden', menuSelectedCount === 0);
+          menuCountEl.textContent = menuSelectedCount > 0 ? '(' + menuSelectedCount + ')' : '';
+        }
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', activeFilters.size === 0);
+        }
+      }
+
       function syncPillStates() {
         pills.forEach(function(p) {
           const f = p.dataset.filter;
@@ -278,6 +361,7 @@
             p.classList.toggle('active', activeFilters.has(f));
           }
         });
+        renderActiveChips();
       }
 
       function applyFilters() {
@@ -395,6 +479,14 @@
           applyFilters();
         });
       });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+          activeFilters.clear();
+          syncPillStates();
+          applyFilters();
+        });
+      }
 
       renderFavoritesUI();
       syncFromServer();
