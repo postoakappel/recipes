@@ -9,23 +9,21 @@
   <meta name="chef" content="Meatlicious" />
   <style>
     :root {
-      --bg: #f6efe6;
-      --bg-accent: #efe4d5;
+      --bg: #faf9f6;
+      --bg-accent: #efece4;
       --card: #F1EFE8;
-      --surface: #F1EFE8;
-      --card-soft: #faf4ec;
+      --card-soft: #faf9f6;
       --ink: #2c2019;
-      --ink-muted: #6e5a4e;
-      --ink-subtle: #968274;
-      --chili: #b84423;
-      --chili-dark: #943419;
-      --chili-soft: #f9ebe4;
+      --ink-muted: #5d5149;
+      --ink-subtle: #7f7268;
+      --accent: #b84423;
+      --accent-dark: #943419;
+      --accent-soft: #f9ebe4;
       --sage: #586f4f;
       --sage-soft: #edf3ea;
-      --gold: #c98a2c;
-      --border: #e6d9c8;
-      --shadow: 0 18px 50px rgba(61, 37, 22, 0.10), 0 4px 12px rgba(61, 37, 22, 0.05);
-      --radius-lg: 28px;
+      --border: #e0dbd0;
+      --shadow: 0 14px 40px rgba(44, 32, 25, 0.08), 0 3px 10px rgba(44, 32, 25, 0.04);
+      --radius-lg: 26px;
       --radius-md: 18px;
       --radius-sm: 12px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -33,428 +31,740 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; min-height: 100%;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(201, 138, 44, 0.10), transparent 42%),
-        radial-gradient(circle at 88% 90%, rgba(184, 68, 35, 0.09), transparent 45%),
-        var(--bg);
-      color: var(--ink); font-family: var(--font-sans); line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #faf9f6;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
     }
     body {
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; min-height: 100dvh;
-    }
-    .app-shell { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
-    .card {
-      position: relative; background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
-      display: flex; flex-direction: column; min-height: min(690px, calc(100dvh - 32px));
-    }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; }
-    .brand { display: flex; flex-direction: column; min-width: 0; }
-    .brand-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); }
-    .brand-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .step-badge {
-      font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); background: var(--card-soft);
-      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums;
-    }
-    .close-btn {
-      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--ink-muted); display: inline-flex; align-items: center;
-      justify-content: center; cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
-    }
-    .close-btn:hover { background: var(--chili-soft); color: var(--chili); border-color: rgba(184, 68, 35, 0.35); transform: scale(1.05); }
-    .close-btn:active { transform: scale(0.95); }
-    .progress-wrap { padding: 0 20px; }
-    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 10.0%; background: linear-gradient(90deg, var(--gold), var(--chili)); border-radius: 999px; transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
-    .stage { flex: 1; position: relative; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; padding: 18px 22px 12px; touch-action: pan-y; }
-    .step-view { flex: 1; display: flex; flex-direction: column; will-change: transform, opacity; }
-    .visual-box {
-      background: #F1EFE8;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      width: 100%;
-      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      padding: 16px;
+      min-height: 100dvh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
       position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: min(720px, calc(100dvh - 32px));
     }
-    .visual-box.compact {
-      margin-bottom: 14px;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
     }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .step-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .close-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: rgba(44, 32, 25, 0.22); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 20%; background: var(--accent); border-radius: 999px; transition: width 0.28s ease; }
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px 14px;
+      touch-action: pan-y;
+    }
+    .step-view { flex: 1; display: flex; flex-direction: column; }
+    .visual-box {
+      background: #F1EFE8;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .visual-box.compact { margin-bottom: 12px; }
     .visual-box img {
       display: block;
       margin: 0 auto;
       width: 100%;
       max-width: 480px;
       height: auto;
-      aspect-ratio: 4/3;
+      aspect-ratio: 4 / 3;
       object-fit: contain;
       background: transparent;
       border: none;
       mix-blend-mode: multiply;
     }
-    .step-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chili); margin-bottom: 4px; }
-    .step-title { font-family: var(--font-serif); font-size: clamp(1.42rem, 4vw, 1.85rem); font-weight: 700; line-height: 1.18; color: var(--ink); margin: 0 0 10px; }
-    .step-lead { font-size: 1.02rem; color: var(--ink-muted); margin: 0 0 16px; }
-    .ing-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-    .ing-count { font-size: 0.82rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
-    .unit-pills { display: inline-flex; background: var(--card-soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
-    .unit-pill {
-      border: none; background: transparent; color: var(--ink-muted); font-family: var(--font-sans);
-      font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
+    .step-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
-    .unit-pill.active { background: var(--card); color: var(--chili); box-shadow: 0 1px 4px rgba(44, 32, 25, 0.12); }
-    .ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-    .ing-item {
-      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-      padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
-      background: var(--card); color: var(--ink); font-family: var(--font-sans); font-size: 0.92rem;
-      cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: var(--ink);
     }
-    .ing-item:hover { background: var(--card-soft); }
-    .ing-item:active { transform: scale(0.99); }
-    .ing-item.checked { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.35); color: var(--ink-muted); }
-    .ing-check {
-      width: 22px; height: 22px; border-radius: 7px; border: 2px solid #cdbba7;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      background: var(--card); transition: background 0.18s ease, border-color 0.18s ease;
+    .step-lead {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+      line-height: 1.52;
     }
-    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); color: #fff; }
-    .ing-text { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
-    .ing-name { font-weight: 500; }
-    .ing-item.checked .ing-name { text-decoration: line-through; }
-    .ing-amt { font-size: 0.82rem; font-weight: 600; color: var(--chili); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .ing-item.checked .ing-amt { color: var(--sage); }
     .note-box {
-      margin-top: 12px; padding: 11px 14px; border-radius: var(--radius-sm);
-      background: var(--chili-soft); border: 1px solid rgba(184, 68, 35, 0.18);
-      font-size: 0.85rem; color: #5e3525; line-height: 1.45;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
-    .note-box.sage { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.22); color: #364731; }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
-      border-radius: 999px; background: var(--card-soft); border: 1px solid var(--border);
-      font-size: 0.87rem; font-weight: 500; color: var(--ink);
+    .note-box a { color: var(--accent-dark); font-weight: 600; }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 12px;
     }
-    .chip.optional { background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.25); color: #3b4f34; }
-    .chip-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--chili); flex-shrink: 0; }
-    .chip.optional .chip-dot { background: var(--sage); }
-    .action-list { margin: 0; padding-left: 20px; color: var(--ink); display: flex; flex-direction: column; gap: 9px; font-size: 0.97rem; }
-    .action-list li::marker { color: var(--chili); font-weight: 700; }
-    .quote-original { margin-top: auto; padding-top: 16px; font-size: 0.84rem; color: var(--ink-subtle); font-style: italic; }
-    .footer {
-      padding: 14px 20px 20px; border-top: 1px solid var(--bg-accent);
-      background: rgba(250, 244, 236, 0.65); display: flex; align-items: center;
-      justify-content: space-between; gap: 12px; flex-shrink: 0;
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--card-soft);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(44, 32, 25, 0.12);
+    }
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 8px 0 8px;
+    }
+    .ing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ing-item:hover { border-color: rgba(44, 32, 25, 0.25); }
+    .ing-item.checked { opacity: 0.55; background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.28); }
+    .ing-item.checked .ing-name, .ing-item.checked .ing-qty { text-decoration: line-through; }
+    .ing-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink-subtle);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      background: #ffffff;
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+    .ing-qty {
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      min-width: 72px;
+      font-size: 0.9rem;
+    }
+    .ing-name { font-size: 0.92rem; color: var(--ink); flex: 1; }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
     }
     .nav-btn {
-      min-width: 108px; height: 54px; padding: 0 18px; border-radius: 16px;
-      border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
-      font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      cursor: pointer;
     }
-    .nav-btn:hover:not(:disabled) { border-color: var(--chili); color: var(--chili); transform: translateY(-1px); }
-    .nav-btn:active:not(:disabled) { transform: scale(0.96); }
-    .nav-btn.primary { background: var(--chili); border-color: var(--chili); color: #fff; box-shadow: 0 6px 18px rgba(184, 68, 35, 0.28); }
-    .nav-btn.primary:hover:not(:disabled) { background: var(--chili-dark); border-color: var(--chili-dark); color: #fff; }
-    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
-    .dots { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; flex-wrap: wrap; }
+    .nav-btn:hover:not(:disabled) { border-color: rgba(44, 32, 25, 0.3); }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .nav-btn:disabled { opacity: 0.4; cursor: default; }
+    .dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .dot {
-      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
-      background: #d8c7b4; cursor: pointer;
-      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--border);
+      cursor: pointer;
     }
-    .dot.active { width: 22px; background: var(--chili); }
-    .dot:hover:not(.active) { background: #bfa78e; }
-    .closed-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; }
-    .closed-icon { width: 78px; height: 78px; border-radius: 999px; background: var(--chili-soft); color: var(--chili); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
-    .closed-title { font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 8px; color: var(--ink); }
-    .closed-text { color: var(--ink-muted); font-size: 0.96rem; max-width: 340px; margin: 0 0 26px; }
-    .closed-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px; }
-    .closed-actions .nav-btn { width: 100%; }
-    .hint-bar { text-align: center; font-size: 0.78rem; color: var(--ink-subtle); user-select: none; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    }
+    .dot.active { width: 20px; background: var(--accent); }
     @media (max-width: 480px) {
-      body { padding: 10px; align-items: stretch; }
-      .card { border-radius: 22px; min-height: calc(100dvh - 46px); }
-      .topbar { padding: 14px 16px 12px; }
-      .progress-wrap { padding: 0 16px; }
-      .stage { padding: 14px 16px 10px; }
-      .footer { padding: 12px 16px 16px; }
-      .nav-btn { min-width: 78px; height: 50px; padding: 0 12px; font-size: 0.9rem; }
-      .nav-label { display: none; }
-      .hint-bar { font-size: 0.72rem; }
+      body { padding: 8px; }
+      .card { min-height: calc(100dvh - 16px); border-radius: 20px; }
+      .topbar { padding: 14px 16px 10px; }
+      .stage { padding: 14px 16px 12px; }
+      .navbar { padding: 12px 14px 14px; }
+      .ing-qty { min-width: 60px; font-size: 0.85rem; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <main class="card" id="appCard" aria-live="polite">
-      <header class="topbar" id="topbar">
+    <div class="card" role="application" aria-label="Creamy Garlic Chicken Parmesan Pasta Walkthrough">
+      <div class="topbar">
         <div class="brand">
-          <span class="brand-eyebrow">Meatlicious (Substack) • Pasta / Entrée</span>
-          <span class="brand-title">Creamy Garlic Chicken Parmesan Pasta</span>
+          <div class="brand-eyebrow">Meatlicious (Substack)</div>
+          <div class="brand-title">Creamy Garlic Chicken Parmesan Pasta</div>
         </div>
         <div class="topbar-right">
-          <span class="step-badge" id="stepBadge">Overview</span>
-          <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough" title="Close walkthrough">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+          <div class="step-badge" id="stepBadge">Overview</div>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="Close walkthrough">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-      </header>
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progressBar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
       </div>
-      <section class="stage" id="stage"></section>
-      <footer class="footer" id="footer">
-        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span class="nav-label">Back</span>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="stage" id="stage"></div>
+
+      <div class="navbar">
+        <button class="nav-btn" id="prevBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
         </button>
-        <div class="dots" id="dots" role="tablist" aria-label="Recipe steps"></div>
-        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">
-          <span class="nav-label" id="nextLabel">Start</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn primary" id="nextBtn" type="button">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-      </footer>
-    </main>
-    <div class="hint-bar" id="hintBar">
-      Swipe or use ← / → arrow keys to move between steps • Esc to close
+      </div>
     </div>
   </div>
+
   <script>
-    (function () {
-      const INGREDIENTS = [{"id": "oil", "name": "Olive oil", "standard": "2 tbsp", "metric": "27g", "oz": "0.95 oz"}, {"id": "chicken", "name": "Chicken breast", "standard": "1½ lb", "metric": "680g", "oz": "24.00 oz"}, {"id": "pasta", "name": "Mafaldine pasta", "standard": "12 oz", "metric": "340g", "oz": "12.00 oz"}, {"id": "butter", "name": "Butter", "standard": "4 tbsp", "metric": "57g", "oz": "2.00 oz"}, {"id": "shallots", "name": "Dried shallots", "standard": "2 tsp", "metric": "—", "oz": "—"}, {"id": "italian", "name": "Italian seasoning (+ extra for chicken)", "standard": "2 tsp", "metric": "—", "oz": "—"}, {"id": "flour", "name": "Flour", "standard": "2 tbsp", "metric": "16g", "oz": "0.56 oz"}, {"id": "broth", "name": "Chicken broth", "standard": "½ cup", "metric": "120g", "oz": "4.00 fl oz"}, {"id": "cream", "name": "Heavy cream", "standard": "3 cups", "metric": "720g", "oz": "24.00 fl oz"}, {"id": "parm", "name": "Shredded Parmesan cheese", "standard": "½ cup", "metric": "50g", "oz": "1.76 oz"}, {"id": "water", "name": "Reserved pasta water", "standard": "¼ cup", "metric": "60g", "oz": "2.00 fl oz"}, {"id": "sp", "name": "Salt & garlic powder", "standard": "To taste", "metric": "—", "oz": "—"}, {"id": "roasted", "name": "Roasted garlic (optional)", "standard": "1 bulb", "metric": "—", "oz": "—"}];
-      const OVERVIEW_IMG = `<img src="creamy-garlic-chicken-parmesan-pasta-walkthrough.jpg" alt="Creamy Garlic Chicken Parmesan Pasta" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />`;
-const STEPS = [{"id": "overview", "badge": "Overview", "nextLabel": "Start", "type": "overview"}, {"id": "pasta", "badge": "Step 1 of 9", "kicker": "Step 1 • Pasta", "title": "Cook mafaldine al dente", "lead": "Bring a large pot of generously salted water to a boil and cook pasta until al dente.", "svgKey": "simmer", "nextLabel": "Next", "bullets": ["Reserve ¼ cup starchy pasta water before draining."], "img": "creamy-garlic-chicken-parmesan-pasta-step-1.jpg", "imgAlt": "Boiling mafaldine pasta with a measuring cup of reserved starchy pasta water"}, {"id": "season", "badge": "Step 2 of 9", "kicker": "Step 2 • Prep", "title": "Season the chicken", "lead": "Pat chicken dry and season generously with salt, garlic powder, and Italian seasoning.", "svgKey": "prep", "nextLabel": "Next", "img": "creamy-garlic-chicken-parmesan-pasta-step-2.jpg", "imgAlt": "Raw chicken breasts seasoned with salt, garlic powder, and Italian seasoning"}, {"id": "sear", "badge": "Step 3 of 9", "kicker": "Step 3 • Sear", "title": "Sear & cook chicken", "lead": "Heat olive oil in a large skillet over medium heat and sear chicken ~5 minutes per side until golden.", "svgKey": "brown", "nextLabel": "Next", "bullets": ["Lower heat, cover, and cook 10–12 minutes more until 165°F internal.", "Remove and let rest."], "img": "creamy-garlic-chicken-parmesan-pasta-step-3.jpg", "imgAlt": "Searing golden-brown chicken breasts in a stainless steel skillet with lid and tongs"}, {"id": "bloom", "badge": "Step 4 of 9", "kicker": "Step 4 • Bloom", "title": "Melt butter & bloom aromatics", "lead": "In the same pan, melt butter and stir in dried shallots and Italian seasoning for ~1 minute.", "svgKey": "brown", "nextLabel": "Next", "img": "creamy-garlic-chicken-parmesan-pasta-step-4.jpg", "imgAlt": "Melting butter and blooming dried shallots and Italian seasoning in the skillet"}, {"id": "roux", "badge": "Step 5 of 9", "kicker": "Step 5 • Roux", "title": "Make the roux", "lead": "Add flour and stir continuously until a paste forms, scraping up browned bits from the pan.", "svgKey": "combine", "nextLabel": "Next", "img": "creamy-garlic-chicken-parmesan-pasta-step-5.jpg", "imgAlt": "Whisking flour into melted butter to make a smooth golden roux in a skillet"}, {"id": "sauce", "badge": "Step 6 of 9", "kicker": "Step 6 • Sauce", "title": "Simmer broth & cream gently", "lead": "Slowly whisk in chicken broth, then heavy cream. Keep heat low and simmer gently until smooth and slightly thickened.", "svgKey": "simmer", "nextLabel": "Next", "note": "Don’t blast the heat once the cream goes in—low heat keeps the sauce glossy.", "noteType": "sage", "img": "creamy-garlic-chicken-parmesan-pasta-step-6.jpg", "imgAlt": "Pouring chicken broth into a skillet and whisking a simmering cream sauce gently"}, {"id": "parm", "badge": "Step 7 of 9", "kicker": "Step 7 • Cheese", "title": "Melt Parmesan & garlic", "lead": "Stir in Parmesan until silky. If using roasted garlic, mash and whisk it in now.", "svgKey": "mix", "nextLabel": "Next", "img": "creamy-garlic-chicken-parmesan-pasta-step-7.jpg", "imgAlt": "Melting grated Parmesan and roasted garlic cloves into creamy sauce with a wooden spoon"}, {"id": "toss", "badge": "Step 8 of 9", "kicker": "Step 8 • Toss", "title": "Toss pasta with sauce", "lead": "Add cooked pasta and toss to coat, adding reserved pasta water a splash at a time until the sauce clings evenly.", "svgKey": "combine", "nextLabel": "Next", "img": "creamy-garlic-chicken-parmesan-pasta-step-8.jpg", "imgAlt": "Tossing mafaldine pasta in creamy Parmesan sauce with tongs and reserved pasta water"}, {"id": "serve", "badge": "Step 9 of 9", "kicker": "Step 9 • Serve", "title": "Slice chicken & serve hot", "lead": "Slice rested chicken, return it to the pan, stir gently, and serve hot!", "svgKey": "serve", "nextLabel": "Done", "img": "creamy-garlic-chicken-parmesan-pasta-step-9.jpg", "imgAlt": "Sliced golden-brown chicken breast served over creamy garlic Parmesan mafaldine pasta in a skillet"}];
-      const RECIPE_TITLE = "Creamy Garlic Chicken Parmesan Pasta";
-      const OVERVIEW_KICKER = "Ingredients \u2022 ~4\u20136 Servings";
-      const OVERVIEW_NOTE = "<strong>Technique tip:</strong> Keep heat low and controlled once heavy cream goes in so the sauce stays glossy.";
-      const OVERVIEW_NOTE_CLASS = "sage";
-      const DONE_NOTE = "Source: Meatlicious (Substack).";
+    const STATE = {
+      step: 0,
+      scale: 1,
+      unit: 'vol',
+      checked: {}
+    };
 
-      let state = { stepIndex: 0, unit: "standard", checked: {}, closed: false, direction: "none" };
+    const INGREDIENTS = [
+  {
+    "id": "oil",
+    "name": "Olive oil",
+    "vol": null,
+    "oz": "0.95 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "chicken",
+    "name": "Chicken breast",
+    "vol": null,
+    "oz": "24.00 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "pasta",
+    "name": "Mafaldine pasta",
+    "vol": null,
+    "oz": "12.00 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "butter",
+    "name": "Butter",
+    "vol": null,
+    "oz": "2.00 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "shallots",
+    "name": "Dried shallots",
+    "vol": null,
+    "oz": "—",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "italian",
+    "name": "Italian seasoning (+ extra for chicken)",
+    "vol": null,
+    "oz": "—",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "flour",
+    "name": "Flour",
+    "vol": null,
+    "oz": "0.56 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "broth",
+    "name": "Chicken broth",
+    "vol": null,
+    "oz": "4.00 fl oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "cream",
+    "name": "Heavy cream",
+    "vol": null,
+    "oz": "24.00 fl oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "parm",
+    "name": "Shredded Parmesan cheese",
+    "vol": null,
+    "oz": "1.76 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "water",
+    "name": "Reserved pasta water",
+    "vol": null,
+    "oz": "2.00 fl oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "sp",
+    "name": "Salt & garlic powder",
+    "vol": null,
+    "oz": "—",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "roasted",
+    "name": "Roasted garlic (optional)",
+    "vol": null,
+    "oz": "—",
+    "g": null,
+    "label": null
+  }
+];
 
-      const topbarEl = document.getElementById("topbar");
-      const progressWrapEl = document.getElementById("progressWrap");
-      const progressBarEl = document.getElementById("progressBar");
-      const progressFillEl = document.getElementById("progressFill");
-      const stepBadgeEl = document.getElementById("stepBadge");
-      const stageEl = document.getElementById("stage");
-      const footerEl = document.getElementById("footer");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const nextLabelEl = document.getElementById("nextLabel");
-      const dotsEl = document.getElementById("dots");
-      const closeBtn = document.getElementById("closeBtn");
-      const hintBarEl = document.getElementById("hintBar");
+    const STEPS = [
+  {
+    "badge": "Overview",
+    "kicker": "Ingredients • ~4–6 Servings",
+    "title": "Creamy Garlic Chicken Parmesan Pasta",
+    "img": "creamy-garlic-chicken-parmesan-pasta-walkthrough.jpg",
+    "alt": "Creamy Garlic Chicken Parmesan Pasta",
+    "lead": "",
+    "note": "<strong>Technique tip:</strong> Keep heat low and controlled once heavy cream goes in so the sauce stays glossy.",
+    "showIngredients": true,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 1 of 9",
+    "kicker": "Step 1 of 9",
+    "title": "Cook mafaldine al dente",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-1.jpg",
+    "alt": "Boiling mafaldine pasta with a measuring cup of reserved starchy pasta water",
+    "lead": "Bring a large pot of generously salted water to a boil and cook pasta until al dente.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 2 of 9",
+    "kicker": "Step 2 of 9",
+    "title": "Season the chicken",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-2.jpg",
+    "alt": "Raw chicken breasts seasoned with salt, garlic powder, and Italian seasoning",
+    "lead": "Pat chicken dry and season generously with salt, garlic powder, and Italian seasoning.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 3 of 9",
+    "kicker": "Step 3 of 9",
+    "title": "Sear & cook chicken",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-3.jpg",
+    "alt": "Searing golden-brown chicken breasts in a stainless steel skillet with lid and tongs",
+    "lead": "Heat olive oil in a large skillet over medium heat and sear chicken ~5 minutes per side until golden.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 4 of 9",
+    "kicker": "Step 4 of 9",
+    "title": "Melt butter & bloom aromatics",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-4.jpg",
+    "alt": "Melting butter and blooming dried shallots and Italian seasoning in the skillet",
+    "lead": "In the same pan, melt butter and stir in dried shallots and Italian seasoning for ~1 minute.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 5 of 9",
+    "kicker": "Step 5 of 9",
+    "title": "Make the roux",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-5.jpg",
+    "alt": "Whisking flour into melted butter to make a smooth golden roux in a skillet",
+    "lead": "Add flour and stir continuously until a paste forms, scraping up browned bits from the pan.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 6 of 9",
+    "kicker": "Step 6 of 9",
+    "title": "Simmer broth & cream gently",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-6.jpg",
+    "alt": "Pouring chicken broth into a skillet and whisking a simmering cream sauce gently",
+    "lead": "Slowly whisk in chicken broth, then heavy cream. Keep heat low and simmer gently until smooth and slightly thickened.",
+    "note": "Don’t blast the heat once the cream goes in—low heat keeps the sauce glossy.",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 7 of 9",
+    "kicker": "Step 7 of 9",
+    "title": "Melt Parmesan & garlic",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-7.jpg",
+    "alt": "Melting grated Parmesan and roasted garlic cloves into creamy sauce with a wooden spoon",
+    "lead": "Stir in Parmesan until silky. If using roasted garlic, mash and whisk it in now.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 8 of 9",
+    "kicker": "Step 8 of 9",
+    "title": "Toss pasta with sauce",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-8.jpg",
+    "alt": "Tossing mafaldine pasta in creamy Parmesan sauce with tongs and reserved pasta water",
+    "lead": "Add cooked pasta and toss to coat, adding reserved pasta water a splash at a time until the sauce clings evenly.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 9 of 9",
+    "kicker": "Step 9 of 9",
+    "title": "Slice chicken & serve hot",
+    "img": "creamy-garlic-chicken-parmesan-pasta-step-9.jpg",
+    "alt": "Sliced golden-brown chicken breast served over creamy garlic Parmesan mafaldine pasta in a skillet",
+    "lead": "Slice rested chicken, return it to the pan, stir gently, and serve hot!",
+    "note": "Source: Meatlicious (Substack).",
+    "showIngredients": false,
+    "stepIngs": []
+  }
+];
 
-      function getCheckedCount() {
-        return INGREDIENTS.filter((item) => Boolean(state.checked[item.id])).length;
-      }
-
-      function renderDots() {
-        dotsEl.innerHTML = STEPS.map((step, i) => `
-          <button type="button" class="dot ${i === state.stepIndex ? "active" : ""}" role="tab"
-            aria-selected="${i === state.stepIndex ? "true" : "false"}"
-            aria-label="Go to ${step.badge}" data-step="${i}"></button>
-        `).join("");
-        dotsEl.querySelectorAll(".dot").forEach((dot) => {
-          dot.addEventListener("click", () => goToStep(Number(dot.getAttribute("data-step"))));
-        });
-      }
-
-      function renderOverviewHTML() {
-        const count = getCheckedCount();
-        const itemsHtml = INGREDIENTS.map((item) => {
-          const isChecked = Boolean(state.checked[item.id]);
-          const amt = item[state.unit];
-          return `
-            <li>
-              <button type="button" class="ing-item ${isChecked ? "checked" : ""}" data-ing="${item.id}" aria-pressed="${isChecked}">
-                <span class="ing-check" aria-hidden="true">
-                  ${isChecked ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
-                </span>
-                <span class="ing-text">
-                  <span class="ing-name">${item.name}</span>
-                  <span class="ing-amt">${amt}</span>
-                </span>
-              </button>
-            </li>
-          `;
-        }).join("");
-
-        return `
-          <div class="visual-box compact">${OVERVIEW_IMG}</div>
-          <div class="step-kicker">${OVERVIEW_KICKER}</div>
-          <h1 class="step-title">${RECIPE_TITLE}</h1>
-          <div class="ing-header">
-            <span class="ing-count" id="ingCount">${count} / ${INGREDIENTS.length} gathered</span>
-            <div class="unit-pills" role="group" aria-label="Measurement units">
-              <button type="button" class="unit-pill ${state.unit === "standard" ? "active" : ""}" data-unit="standard">Volume</button>
-              <button type="button" class="unit-pill ${state.unit === "metric" ? "active" : ""}" data-unit="metric">Grams</button>
-              <button type="button" class="unit-pill ${state.unit === "oz" ? "active" : ""}" data-unit="oz">Ounces</button>
-            </div>
-          </div>
-          <ul class="ing-list">${itemsHtml}</ul>
-          <div class="note-box ${OVERVIEW_NOTE_CLASS}">${OVERVIEW_NOTE}</div>
-        `;
-      }
-
-      function renderStepHTML(step) {
-        const chipsHtml = step.chips
-          ? `<div class="chip-group">${step.chips.map((c) => `<span class="chip ${c.optional ? "optional" : ""}"><span class="chip-dot" aria-hidden="true"></span>${c.label}</span>`).join("")}</div>`
-          : "";
-        const bulletsHtml = step.bullets
-          ? `<ul class="action-list">${step.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`
-          : "";
-        const noteHtml = step.note
-          ? `<div class="note-box ${step.noteType === "sage" ? "sage" : ""}">${step.note}</div>`
-          : "";
-        const originalHtml = step.original
-          ? `<div class="quote-original">${step.original}</div>`
-          : "";
-
-        return `
-          <div class="visual-box"><img src="${step.img}" alt="${step.imgAlt}" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" /></div>
-          <div class="step-kicker">${step.kicker}</div>
-          <h1 class="step-title">${step.title}</h1>
-          <p class="step-lead">${step.lead}</p>
-          ${chipsHtml}
-          ${bulletsHtml}
-          ${noteHtml}
-          ${originalHtml}
-        `;
-      }
-
-      function renderClosedView() {
-        topbarEl.style.display = "none";
-        progressWrapEl.style.display = "none";
-        footerEl.style.display = "none";
-        hintBarEl.textContent = DONE_NOTE;
-
-        stageEl.innerHTML = `
-          <div class="closed-view">
-            <div class="closed-icon" aria-hidden="true">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <h1 class="closed-title">Done cooking</h1>
-            <p class="closed-text">${RECIPE_TITLE} walkthrough is closed. Want to run through it again?</p>
-            <div class="closed-actions">
-              <button type="button" class="nav-btn primary" id="reopenStep1Btn">Reopen Step 1</button>
-              <button type="button" class="nav-btn" id="reopenOverviewBtn">Back to Ingredients</button>
-            </div>
-          </div>
-        `;
-
-        document.getElementById("reopenStep1Btn").addEventListener("click", () => {
-          state.closed = false; state.stepIndex = 1; state.direction = "none"; render();
-        });
-        document.getElementById("reopenOverviewBtn").addEventListener("click", () => {
-          state.closed = false; state.stepIndex = 0; state.direction = "none"; render();
-        });
-      }
-
-      function attachOverviewListeners() {
-        stageEl.querySelectorAll(".ing-item").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-ing");
-            state.checked[id] = !state.checked[id];
-            state.direction = "none";
-            render();
-          });
-        });
-        stageEl.querySelectorAll(".unit-pill").forEach((pill) => {
-          pill.addEventListener("click", () => {
-            const unit = pill.getAttribute("data-unit");
-            if (unit && unit !== state.unit) { state.unit = unit; state.direction = "none"; render(); }
-          });
-        });
-      }
-
-      function render() {
-        if (state.closed) { renderClosedView(); return; }
-        topbarEl.style.display = "flex";
-        progressWrapEl.style.display = "block";
-        footerEl.style.display = "flex";
-        hintBarEl.textContent = "Swipe or use ← / → arrow keys to move between steps • Esc to close";
-        const step = STEPS[state.stepIndex];
-        stepBadgeEl.textContent = step.badge;
-        const pct = ((state.stepIndex + 1) / STEPS.length) * 100;
-        progressFillEl.style.width = `${pct}%`;
-        progressBarEl.setAttribute("aria-valuenow", String(state.stepIndex + 1));
-        const animClass = state.direction === "next" ? "slide-in-right" : state.direction === "prev" ? "slide-in-left" : "fade-in";
-        stageEl.innerHTML = `<div class="step-view ${animClass}">${step.type === "overview" ? renderOverviewHTML() : renderStepHTML(step)}</div>`;
-        stageEl.scrollTop = 0;
-        if (step.type === "overview") attachOverviewListeners();
-        prevBtn.disabled = state.stepIndex === 0;
-        nextLabelEl.textContent = step.nextLabel;
-        renderDots();
-      }
-
-      function goToStep(index) {
-        if (state.closed) return;
-        const clamped = Math.max(0, Math.min(STEPS.length - 1, index));
-        if (clamped === state.stepIndex) return;
-        state.direction = clamped > state.stepIndex ? "next" : "prev";
-        state.stepIndex = clamped;
-        render();
-      }
-      function handleNext() { if (!state.closed) { if (state.stepIndex < STEPS.length - 1) goToStep(state.stepIndex + 1); else { state.closed = true; render(); } } }
-      function handlePrev() { if (!state.closed && state.stepIndex > 0) goToStep(state.stepIndex - 1); }
-      function handleClose() { state.closed = true; render(); }
-
-      prevBtn.addEventListener("click", handlePrev);
-      nextBtn.addEventListener("click", handleNext);
-      closeBtn.addEventListener("click", handleClose);
-
-      document.addEventListener("keydown", (e) => {
-        if (state.closed) return;
-        if (e.key === "ArrowRight") { e.preventDefault(); handleNext(); }
-        else if (e.key === "ArrowLeft") { e.preventDefault(); handlePrev(); }
-        else if (e.key === "Escape") { e.preventDefault(); handleClose(); }
-      });
-
-      let touchStartX = null, touchStartY = null;
-      stageEl.addEventListener("touchstart", (e) => {
-        if (state.closed || !e.touches || e.touches.length !== 1) return;
-        touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      stageEl.addEventListener("touchend", (e) => {
-        if (state.closed || touchStartX === null || touchStartY === null) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        touchStartX = null; touchStartY = null;
-        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          if (dx < 0) handleNext(); else handlePrev();
+    function fmtNum(val, unit) {
+      if (val === null || val === undefined) return '';
+      const v = val * STATE.scale;
+      if (unit === 'cup' || unit === 'cups' || unit === 'tbsp' || unit === 'tsp' || unit === 'lb' || unit === 'lbs') {
+        const rounded = Math.round(v * 100) / 100;
+        const fracs = [
+          [0.125, '⅛'], [0.25, '¼'], [0.33, '⅓'], [0.333, '⅓'],
+          [0.5, '½'], [0.66, '⅔'], [0.667, '⅔'], [0.67, '⅔'], [0.75, '¾']
+        ];
+        const whole = Math.floor(rounded + 1e-6);
+        const rem = rounded - whole;
+        if (rem < 0.04) return String(whole);
+        for (const [f, sym] of fracs) {
+          if (Math.abs(rem - f) < 0.05) return whole > 0 ? `${whole}${sym}` : sym;
         }
-      }, { passive: true });
+        return Number(rounded.toFixed(2)).toString();
+      }
+      if (unit === 'g' || unit === 'ml') return String(Math.round(v));
+      if (unit === 'oz' || unit === 'fl oz') return Number(v.toFixed(v < 1 ? 2 : 1)).toString();
+      return String(Math.round(v * 10) / 10);
+    }
 
-      render();
-    })();
+    function fmtQty(item) {
+      if (!item) return '';
+      if (item.label) return item.label;
+      const arr = item[STATE.unit] || item.vol || item.oz || item.g;
+      if (!Array.isArray(arr)) {
+        if (STATE.unit === 'g' && item.rawMetric) return item.rawMetric;
+        return item.rawVol || item.rawMetric || '';
+      }
+      const [val, unit] = arr;
+      if (val === null || val === undefined) return unit || '';
+      const num = fmtNum(val, unit);
+      if (unit === 'cup' || unit === 'cups') return `${num} ${(val * STATE.scale) > 1.01 ? 'cups' : 'cup'}`;
+      return unit ? `${num} ${unit}` : num;
+    }
+
+    function renderIngList(items) {
+      return `<ul class="ing-list">${items.map(it => {
+        const isChecked = !!STATE.checked[it.id];
+        return `<li class="ing-item${isChecked ? ' checked' : ''}" data-id="${it.id}">
+          <span class="ing-check">✓</span>
+          <span class="ing-qty" data-qty-id="${it.id}">${fmtQty(it)}</span>
+          <span class="ing-name">${it.name}</span>
+        </li>`;
+      }).join('')}</ul>`;
+    }
+
+    function pickItems(ids) {
+      return ids.map(id => INGREDIENTS.find(x => x.id === id)).filter(Boolean);
+    }
+
+    function renderControls() {
+      return `<div class="controls-row">
+        <div class="pill-group" role="group" aria-label="Scale recipe">
+          ${[1, 2, 4].map(s => `<button type="button" class="pill-btn${STATE.scale === s ? ' active' : ''}" data-scale="${s}">${s}×</button>`).join('')}
+        </div>
+        <div class="pill-group" role="group" aria-label="Unit toggle">
+          ${[['vol', 'Volume'], ['oz', 'oz'], ['g', 'g']].map(([u, lbl]) => `<button type="button" class="pill-btn${STATE.unit === u ? ' active' : ''}" data-unit="${u}">${lbl}</button>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function updateQuantitiesInPlace() {
+      const stage = document.getElementById('stage');
+      stage.querySelectorAll('[data-qty-id]').forEach(el => {
+        const item = INGREDIENTS.find(x => x.id === el.dataset.qtyId);
+        if (item) el.textContent = fmtQty(item);
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.scale) === STATE.scale);
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.unit === STATE.unit);
+      });
+    }
+
+    function getStepBadge(idx) {
+      const s = STEPS[idx];
+      if (s && s.badge) return s.badge;
+      if (idx === 0) return 'Overview';
+      return `Step ${idx} of ${STEPS.length - 1}`;
+    }
+
+    function render() {
+      const step = STEPS[STATE.step];
+      const stage = document.getElementById('stage');
+      document.getElementById('stepBadge').textContent = getStepBadge(STATE.step);
+      document.getElementById('progressFill').style.width = `${((STATE.step + 1) / STEPS.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = STATE.step === 0;
+      document.getElementById('nextBtn').innerHTML = STATE.step === STEPS.length - 1
+        ? 'Done'
+        : `Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+      let body = `
+        <div class="step-view">
+          ${step.img ? `<div class="visual-box${STATE.step === 0 ? ' compact' : ''}">
+            <img src="${step.img}" alt="${(step.alt || step.title || '').replace(/"/g, '&quot;')}" />
+          </div>` : ''}
+          <div class="step-kicker">${step.kicker || getStepBadge(STATE.step)}</div>
+          <h1 class="step-title">${step.title || ''}</h1>
+          <p class="step-lead">${step.lead || ''}</p>
+          ${step.note ? `<div class="note-box">${step.note}</div>` : ''}
+      `;
+
+      if (step.showIngredients) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients</div>${renderIngList(INGREDIENTS)}`;
+      } else if (step.stepIngs && step.stepIngs.length) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients for this step</div>${renderIngList(pickItems(step.stepIngs))}`;
+      }
+
+      body += `</div>`;
+      stage.innerHTML = body;
+      stage.scrollTop = 0;
+
+      const dots = document.getElementById('dots');
+      dots.innerHTML = STEPS.map((_, i) => `<button type="button" class="dot${i === STATE.step ? ' active' : ''}" data-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('');
+
+      stage.querySelectorAll('.ing-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          STATE.checked[id] = !STATE.checked[id];
+          el.classList.toggle('checked', !!STATE.checked[id]);
+        });
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.scale = Number(btn.dataset.scale);
+          updateQuantitiesInPlace();
+        });
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.unit = btn.dataset.unit;
+          updateQuantitiesInPlace();
+        });
+      });
+      dots.querySelectorAll('[data-dot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.step = Number(btn.dataset.dot);
+          render();
+        });
+      });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (STATE.step > 0) { STATE.step--; render(); }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      else { STATE.step = 0; render(); }
+    });
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      if (window.history.length > 1) window.history.back();
+      else { STATE.step = 0; render(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      if (e.key === 'ArrowLeft' && STATE.step > 0) { STATE.step--; render(); }
+    });
+
+    let touchX = null;
+    const stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0 && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+        if (dx > 0 && STATE.step > 0) { STATE.step--; render(); }
+      }
+    }, { passive: true });
+
+    render();
   </script>
 </body>
 </html>

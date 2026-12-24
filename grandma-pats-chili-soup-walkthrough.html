@@ -9,47 +9,36 @@
   <meta name="chef" content="Grandma Pat" />
   <style>
     :root {
-      --bg: #f6efe6;
-      --bg-accent: #efe4d5;
+      --bg: #faf9f6;
+      --bg-accent: #efece4;
       --card: #F1EFE8;
-      --surface: #F1EFE8;
-      --card-soft: #faf4ec;
+      --card-soft: #faf9f6;
       --ink: #2c2019;
-      --ink-muted: #6e5a4e;
-      --ink-subtle: #968274;
-      --chili: #b84423;
-      --chili-dark: #943419;
-      --chili-soft: #f9ebe4;
+      --ink-muted: #5d5149;
+      --ink-subtle: #7f7268;
+      --accent: #b84423;
+      --accent-dark: #943419;
+      --accent-soft: #f9ebe4;
       --sage: #586f4f;
       --sage-soft: #edf3ea;
-      --gold: #c98a2c;
-      --border: #e6d9c8;
-      --shadow: 0 18px 50px rgba(61, 37, 22, 0.10), 0 4px 12px rgba(61, 37, 22, 0.05);
-      --radius-lg: 28px;
+      --border: #e0dbd0;
+      --shadow: 0 14px 40px rgba(44, 32, 25, 0.08), 0 3px 10px rgba(44, 32, 25, 0.04);
+      --radius-lg: 26px;
       --radius-md: 18px;
       --radius-sm: 12px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(201, 138, 44, 0.10), transparent 42%),
-        radial-gradient(circle at 88% 90%, rgba(184, 68, 35, 0.09), transparent 45%),
-        var(--bg);
+      background: #faf9f6;
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.5;
     }
-
     body {
       display: flex;
       align-items: center;
@@ -57,16 +46,13 @@
       padding: 16px;
       min-height: 100dvh;
     }
-
     .app-shell {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-
-    /* Main Card */
     .card {
       position: relative;
       background: var(--card);
@@ -76,10 +62,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: min(690px, calc(100dvh - 32px));
+      min-height: min(720px, calc(100dvh - 32px));
     }
-
-    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -87,38 +71,24 @@
       gap: 12px;
       padding: 18px 20px 14px;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
+    .brand { display: flex; flex-direction: column; min-width: 0; }
     .brand-eyebrow {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--chili);
+      color: var(--accent);
     }
-
     .brand-title {
       font-family: var(--font-serif);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .step-badge {
       font-size: 0.78rem;
       font-weight: 600;
@@ -129,1033 +99,580 @@
       padding: 5px 11px;
       font-variant-numeric: tabular-nums;
     }
-
     .close-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--card-soft);
       color: var(--ink-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
     }
-
-    .close-btn:hover {
-      background: var(--chili-soft);
-      color: var(--chili);
-      border-color: rgba(184, 68, 35, 0.35);
-      transform: scale(1.05);
-    }
-
-    .close-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Progress Track */
-    .progress-wrap {
-      padding: 0 20px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 5px;
-      background: var(--bg-accent);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 16.66%;
-      background: linear-gradient(90deg, var(--gold), var(--chili));
-      border-radius: 999px;
-      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Stage */
+    .close-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: rgba(44, 32, 25, 0.22); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 20%; background: var(--accent); border-radius: 999px; transition: width 0.28s ease; }
     .stage {
       flex: 1;
       position: relative;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      padding: 18px 22px 12px;
+      padding: 18px 22px 14px;
       touch-action: pan-y;
     }
-
-    .step-view {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      will-change: transform, opacity;
-    }
-
-    /* Illustration Panel */
+    .step-view { flex: 1; display: flex; flex-direction: column; }
     .visual-box {
       background: #F1EFE8;
-      border: 1px solid var(--border);
+      border: none;
       border-radius: var(--radius-md);
       width: 100%;
-      min-height: 176px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
-      margin-bottom: 18px;
-      position: relative;
+      margin-bottom: 16px;
       overflow: hidden;
+      flex-shrink: 0;
     }
-
-    .visual-box.compact {
-      min-height: 118px;
-      margin-bottom: 14px;
-    }
-
+    .visual-box.compact { margin-bottom: 12px; }
     .visual-box img {
       display: block;
       margin: 0 auto;
       width: 100%;
       max-width: 480px;
       height: auto;
-      aspect-ratio: 4/3;
+      aspect-ratio: 4 / 3;
       object-fit: contain;
       background: transparent;
       border: none;
       mix-blend-mode: multiply;
     }
-
-    .visual-box svg {
-      width: 100%;
-      height: 100%;
-      max-width: 260px;
-    }
-
-    /* Typography inside steps */
     .step-kicker {
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--chili);
+      color: var(--accent);
       margin-bottom: 4px;
     }
-
     .step-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      font-size: clamp(1.38rem, 4vw, 1.65rem);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.2;
+      margin: 0 0 8px;
       color: var(--ink);
-      margin: 0 0 10px;
     }
-
     .step-lead {
-      font-size: 1.03rem;
+      font-size: 0.98rem;
       color: var(--ink-muted);
-      margin: 0 0 16px;
+      margin: 0 0 12px;
+      line-height: 1.52;
     }
-
-    /* Ingredient Unit Switcher */
-    .ing-header {
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .note-box a { color: var(--accent-dark); font-weight: 600; }
+    .controls-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      margin: 4px 0 12px;
     }
-
-    .ing-count {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--sage);
-      background: var(--sage-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .unit-pills {
+    .pill-group {
       display: inline-flex;
-      background: var(--card-soft);
+      background: var(--bg-accent);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
     }
-
-    .unit-pill {
+    .pill-btn {
       border: none;
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
     }
-
-    .unit-pill.active {
-      background: var(--card);
-      color: var(--chili);
+    .pill-btn.active {
+      background: var(--card-soft);
+      color: var(--ink);
       box-shadow: 0 1px 4px rgba(44, 32, 25, 0.12);
     }
-
-    /* Ingredient Checklist */
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 8px 0 8px;
+    }
     .ing-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-
     .ing-item {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      padding: 10px 13px;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-    }
-
-    .ing-item:hover {
       background: var(--card-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
     }
-
-    .ing-item:active {
-      transform: scale(0.99);
-    }
-
-    .ing-item.checked {
-      background: var(--sage-soft);
-      border-color: rgba(88, 111, 79, 0.35);
-      color: var(--ink-muted);
-    }
-
+    .ing-item:hover { border-color: rgba(44, 32, 25, 0.25); }
+    .ing-item.checked { opacity: 0.55; background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.28); }
+    .ing-item.checked .ing-name, .ing-item.checked .ing-qty { text-decoration: line-through; }
     .ing-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid #cdbba7;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink-subtle);
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      background: var(--card);
-      transition: background 0.18s ease, border-color 0.18s ease;
+      margin-top: 1px;
+      background: #ffffff;
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
     }
-
-    .ing-item.checked .ing-check {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: #fff;
-    }
-
-    .ing-text {
-      flex: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .ing-name {
-      font-weight: 500;
-    }
-
-    .ing-item.checked .ing-name {
-      text-decoration: line-through;
-    }
-
-    .ing-amt {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--chili);
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+    .ing-qty {
+      font-weight: 700;
+      color: var(--accent-dark);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
+      min-width: 72px;
+      font-size: 0.9rem;
     }
-
-    .ing-item.checked .ing-amt {
-      color: var(--sage);
-    }
-
-    /* Callout Notes */
-    .note-box {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--chili-soft);
-      border: 1px solid rgba(184, 68, 35, 0.18);
-      font-size: 0.86rem;
-      color: #5e3525;
-      line-height: 1.45;
-    }
-
-    .note-box.sage {
-      background: var(--sage-soft);
-      border-color: rgba(88, 111, 79, 0.22);
-      color: #364731;
-    }
-
-    .note-box strong {
-      color: inherit;
-    }
-
-    /* Chip list inside steps */
-    .chip-group {
+    .ing-name { font-size: 0.92rem; color: var(--ink); flex: 1; }
+    .navbar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 4px 0 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
     }
-
-    .chip {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
       border-radius: 999px;
-      background: var(--card-soft);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .chip.optional {
-      background: var(--sage-soft);
-      border-color: rgba(88, 111, 79, 0.25);
-      color: #3b4f34;
-    }
-
-    .chip-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--chili);
-      flex-shrink: 0;
-    }
-
-    .chip.optional .chip-dot {
-      background: var(--sage);
-    }
-
-    /* Simple Step Action List */
-    .action-list {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 0.98rem;
-    }
-
-    .action-list li::marker {
-      color: var(--chili);
-      font-weight: 700;
-    }
-
-    .quote-original {
-      margin-top: auto;
-      padding-top: 16px;
-      font-size: 0.84rem;
-      color: var(--ink-subtle);
-      font-style: italic;
-    }
-
-    /* Footer Controls */
-    .footer {
-      padding: 14px 20px 20px;
-      border-top: 1px solid var(--bg-accent);
-      background: rgba(250, 244, 236, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      min-width: 108px;
-      height: 54px;
-      padding: 0 18px;
-      border-radius: 16px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
+      background: var(--card-soft);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-
-    .nav-btn:hover:not(:disabled) {
-      border-color: var(--chili);
-      color: var(--chili);
-      transform: translateY(-1px);
-    }
-
-    .nav-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
+    .nav-btn:hover:not(:disabled) { border-color: rgba(44, 32, 25, 0.3); }
     .nav-btn.primary {
-      background: var(--chili);
-      border-color: var(--chili);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(184, 68, 35, 0.28);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
-
-    .nav-btn.primary:hover:not(:disabled) {
-      background: var(--chili-dark);
-      border-color: var(--chili-dark);
-      color: #fff;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 1;
-    }
-
+    .nav-btn.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .nav-btn:disabled { opacity: 0.4; cursor: default; }
+    .dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       border: none;
       padding: 0;
-      background: #d8c7b4;
+      background: var(--border);
       cursor: pointer;
-      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
     }
-
-    .dot.active {
-      width: 24px;
-      background: var(--chili);
-    }
-
-    .dot:hover:not(.active) {
-      background: #bfa78e;
-    }
-
-    /* Closed / Done View */
-    .closed-view {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 36px 28px;
-    }
-
-    .closed-icon {
-      width: 78px;
-      height: 78px;
-      border-radius: 999px;
-      background: var(--chili-soft);
-      color: var(--chili);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .closed-title {
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      margin: 0 0 8px;
-      color: var(--ink);
-    }
-
-    .closed-text {
-      color: var(--ink-muted);
-      font-size: 0.98rem;
-      max-width: 340px;
-      margin: 0 0 26px;
-    }
-
-    .closed-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      max-width: 260px;
-    }
-
-    .closed-actions .nav-btn {
-      width: 100%;
-    }
-
-    .hint-bar {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--ink-subtle);
-      user-select: none;
-    }
-
-    /* Reduced motion accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* Mobile tweaks */
+    .dot.active { width: 20px; background: var(--accent); }
     @media (max-width: 480px) {
-      body {
-        padding: 10px;
-        align-items: stretch;
-      }
-      .card {
-        border-radius: 22px;
-        min-height: calc(100dvh - 46px);
-      }
-      .topbar {
-        padding: 14px 16px 12px;
-      }
-      .progress-wrap {
-        padding: 0 16px;
-      }
-      .stage {
-        padding: 14px 16px 10px;
-      }
-      .visual-box {
-        height: 152px;
-      }
-      .visual-box.compact {
-        height: 98px;
-      }
-      .footer {
-        padding: 12px 16px 16px;
-      }
-      .nav-btn {
-        min-width: 84px;
-        height: 50px;
-        padding: 0 14px;
-        font-size: 0.9rem;
-      }
-      .nav-label {
-        display: none;
-      }
-      .hint-bar {
-        font-size: 0.72rem;
-      }
+      body { padding: 8px; }
+      .card { min-height: calc(100dvh - 16px); border-radius: 20px; }
+      .topbar { padding: 14px 16px 10px; }
+      .stage { padding: 14px 16px 12px; }
+      .navbar { padding: 12px 14px 14px; }
+      .ing-qty { min-width: 60px; font-size: 0.85rem; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <main class="card" id="appCard" aria-live="polite">
-      <header class="topbar" id="topbar">
+    <div class="card" role="application" aria-label="Grandma Pat’s Chili Soup Walkthrough">
+      <div class="topbar">
         <div class="brand">
-          <span class="brand-eyebrow">Grandma Pat’s Recipe</span>
-          <span class="brand-title">Grandma Pat's Chili Soup</span>
+          <div class="brand-eyebrow">Grandma Pat’s Recipe · Family Cookbook</div>
+          <div class="brand-title">Grandma Pat’s Chili Soup</div>
         </div>
         <div class="topbar-right">
-          <span class="step-badge" id="stepBadge">Overview</span>
-          <button
-            type="button"
-            class="close-btn"
-            id="closeBtn"
-            aria-label="Close walkthrough"
-            title="Close walkthrough"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+          <div class="step-badge" id="stepBadge">Overview</div>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="Close walkthrough">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
-        </div>
-      </header>
-
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="progressBar">
-          <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
 
-      <section class="stage" id="stage"></section>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
 
-      <footer class="footer" id="footer">
-        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span class="nav-label">Back</span>
+      <div class="stage" id="stage"></div>
+
+      <div class="navbar">
+        <button class="nav-btn" id="prevBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
         </button>
-
-        <div class="dots" id="dots" role="tablist" aria-label="Recipe steps"></div>
-
-        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">
-          <span class="nav-label" id="nextLabel">Start</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn primary" id="nextBtn" type="button">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-      </footer>
-    </main>
-
-    <div class="hint-bar" id="hintBar">
-      Swipe or use ← / → arrow keys to move between steps • Esc to close
+      </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      const INGREDIENTS = [
-        { id: "beef", name: "Browned hamburger", standard: "1 lb.", metric: "454g", oz: "16.0 oz" },
-        { id: "onion", name: "Sweet onion", standard: "1 medium", metric: "~150–170g", oz: "~5.3–6.0 oz" },
-        { id: "tomatoes", name: "Tomatoes", standard: "1 qt.", metric: "~946g", oz: "32.0 fl oz" },
-        { id: "beans", name: "Light red kidney beans", standard: "1 (15-oz.) can", metric: "425g", oz: "15.0 oz" },
-        { id: "juice", name: "Tomato juice", standard: "1 c.", metric: "~243g", oz: "8.0 fl oz" },
-        { id: "chiliPowder", name: "Chili powder", standard: "1 T.", metric: "~8g", oz: "~0.3 oz" },
-        { id: "sugar", name: "Sugar", standard: "1 T.", metric: "~12.5g", oz: "~0.4 oz" }
-      ];
+    const STATE = {
+      step: 0,
+      scale: 1,
+      unit: 'vol',
+      checked: {}
+    };
 
-      const SVGS = {
-        overview: `
-          <img src="grandma-pats-chili-soup-walkthrough.jpg" alt="Grandma Pat's Chili Soup" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-        `,
-        prep: `
-          <img src="grandma-pats-chili-soup-step-prep.jpg" alt="Chopping sweet onion and garlic aromatics on a wooden cutting board" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-        `,
-        brown: `
-          <img src="grandma-pats-chili-soup-step-1.jpg" alt="Browning beef and onions in a red Dutch oven" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-        `,
-        combine: `
-          <img src="grandma-pats-chili-soup-step-2.jpg" alt="Adding beans, tomatoes, and spices to the red Dutch oven" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-        `,
-        simmer: `
-          <img src="grandma-pats-chili-soup-step-3.jpg" alt="Simmering chili and ladling from the red Dutch oven" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-        `,
-        serve: `
-          <img src="grandma-pats-chili-soup-walkthrough.jpg" alt="Serving Grandma Pat's Chili Soup" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-        `
-      };
+    const INGREDIENTS = [
+  {
+    "id": "beef",
+    "name": "Browned hamburger",
+    "vol": null,
+    "oz": "16.0 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "onion",
+    "name": "Sweet onion",
+    "vol": null,
+    "oz": "~5.3–6.0 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "tomatoes",
+    "name": "Tomatoes",
+    "vol": null,
+    "oz": "32.0 fl oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "beans",
+    "name": "Light red kidney beans",
+    "vol": null,
+    "oz": "15.0 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "juice",
+    "name": "Tomato juice",
+    "vol": null,
+    "oz": "8.0 fl oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "chiliPowder",
+    "name": "Chili powder",
+    "vol": null,
+    "oz": "~0.3 oz",
+    "g": null,
+    "label": null
+  },
+  {
+    "id": "sugar",
+    "name": "Sugar",
+    "vol": null,
+    "oz": "~0.4 oz",
+    "g": null,
+    "label": null
+  }
+];
 
-      const STEPS = [
-        {
-          id: "overview",
-          badge: "Overview",
-          nextLabel: "Start",
-          type: "overview"
-        },
-        {
-          id: "prep",
-          badge: "Step 1 of 5",
-          kicker: "Step 1 • Prep",
-          title: "Prep the aromatics",
-          lead: "Chop the sweet onion, plus any celery and bell pepper you’d like to add.",
-          svg: SVGS.prep,
-          chips: [
-            { label: "1 medium sweet onion", optional: false },
-            { label: "Celery, to taste", optional: true },
-            { label: "Red or green bell pepper, to taste", optional: true }
-          ],
-          note: "Grandma Pat’s directions mention celery and red or green bell pepper to taste, though they aren’t listed in the main ingredient table.",
-          noteType: "sage",
-          nextLabel: "Next"
-        },
-        {
-          id: "brown",
-          badge: "Step 2 of 5",
-          kicker: "Step 2 • Brown",
-          title: "Brown hamburger & aromatics",
-          lead: "Brown the hamburger together with the onion, celery, and bell pepper.",
-          svg: SVGS.brown,
-          chips: [
-            { label: "1 lb. hamburger", optional: false },
-            { label: "Sweet onion", optional: false },
-            { label: "Celery & bell pepper", optional: true }
-          ],
-          bullets: [
-            "Cook in a pot or skillet over heat until the beef is browned.",
-            "Stir in the chopped onion along with celery and bell pepper to taste."
-          ],
-          nextLabel: "Next"
-        },
-        {
-          id: "combine",
-          badge: "Step 3 of 5",
-          kicker: "Step 3 • Combine",
-          title: "Add remaining ingredients",
-          lead: "Stir everything else right into the browned beef and aromatics.",
-          svg: SVGS.combine,
-          chips: [
-            { label: "1 qt. tomatoes", optional: false },
-            { label: "1 (15-oz.) can light red kidney beans", optional: false },
-            { label: "1 c. tomato juice", optional: false },
-            { label: "1 T. chili powder", optional: false },
-            { label: "1 T. sugar", optional: false }
-          ],
-          bullets: [
-            "Add the tomatoes, kidney beans, and tomato juice.",
-            "Season with the chili powder and sugar, then stir well to combine."
-          ],
-          nextLabel: "Next"
-        },
-        {
-          id: "simmer",
-          badge: "Step 4 of 5",
-          kicker: "Step 4 • Simmer",
-          title: "Simmer together",
-          lead: "Let the pot simmer gently so the chili soup warms through and the flavors blend.",
-          svg: SVGS.simmer,
-          bullets: [
-            "Keep at a gentle simmer rather than a hard boil.",
-            "Stir occasionally as it heats through."
-          ],
-          original: "Original recipe: “Brown Hamburger with Onion, celery, red or green bell pepper to taste. Add remaining ingredients and simmer.”",
-          nextLabel: "Next"
-        },
-        {
-          id: "serve",
-          badge: "Step 5 of 5",
-          kicker: "Step 5 • Serve",
-          title: "Ready to serve",
-          lead: "Ladle Grandma Pat’s Chili Soup into warm bowls and enjoy.",
-          svg: SVGS.serve,
-          note: "Prototype note: Originally titled “CHILI” on the cookbook page, saved in your recipes as Grandma Pat's Chili Soup.",
-          noteType: "chili",
-          nextLabel: "Done"
+    const STEPS = [
+  {
+    "badge": "Overview",
+    "kicker": "Overview · Entrée, Soup",
+    "title": "Grandma Pat’s Chili Soup",
+    "img": "grandma-pats-chili-soup-walkthrough.jpg",
+    "alt": "Grandma Pat’s Chili Soup",
+    "lead": "Classic hearty family chili soup from Grandma Pat’s cookbook. Brown hamburger with aromatics, add tomatoes, kidney beans, tomato juice, chili powder, and a touch of sugar, then simmer.",
+    "note": "<strong>Cookbook note:</strong> Originally titled “CHILI.” Directions mention browning the hamburger with celery and red or green bell pepper to taste, though those are not listed in the ingredients list.",
+    "showIngredients": true,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 1 of 5",
+    "kicker": "Step 1 of 5",
+    "title": "Prep the aromatics",
+    "img": "grandma-pats-chili-soup-step-prep.jpg",
+    "alt": "Prep the aromatics",
+    "lead": "Chop the sweet onion, plus any celery and bell pepper you’d like to add.",
+    "note": "Grandma Pat’s directions mention celery and red or green bell pepper to taste, though they aren’t listed in the main ingredient table.",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 2 of 5",
+    "kicker": "Step 2 of 5",
+    "title": "Brown hamburger & aromatics",
+    "img": "grandma-pats-chili-soup-step-1.jpg",
+    "alt": "Brown hamburger & aromatics",
+    "lead": "Brown the hamburger together with the onion, celery, and bell pepper.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 3 of 5",
+    "kicker": "Step 3 of 5",
+    "title": "Add remaining ingredients",
+    "img": "grandma-pats-chili-soup-step-2.jpg",
+    "alt": "Add remaining ingredients",
+    "lead": "Stir everything else right into the browned beef and aromatics.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 4 of 5",
+    "kicker": "Step 4 of 5",
+    "title": "Simmer together",
+    "img": "grandma-pats-chili-soup-step-3.jpg",
+    "alt": "Simmer together",
+    "lead": "Let the pot simmer gently so the chili soup warms through and the flavors blend.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 5 of 5",
+    "kicker": "Step 5 of 5",
+    "title": "Ready to serve",
+    "img": "grandma-pats-chili-soup-walkthrough.jpg",
+    "alt": "Ready to serve",
+    "lead": "Ladle Grandma Pat’s Chili Soup into warm bowls and enjoy.",
+    "note": "Prototype note: Originally titled “CHILI” on the cookbook page, saved in your recipes as Grandma Pat's Chili Soup.",
+    "showIngredients": false,
+    "stepIngs": []
+  }
+];
+
+    function fmtNum(val, unit) {
+      if (val === null || val === undefined) return '';
+      const v = val * STATE.scale;
+      if (unit === 'cup' || unit === 'cups' || unit === 'tbsp' || unit === 'tsp' || unit === 'lb' || unit === 'lbs') {
+        const rounded = Math.round(v * 100) / 100;
+        const fracs = [
+          [0.125, '⅛'], [0.25, '¼'], [0.33, '⅓'], [0.333, '⅓'],
+          [0.5, '½'], [0.66, '⅔'], [0.667, '⅔'], [0.67, '⅔'], [0.75, '¾']
+        ];
+        const whole = Math.floor(rounded + 1e-6);
+        const rem = rounded - whole;
+        if (rem < 0.04) return String(whole);
+        for (const [f, sym] of fracs) {
+          if (Math.abs(rem - f) < 0.05) return whole > 0 ? `${whole}${sym}` : sym;
         }
-      ];
-
-      let state = {
-        stepIndex: 0,
-        unit: "standard",
-        checked: {},
-        closed: false,
-        direction: "none"
-      };
-
-      const topbarEl = document.getElementById("topbar");
-      const progressWrapEl = document.getElementById("progressWrap");
-      const progressBarEl = document.getElementById("progressBar");
-      const progressFillEl = document.getElementById("progressFill");
-      const stepBadgeEl = document.getElementById("stepBadge");
-      const stageEl = document.getElementById("stage");
-      const footerEl = document.getElementById("footer");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const nextLabelEl = document.getElementById("nextLabel");
-      const dotsEl = document.getElementById("dots");
-      const closeBtn = document.getElementById("closeBtn");
-      const hintBarEl = document.getElementById("hintBar");
-
-      function getCheckedCount() {
-        return INGREDIENTS.filter((item) => Boolean(state.checked[item.id])).length;
+        return Number(rounded.toFixed(2)).toString();
       }
+      if (unit === 'g' || unit === 'ml') return String(Math.round(v));
+      if (unit === 'oz' || unit === 'fl oz') return Number(v.toFixed(v < 1 ? 2 : 1)).toString();
+      return String(Math.round(v * 10) / 10);
+    }
 
-      function renderDots() {
-        dotsEl.innerHTML = STEPS.map((step, i) => `
-          <button
-            type="button"
-            class="dot ${i === state.stepIndex ? "active" : ""}"
-            role="tab"
-            aria-selected="${i === state.stepIndex ? "true" : "false"}"
-            aria-label="Go to ${step.badge}"
-            data-step="${i}"
-          ></button>
-        `).join("");
-
-        dotsEl.querySelectorAll(".dot").forEach((dot) => {
-          dot.addEventListener("click", () => {
-            const target = Number(dot.getAttribute("data-step"));
-            goToStep(target);
-          });
-        });
+    function fmtQty(item) {
+      if (!item) return '';
+      if (item.label) return item.label;
+      const arr = item[STATE.unit] || item.vol || item.oz || item.g;
+      if (!Array.isArray(arr)) {
+        if (STATE.unit === 'g' && item.rawMetric) return item.rawMetric;
+        return item.rawVol || item.rawMetric || '';
       }
+      const [val, unit] = arr;
+      if (val === null || val === undefined) return unit || '';
+      const num = fmtNum(val, unit);
+      if (unit === 'cup' || unit === 'cups') return `${num} ${(val * STATE.scale) > 1.01 ? 'cups' : 'cup'}`;
+      return unit ? `${num} ${unit}` : num;
+    }
 
-      function renderOverviewHTML() {
-        const count = getCheckedCount();
-        const itemsHtml = INGREDIENTS.map((item) => {
-          const isChecked = Boolean(state.checked[item.id]);
-          const amt = item[state.unit];
-          return `
-            <li>
-              <button type="button" class="ing-item ${isChecked ? "checked" : ""}" data-ing="${item.id}" aria-pressed="${isChecked}">
-                <span class="ing-check" aria-hidden="true">
-                  ${isChecked ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
-                </span>
-                <span class="ing-text">
-                  <span class="ing-name">${item.name}</span>
-                  <span class="ing-amt">${amt}</span>
-                </span>
-              </button>
-            </li>
-          `;
-        }).join("");
+    function renderIngList(items) {
+      return `<ul class="ing-list">${items.map(it => {
+        const isChecked = !!STATE.checked[it.id];
+        return `<li class="ing-item${isChecked ? ' checked' : ''}" data-id="${it.id}">
+          <span class="ing-check">✓</span>
+          <span class="ing-qty" data-qty-id="${it.id}">${fmtQty(it)}</span>
+          <span class="ing-name">${it.name}</span>
+        </li>`;
+      }).join('')}</ul>`;
+    }
 
-        return `
-          <div class="visual-box compact">${SVGS.overview}</div>
-          <div class="step-kicker">Ingredients • Soup / Entrée</div>
-          <h1 class="step-title">Grandma Pat's Chili Soup</h1>
-          <div class="ing-header">
-            <span class="ing-count" id="ingCount">${count} / ${INGREDIENTS.length} gathered</span>
-            <div class="unit-pills" role="group" aria-label="Measurement units">
-              <button type="button" class="unit-pill ${state.unit === "standard" ? "active" : ""}" data-unit="standard">Volume</button>
-              <button type="button" class="unit-pill ${state.unit === "metric" ? "active" : ""}" data-unit="metric">Grams</button>
-              <button type="button" class="unit-pill ${state.unit === "oz" ? "active" : ""}" data-unit="oz">Ounces</button>
-            </div>
-          </div>
-          <ul class="ing-list">${itemsHtml}</ul>
-          <div class="note-box sage">
-            <strong>Aromatics note:</strong> Directions also mention <strong>celery</strong> and <strong>red or green bell pepper</strong> to taste.
-          </div>
-        `;
-      }
+    function pickItems(ids) {
+      return ids.map(id => INGREDIENTS.find(x => x.id === id)).filter(Boolean);
+    }
 
-      function renderStepHTML(step) {
-        const chipsHtml = step.chips
-          ? `<div class="chip-group">${step.chips.map((c) => `
-              <span class="chip ${c.optional ? "optional" : ""}">
-                <span class="chip-dot" aria-hidden="true"></span>${c.label}
-              </span>
-            `).join("")}</div>`
-          : "";
+    function renderControls() {
+      return `<div class="controls-row">
+        <div class="pill-group" role="group" aria-label="Scale recipe">
+          ${[1, 2, 4].map(s => `<button type="button" class="pill-btn${STATE.scale === s ? ' active' : ''}" data-scale="${s}">${s}×</button>`).join('')}
+        </div>
+        <div class="pill-group" role="group" aria-label="Unit toggle">
+          ${[['vol', 'Volume'], ['oz', 'oz'], ['g', 'g']].map(([u, lbl]) => `<button type="button" class="pill-btn${STATE.unit === u ? ' active' : ''}" data-unit="${u}">${lbl}</button>`).join('')}
+        </div>
+      </div>`;
+    }
 
-        const bulletsHtml = step.bullets
-          ? `<ul class="action-list">${step.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`
-          : "";
-
-        const noteHtml = step.note
-          ? `<div class="note-box ${step.noteType === "sage" ? "sage" : ""}">${step.note}</div>`
-          : "";
-
-        const originalHtml = step.original
-          ? `<div class="quote-original">${step.original}</div>`
-          : "";
-
-        return `
-          <div class="visual-box">${step.svg}</div>
-          <div class="step-kicker">${step.kicker}</div>
-          <h1 class="step-title">${step.title}</h1>
-          <p class="step-lead">${step.lead}</p>
-          ${chipsHtml}
-          ${bulletsHtml}
-          ${noteHtml}
-          ${originalHtml}
-        `;
-      }
-
-      function renderClosedView() {
-        topbarEl.style.display = "none";
-        progressWrapEl.style.display = "none";
-        footerEl.style.display = "none";
-        hintBarEl.textContent = "Test prototype • Your Google Doc & Recipe Index were not modified.";
-
-        stageEl.innerHTML = `
-          <div class="closed-view">
-            <div class="closed-icon" aria-hidden="true">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <h1 class="closed-title">Done cooking</h1>
-            <p class="closed-text">
-              Grandma Pat’s Chili Soup walkthrough is closed. Want to run through it again?
-            </p>
-            <div class="closed-actions">
-              <button type="button" class="nav-btn primary" id="reopenStep1Btn">Reopen Step 1</button>
-              <button type="button" class="nav-btn" id="reopenOverviewBtn">Back to Ingredients</button>
-            </div>
-          </div>
-        `;
-
-        document.getElementById("reopenStep1Btn").addEventListener("click", () => {
-          state.closed = false;
-          state.stepIndex = 1;
-          state.direction = "none";
-          render();
-        });
-
-        document.getElementById("reopenOverviewBtn").addEventListener("click", () => {
-          state.closed = false;
-          state.stepIndex = 0;
-          state.direction = "none";
-          render();
-        });
-      }
-
-      function attachOverviewListeners() {
-        stageEl.querySelectorAll(".ing-item").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-ing");
-            state.checked[id] = !state.checked[id];
-            state.direction = "none";
-            render();
-          });
-        });
-
-        stageEl.querySelectorAll(".unit-pill").forEach((pill) => {
-          pill.addEventListener("click", () => {
-            const unit = pill.getAttribute("data-unit");
-            if (unit && unit !== state.unit) {
-              state.unit = unit;
-              state.direction = "none";
-              render();
-            }
-          });
-        });
-      }
-
-      function render() {
-        if (state.closed) {
-          renderClosedView();
-          return;
-        }
-
-        topbarEl.style.display = "flex";
-        progressWrapEl.style.display = "block";
-        footerEl.style.display = "flex";
-        hintBarEl.textContent = "Swipe or use ← / → arrow keys to move between steps • Esc to close";
-
-        const step = STEPS[state.stepIndex];
-        stepBadgeEl.textContent = step.badge;
-
-        const pct = ((state.stepIndex + 1) / STEPS.length) * 100;
-        progressFillEl.style.width = `${pct}%`;
-        progressBarEl.setAttribute("aria-valuenow", String(state.stepIndex + 1));
-
-        const animClass =
-          state.direction === "next"
-            ? "slide-in-right"
-            : state.direction === "prev"
-            ? "slide-in-left"
-            : "fade-in";
-
-        stageEl.innerHTML = `
-          <div class="step-view ${animClass}">
-            ${step.type === "overview" ? renderOverviewHTML() : renderStepHTML(step)}
-          </div>
-        `;
-
-        if (step.type === "overview") {
-          attachOverviewListeners();
-        }
-
-        prevBtn.disabled = state.stepIndex === 0;
-        nextLabelEl.textContent = step.nextLabel;
-        renderDots();
-      }
-
-      function goToStep(index) {
-        if (state.closed) return;
-        const clamped = Math.max(0, Math.min(STEPS.length - 1, index));
-        if (clamped === state.stepIndex) return;
-        state.direction = clamped > state.stepIndex ? "next" : "prev";
-        state.stepIndex = clamped;
-        render();
-      }
-
-      function handleNext() {
-        if (state.closed) return;
-        if (state.stepIndex < STEPS.length - 1) {
-          goToStep(state.stepIndex + 1);
-        } else {
-          state.closed = true;
-          render();
-        }
-      }
-
-      function handlePrev() {
-        if (state.closed) return;
-        if (state.stepIndex > 0) {
-          goToStep(state.stepIndex - 1);
-        }
-      }
-
-      function handleClose() {
-        state.closed = true;
-        render();
-      }
-
-      prevBtn.addEventListener("click", handlePrev);
-      nextBtn.addEventListener("click", handleNext);
-      closeBtn.addEventListener("click", handleClose);
-
-      // Keyboard navigation
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowRight") {
-          if (!state.closed) {
-            event.preventDefault();
-            handleNext();
-          }
-        } else if (event.key === "ArrowLeft") {
-          if (!state.closed) {
-            event.preventDefault();
-            handlePrev();
-          }
-        } else if (event.key === "Escape") {
-          if (!state.closed) {
-            event.preventDefault();
-            handleClose();
-          }
-        }
+    function updateQuantitiesInPlace() {
+      const stage = document.getElementById('stage');
+      stage.querySelectorAll('[data-qty-id]').forEach(el => {
+        const item = INGREDIENTS.find(x => x.id === el.dataset.qtyId);
+        if (item) el.textContent = fmtQty(item);
       });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.scale) === STATE.scale);
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.unit === STATE.unit);
+      });
+    }
 
-      // Touch swipe navigation on the stage
-      let touchStartX = null;
-      let touchStartY = null;
+    function getStepBadge(idx) {
+      const s = STEPS[idx];
+      if (s && s.badge) return s.badge;
+      if (idx === 0) return 'Overview';
+      return `Step ${idx} of ${STEPS.length - 1}`;
+    }
 
-      stageEl.addEventListener("touchstart", (event) => {
-        if (state.closed || !event.touches || event.touches.length !== 1) return;
-        touchStartX = event.touches[0].clientX;
-        touchStartY = event.touches[0].clientY;
-      }, { passive: true });
+    function render() {
+      const step = STEPS[STATE.step];
+      const stage = document.getElementById('stage');
+      document.getElementById('stepBadge').textContent = getStepBadge(STATE.step);
+      document.getElementById('progressFill').style.width = `${((STATE.step + 1) / STEPS.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = STATE.step === 0;
+      document.getElementById('nextBtn').innerHTML = STATE.step === STEPS.length - 1
+        ? 'Done'
+        : `Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
 
-      stageEl.addEventListener("touchend", (event) => {
-        if (state.closed || touchStartX === null || touchStartY === null) return;
-        const touch = event.changedTouches[0];
-        const dx = touch.clientX - touchStartX;
-        const dy = touch.clientY - touchStartY;
-        touchStartX = null;
-        touchStartY = null;
+      let body = `
+        <div class="step-view">
+          ${step.img ? `<div class="visual-box${STATE.step === 0 ? ' compact' : ''}">
+            <img src="${step.img}" alt="${(step.alt || step.title || '').replace(/"/g, '&quot;')}" />
+          </div>` : ''}
+          <div class="step-kicker">${step.kicker || getStepBadge(STATE.step)}</div>
+          <h1 class="step-title">${step.title || ''}</h1>
+          <p class="step-lead">${step.lead || ''}</p>
+          ${step.note ? `<div class="note-box">${step.note}</div>` : ''}
+      `;
 
-        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          if (dx < 0) {
-            handleNext();
-          } else {
-            handlePrev();
-          }
-        }
-      }, { passive: true });
+      if (step.showIngredients) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients</div>${renderIngList(INGREDIENTS)}`;
+      } else if (step.stepIngs && step.stepIngs.length) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients for this step</div>${renderIngList(pickItems(step.stepIngs))}`;
+      }
 
-      // Initial render
-      render();
-    })();
+      body += `</div>`;
+      stage.innerHTML = body;
+      stage.scrollTop = 0;
+
+      const dots = document.getElementById('dots');
+      dots.innerHTML = STEPS.map((_, i) => `<button type="button" class="dot${i === STATE.step ? ' active' : ''}" data-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('');
+
+      stage.querySelectorAll('.ing-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          STATE.checked[id] = !STATE.checked[id];
+          el.classList.toggle('checked', !!STATE.checked[id]);
+        });
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.scale = Number(btn.dataset.scale);
+          updateQuantitiesInPlace();
+        });
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.unit = btn.dataset.unit;
+          updateQuantitiesInPlace();
+        });
+      });
+      dots.querySelectorAll('[data-dot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.step = Number(btn.dataset.dot);
+          render();
+        });
+      });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (STATE.step > 0) { STATE.step--; render(); }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      else { STATE.step = 0; render(); }
+    });
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      if (window.history.length > 1) window.history.back();
+      else { STATE.step = 0; render(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      if (e.key === 'ArrowLeft' && STATE.step > 0) { STATE.step--; render(); }
+    });
+
+    let touchX = null;
+    const stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0 && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+        if (dx > 0 && STATE.step > 0) { STATE.step--; render(); }
+      }
+    }, { passive: true });
+
+    render();
   </script>
 </body>
 </html>
