@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Grandma Vicki’s Christmas Cookies</title>
+  <meta name="category" content="Dessert, Cookies" />
+  <meta name="tags" content="Baking, Christmas, Family Recipe, Grandma Vicki, Grandma Pat, Lil' Luna" />
+  <meta name="chef" content="Grandma Vicki" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --bg-accent: #efece4;
+      --card: #F1EFE8;
+      --card-soft: #faf9f6;
+      --ink: #2c2019;
+      --ink-muted: #5d5149;
+      --ink-subtle: #7f7268;
+      --accent: undefined;
+      --accent-dark: undefined;
+      --accent-soft: undefined;
+      --sage: #586f4f;
+      --sage-soft: #edf3ea;
+      --border: #e0dbd0;
+      --shadow: 0 14px 40px rgba(44, 32, 25, 0.08), 0 3px 10px rgba(44, 32, 25, 0.04);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #faf9f6;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      min-height: 100dvh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: min(720px, calc(100dvh - 32px));
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
+    }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .step-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .close-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: rgba(44, 32, 25, 0.22); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 20%; background: var(--accent); border-radius: 999px; transition: width 0.28s ease; }
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px 14px;
+      touch-action: pan-y;
+    }
+    .step-view { flex: 1; display: flex; flex-direction: column; }
+    .visual-box {
+      background: #F1EFE8;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .visual-box.compact { margin-bottom: 12px; }
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
+    }
+    .step-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .step-lead {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+      line-height: 1.52;
+    }
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .note-box a { color: var(--accent-dark); font-weight: 600; }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 12px;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--card-soft);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(44, 32, 25, 0.12);
+    }
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 8px 0 8px;
+    }
+    .ing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ing-item:hover { border-color: rgba(44, 32, 25, 0.25); }
+    .ing-item.checked { opacity: 0.55; background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.28); }
+    .ing-item.checked .ing-name, .ing-item.checked .ing-qty { text-decoration: line-through; }
+    .ing-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink-subtle);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      background: #ffffff;
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+    .ing-qty {
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      min-width: 72px;
+      font-size: 0.9rem;
+    }
+    .ing-name { font-size: 0.92rem; color: var(--ink); flex: 1; }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: rgba(44, 32, 25, 0.3); }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .nav-btn:disabled { opacity: 0.4; cursor: default; }
+    .dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--border);
+      cursor: pointer;
+    }
+    .dot.active { width: 20px; background: var(--accent); }
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .card { min-height: calc(100dvh - 16px); border-radius: 20px; }
+      .topbar { padding: 14px 16px 10px; }
+      .stage { padding: 14px 16px 12px; }
+      .navbar { padding: 12px 14px 14px; }
+      .ing-qty { min-width: 60px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="card" role="application" aria-label="Grandma Vicki’s Christmas Cookies Walkthrough">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-eyebrow">Family Recipe · Grandma Vicki, Grandma Pat & Mom (orig. Lil’ Luna)</div>
+          <div class="brand-title">Grandma Vicki’s Christmas Cookies</div>
+        </div>
+        <div class="topbar-right">
+          <div class="step-badge" id="stepBadge">Overview</div>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="Close walkthrough">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="stage" id="stage"></div>
+
+      <div class="navbar">
+        <button class="nav-btn" id="prevBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn primary" id="nextBtn" type="button">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      step: 0,
+      scale: 1,
+      unit: 'vol',
+      checked: {}
+    };
+
+    const INGREDIENTS = [
+  {
+    "id": "i0",
+    "name": "Butter, softened (cookies)",
+    "vol": [
+      1,
+      "cup"
+    ],
+    "oz": [
+      8,
+      "oz"
+    ],
+    "g": [
+      227,
+      "g"
+    ]
+  },
+  {
+    "id": "i1",
+    "name": "Granulated sugar",
+    "vol": [
+      0.5,
+      "cup"
+    ],
+    "oz": [
+      3.5,
+      "oz"
+    ],
+    "g": [
+      100,
+      "g"
+    ]
+  },
+  {
+    "id": "i2",
+    "name": "Large egg",
+    "vol": [
+      1,
+      "egg"
+    ],
+    "oz": [
+      1.75,
+      "oz"
+    ],
+    "g": [
+      50,
+      "g"
+    ]
+  },
+  {
+    "id": "i3",
+    "name": "Almond extract",
+    "vol": [
+      0.5,
+      "tsp"
+    ],
+    "oz": [
+      0.08,
+      "oz"
+    ],
+    "g": [
+      2.5,
+      "g"
+    ]
+  },
+  {
+    "id": "i4",
+    "name": "Vanilla extract (cookies)",
+    "vol": [
+      0.5,
+      "tsp"
+    ],
+    "oz": [
+      0.08,
+      "oz"
+    ],
+    "g": [
+      2.5,
+      "g"
+    ]
+  },
+  {
+    "id": "i5",
+    "name": "All-purpose flour",
+    "vol": [
+      2.25,
+      "cups"
+    ],
+    "oz": [
+      9.5,
+      "oz"
+    ],
+    "g": [
+      270,
+      "g"
+    ]
+  },
+  {
+    "id": "i6",
+    "name": "Salt",
+    "vol": [
+      0.25,
+      "tsp"
+    ],
+    "oz": [
+      0.05,
+      "oz"
+    ],
+    "g": [
+      1.5,
+      "g"
+    ]
+  },
+  {
+    "id": "i7",
+    "name": "Butter, softened (frosting)",
+    "vol": [
+      0.5,
+      "cup"
+    ],
+    "oz": [
+      4,
+      "oz"
+    ],
+    "g": [
+      113,
+      "g"
+    ]
+  },
+  {
+    "id": "i8",
+    "name": "Confectioners’ sugar (frosting)",
+    "vol": [
+      4,
+      "cups"
+    ],
+    "oz": [
+      16,
+      "oz"
+    ],
+    "g": [
+      454,
+      "g"
+    ]
+  },
+  {
+    "id": "i9",
+    "name": "Vanilla extract (frosting)",
+    "vol": [
+      1,
+      "tsp"
+    ],
+    "oz": [
+      0.17,
+      "oz"
+    ],
+    "g": [
+      5,
+      "g"
+    ]
+  },
+  {
+    "id": "i10",
+    "name": "2% milk (frosting, 3–4 Tbsp)",
+    "vol": [
+      3.5,
+      "Tbsp"
+    ],
+    "oz": [
+      1.75,
+      "fl oz"
+    ],
+    "g": [
+      52,
+      "g"
+    ]
+  },
+  {
+    "id": "i11",
+    "name": "Gel food coloring",
+    "label": "Optional"
+  },
+  {
+    "id": "i12",
+    "name": "Red & green sprinkles",
+    "label": "To decorate"
+  },
+  {
+    "id": "i13",
+    "name": "Red candy dots / M&Ms",
+    "label": "To decorate"
+  }
+];
+
+    const STEPS = [
+  {
+    "badge": "Overview",
+    "kicker": "Overview · Dessert, Cookies · 36 Cookies",
+    "title": "Grandma Vicki’s Christmas Cookies",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Assorted frosted Christmas spritz cookies shaped like wreaths, trees, and candy canes with red and green sprinkles and red candy dots",
+    "lead": "Buttery pressed Christmas spritz cookies from Grandma Vicki, Grandma Pat, and Mom — adapted from Lil’ Luna’s printed Spritz Cookie Recipe card and finished with handwritten buttercream frosting, red and green sanding sugar, and red candy dots.",
+    "note": "<strong>Timing &amp; yield:</strong> Prep 15 min · Bake 6–7 min (handwritten; printed says 6–8 min) · Total ~21 min · Yields 36 cookies (<strong>handwritten note:</strong> “Double or triple recipe”).",
+    "showIngredients": true,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 1 of 6",
+    "kicker": "Step 1 of 6 · Preheat",
+    "title": "Preheat oven &amp; chill cookie sheets",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Frosted Christmas spritz cookies",
+    "lead": "Preheat the oven to 400°F. Place plain, ungreased cookie sheets in the fridge or freezer so they are thoroughly cold before pressing.",
+    "note": "<strong>Press tip:</strong> Use a PLAIN, UNGREASED, COLD cookie sheet (handwritten: “Chill in fridge or freezer”) so the dough sticks to the pan and releases cleanly from the press.",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 2 of 6",
+    "kicker": "Step 2 of 6 · Cream",
+    "title": "Beat butter, sugar, egg &amp; extracts",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Frosted Christmas spritz cookies",
+    "lead": "Beat the softened butter and granulated sugar until light and fluffy. Add the egg, almond extract, and vanilla extract, and beat until smooth.",
+    "note": "",
+    "showIngredients": false,
+    "stepIngs": [
+      "i0",
+      "i1",
+      "i2",
+      "i3",
+      "i4"
+    ]
+  },
+  {
+    "badge": "Step 3 of 6",
+    "kicker": "Step 3 of 6 · Mix Dough",
+    "title": "Add flour, salt &amp; optional color",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Frosted Christmas spritz cookies",
+    "lead": "Add the all-purpose flour and salt to the bowl and mix until just combined. Mix in gel food coloring if tinting the dough.",
+    "note": "<strong>Dough storage (handwritten):</strong> Refrigerate covered up to 4 days — separate into portions before chilling because it is too hard at fridge temp. Allow fridge dough ~1 hr to come to room temp (longer for large portions). Freeze in log form or pressed shapes up to 3 months.",
+    "showIngredients": false,
+    "stepIngs": [
+      "i5",
+      "i6",
+      "i11"
+    ]
+  },
+  {
+    "badge": "Step 4 of 6",
+    "kicker": "Step 4 of 6 · Press",
+    "title": "Press cookies onto cold ungreased sheets",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Frosted Christmas spritz cookies",
+    "lead": "Load dough into a cookie press fitted with your desired shape plate (wreaths, trees, candy canes). Press onto the plain, ungreased, cold cookie sheet. Add sprinkles now if skipping frosting, or wait until cooled to frost.",
+    "note": "<strong>Tips:</strong> Click the press a couple of times for easier release. Dough does not spread much, so ensure all segments touch. No press? Use a piping bag with a larger star tip, squeeze firmly, and snip sections with scissors if needed.",
+    "showIngredients": false,
+    "stepIngs": [
+      "i12"
+    ]
+  },
+  {
+    "badge": "Step 5 of 6",
+    "kicker": "Step 5 of 6 · Bake",
+    "title": "Bake 6–7 minutes until just set",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Frosted Christmas spritz cookies",
+    "lead": "Bake at 400°F for 6–7 minutes (handwritten; printed says 6–8 minutes), until cooked through but not browned. Let cool completely on a wire rack before frosting.",
+    "note": "<strong>Baked storage:</strong> Keep in an airtight container for 1–2 weeks or freeze up to 3 months.",
+    "showIngredients": false,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 6 of 6",
+    "kicker": "Step 6 of 6 · Frost &amp; Decorate",
+    "title": "Frost &amp; finish with sprinkles and candies",
+    "img": "grandma-vickis-christmas-cookies-walkthrough.jpg",
+    "alt": "Frosted Christmas spritz cookies",
+    "lead": "Beat the softened butter, confectioners’ sugar, vanilla extract, and 3–4 Tbsp 2% milk until smooth. Spread onto cooled cookies and decorate: wreaths with green sprinkles and 1 red candy, trees with green sprinkles and red candies, and candy canes with red sprinkles.",
+    "note": "<strong>Handwritten frosting recipe:</strong> Adjust milk slightly (3–4 Tbsp 2% milk) for easy spreading consistency.",
+    "showIngredients": false,
+    "stepIngs": [
+      "i7",
+      "i8",
+      "i9",
+      "i10",
+      "i12",
+      "i13"
+    ]
+  }
+];
+
+    function fmtNum(val, unit) {
+      if (val === null || val === undefined) return '';
+      const v = val * STATE.scale;
+      if (unit === 'cup' || unit === 'cups' || unit === 'tbsp' || unit === 'tsp' || unit === 'lb' || unit === 'lbs') {
+        const rounded = Math.round(v * 100) / 100;
+        const fracs = [
+          [0.125, '⅛'], [0.25, '¼'], [0.33, '⅓'], [0.333, '⅓'],
+          [0.5, '½'], [0.66, '⅔'], [0.667, '⅔'], [0.67, '⅔'], [0.75, '¾']
+        ];
+        const whole = Math.floor(rounded + 1e-6);
+        const rem = rounded - whole;
+        if (rem < 0.04) return String(whole);
+        for (const [f, sym] of fracs) {
+          if (Math.abs(rem - f) < 0.05) return whole > 0 ? `${whole}${sym}` : sym;
+        }
+        return Number(rounded.toFixed(2)).toString();
+      }
+      if (unit === 'g' || unit === 'ml') return String(Math.round(v));
+      if (unit === 'oz' || unit === 'fl oz') return Number(v.toFixed(v < 1 ? 2 : 1)).toString();
+      return String(Math.round(v * 10) / 10);
+    }
+
+    function fmtQty(item) {
+      if (!item) return '';
+      if (item.label) return item.label;
+      const arr = item[STATE.unit] || item.vol || item.oz || item.g;
+      if (!Array.isArray(arr)) {
+        if (STATE.unit === 'g' && item.rawMetric) return item.rawMetric;
+        return item.rawVol || item.rawMetric || '';
+      }
+      const [val, unit] = arr;
+      if (val === null || val === undefined) return unit || '';
+      const num = fmtNum(val, unit);
+      if (unit === 'cup' || unit === 'cups') return `${num} ${(val * STATE.scale) > 1.01 ? 'cups' : 'cup'}`;
+      return unit ? `${num} ${unit}` : num;
+    }
+
+    function renderIngList(items) {
+      return `<ul class="ing-list">${items.map(it => {
+        const isChecked = !!STATE.checked[it.id];
+        return `<li class="ing-item${isChecked ? ' checked' : ''}" data-id="${it.id}">
+          <span class="ing-check">✓</span>
+          <span class="ing-qty" data-qty-id="${it.id}">${fmtQty(it)}</span>
+          <span class="ing-name">${it.name}</span>
+        </li>`;
+      }).join('')}</ul>`;
+    }
+
+    function pickItems(ids) {
+      return ids.map(id => INGREDIENTS.find(x => x.id === id)).filter(Boolean);
+    }
+
+    function renderControls() {
+      return `<div class="controls-row">
+        <div class="pill-group" role="group" aria-label="Scale recipe">
+          ${[1, 2, 4].map(s => `<button type="button" class="pill-btn${STATE.scale === s ? ' active' : ''}" data-scale="${s}">${s}×</button>`).join('')}
+        </div>
+        <div class="pill-group" role="group" aria-label="Unit toggle">
+          ${[['vol', 'Volume'], ['oz', 'oz'], ['g', 'g']].map(([u, lbl]) => `<button type="button" class="pill-btn${STATE.unit === u ? ' active' : ''}" data-unit="${u}">${lbl}</button>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function updateQuantitiesInPlace() {
+      const stage = document.getElementById('stage');
+      stage.querySelectorAll('[data-qty-id]').forEach(el => {
+        const item = INGREDIENTS.find(x => x.id === el.dataset.qtyId);
+        if (item) el.textContent = fmtQty(item);
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.scale) === STATE.scale);
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.unit === STATE.unit);
+      });
+    }
+
+    function getStepBadge(idx) {
+      const s = STEPS[idx];
+      if (s && s.badge) return s.badge;
+      if (idx === 0) return 'Overview';
+      return `Step ${idx} of ${STEPS.length - 1}`;
+    }
+
+    function render() {
+      const step = STEPS[STATE.step];
+      const stage = document.getElementById('stage');
+      document.getElementById('stepBadge').textContent = getStepBadge(STATE.step);
+      document.getElementById('progressFill').style.width = `${((STATE.step + 1) / STEPS.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = STATE.step === 0;
+      document.getElementById('nextBtn').innerHTML = STATE.step === STEPS.length - 1
+        ? 'Done'
+        : `Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+      let body = `
+        <div class="step-view">
+          ${step.img ? `<div class="visual-box${STATE.step === 0 ? ' compact' : ''}">
+            <img src="${step.img}" alt="${(step.alt || step.title || '').replace(/"/g, '&quot;')}" />
+          </div>` : ''}
+          <div class="step-kicker">${step.kicker || getStepBadge(STATE.step)}</div>
+          <h1 class="step-title">${step.title || ''}</h1>
+          <p class="step-lead">${step.lead || ''}</p>
+          ${step.note ? `<div class="note-box">${step.note}</div>` : ''}
+      `;
+
+      if (step.showIngredients) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients</div>${renderIngList(INGREDIENTS)}`;
+      } else if (step.stepIngs && step.stepIngs.length) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients for this step</div>${renderIngList(pickItems(step.stepIngs))}`;
+      }
+
+      body += `</div>`;
+      stage.innerHTML = body;
+      stage.scrollTop = 0;
+
+      const dots = document.getElementById('dots');
+      dots.innerHTML = STEPS.map((_, i) => `<button type="button" class="dot${i === STATE.step ? ' active' : ''}" data-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('');
+
+      stage.querySelectorAll('.ing-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          STATE.checked[id] = !STATE.checked[id];
+          el.classList.toggle('checked', !!STATE.checked[id]);
+        });
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.scale = Number(btn.dataset.scale);
+          updateQuantitiesInPlace();
+        });
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.unit = btn.dataset.unit;
+          updateQuantitiesInPlace();
+        });
+      });
+      dots.querySelectorAll('[data-dot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.step = Number(btn.dataset.dot);
+          render();
+        });
+      });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (STATE.step > 0) { STATE.step--; render(); }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      else { STATE.step = 0; render(); }
+    });
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      if (window.history.length > 1) window.history.back();
+      else { STATE.step = 0; render(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      if (e.key === 'ArrowLeft' && STATE.step > 0) { STATE.step--; render(); }
+    });
+
+    let touchX = null;
+    const stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0 && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+        if (dx > 0 && STATE.step > 0) { STATE.step--; render(); }
+      }
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>
