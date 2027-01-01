@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Starbucks Reserve’s Whiskey Barrel-Aged Cold Brew</title>
+  <meta name="category" content="Beverage" />
+  <meta name="tags" content="Cold Brew, Coffee, Non-Alcoholic, Spirit-Free" />
+  <meta name="restaurant" content="Starbucks Reserve" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --bg-accent: #efece4;
+      --card: #F1EFE8;
+      --card-soft: #faf9f6;
+      --ink: #2c2019;
+      --ink-muted: #5d5149;
+      --ink-subtle: #7f7268;
+      --accent: undefined;
+      --accent-dark: undefined;
+      --accent-soft: undefined;
+      --sage: #586f4f;
+      --sage-soft: #edf3ea;
+      --border: #e0dbd0;
+      --shadow: 0 14px 40px rgba(44, 32, 25, 0.08), 0 3px 10px rgba(44, 32, 25, 0.04);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #faf9f6;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      min-height: 100dvh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: min(720px, calc(100dvh - 32px));
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
+    }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .step-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .close-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: rgba(44, 32, 25, 0.22); }
+    .progress-wrap { padding: 0 20px; }
+    .progress-bar { width: 100%; height: 5px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 20%; background: var(--accent); border-radius: 999px; transition: width 0.28s ease; }
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px 14px;
+      touch-action: pan-y;
+    }
+    .step-view { flex: 1; display: flex; flex-direction: column; }
+    .visual-box {
+      background: #F1EFE8;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .visual-box.compact { margin-bottom: 12px; }
+    .visual-box img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      mix-blend-mode: multiply;
+    }
+    .step-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .step-lead {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+      line-height: 1.52;
+    }
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .note-box a { color: var(--accent-dark); font-weight: 600; }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 12px;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--card-soft);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(44, 32, 25, 0.12);
+    }
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 8px 0 8px;
+    }
+    .ing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ing-item:hover { border-color: rgba(44, 32, 25, 0.25); }
+    .ing-item.checked { opacity: 0.55; background: var(--sage-soft); border-color: rgba(88, 111, 79, 0.28); }
+    .ing-item.checked .ing-name, .ing-item.checked .ing-qty { text-decoration: line-through; }
+    .ing-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink-subtle);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      background: #ffffff;
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ing-item.checked .ing-check { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+    .ing-qty {
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      min-width: 72px;
+      font-size: 0.9rem;
+    }
+    .ing-name { font-size: 0.92rem; color: var(--ink); flex: 1; }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: rgba(44, 32, 25, 0.3); }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .nav-btn:disabled { opacity: 0.4; cursor: default; }
+    .dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--border);
+      cursor: pointer;
+    }
+    .dot.active { width: 20px; background: var(--accent); }
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .card { min-height: calc(100dvh - 16px); border-radius: 20px; }
+      .topbar { padding: 14px 16px 10px; }
+      .stage { padding: 14px 16px 12px; }
+      .navbar { padding: 12px 14px 14px; }
+      .ing-qty { min-width: 60px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="card" role="application" aria-label="Starbucks Reserve’s Whiskey Barrel-Aged Cold Brew Walkthrough">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-eyebrow">Starbucks Reserve · Brew Guide · Spirit-Free</div>
+          <div class="brand-title">Starbucks Reserve’s Whiskey Barrel-Aged Cold Brew</div>
+        </div>
+        <div class="topbar-right">
+          <div class="step-badge" id="stepBadge">Overview</div>
+          <button class="close-btn" id="closeBtn" type="button" aria-label="Close walkthrough">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="stage" id="stage"></div>
+
+      <div class="navbar">
+        <button class="nav-btn" id="prevBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn primary" id="nextBtn" type="button">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      step: 0,
+      scale: 1,
+      unit: 'vol',
+      checked: {}
+    };
+
+    const INGREDIENTS = [
+  {
+    "id": "i0",
+    "name": "Coarsely ground Whiskey Barrel-Aged coffee",
+    "vol": [
+      1,
+      "part"
+    ],
+    "oz": [
+      4,
+      "oz"
+    ],
+    "g": [
+      113,
+      "g"
+    ]
+  },
+  {
+    "id": "i1",
+    "name": "Cold filtered water (for steeping)",
+    "vol": [
+      2,
+      "parts"
+    ],
+    "oz": [
+      8,
+      "oz"
+    ],
+    "g": [
+      227,
+      "g"
+    ]
+  },
+  {
+    "id": "i2",
+    "name": "Vanilla syrup (or sweetener of choice)",
+    "vol": [
+      0.25,
+      "part"
+    ],
+    "oz": [
+      1,
+      "oz"
+    ],
+    "g": [
+      28,
+      "g"
+    ]
+  },
+  {
+    "id": "i3",
+    "name": "Cold filtered water (to dilute)",
+    "label": "1:1 ratio"
+  },
+  {
+    "id": "i4",
+    "name": "Ice",
+    "label": "To serve"
+  }
+];
+
+    const STEPS = [
+  {
+    "badge": "Overview",
+    "kicker": "Overview · Beverage · Spirit-Free",
+    "title": "Starbucks Reserve’s Whiskey Barrel-Aged Cold Brew",
+    "img": "starbucks-reserves-whiskey-barrel-aged-cold-brew-walkthrough.jpg",
+    "alt": "Gouache and ink illustration of a glass carafe of dark Whiskey Barrel-Aged cold brew beside a rocks glass over a large clear ice cube",
+    "lead": "Smooth with layers of chocolate and fruit. Guatemalan coffee beans aged in Knob Creek® Kentucky Straight Bourbon Whiskey barrels — spirit-free.",
+    "note": "<strong>Ratio by weight:</strong> 1 part coarsely ground coffee : 2 parts cold filtered water : 1/4 part sweetener of choice (vanilla syrup preferred). Dilute 1:1 with cold water to serve over ice. (1× batch uses 1 part = 4 oz / 113 g.)",
+    "showIngredients": true,
+    "stepIngs": []
+  },
+  {
+    "badge": "Step 1 of 3",
+    "kicker": "Step 1 of 3 · Steep",
+    "title": "Combine &amp; steep 18–24 hours",
+    "img": "starbucks-reserves-whiskey-barrel-aged-cold-brew-walkthrough.jpg",
+    "alt": "Whiskey Barrel-Aged cold brew concentrate in a glass carafe",
+    "lead": "Combine 1 part coarsely ground Whiskey Barrel-Aged coffee and 2 parts cold filtered water by weight in a jar, stir, and let steep for 18–24 hours.",
+    "note": "<strong>Tip:</strong> Weigh the coffee and water (4 oz / 113 g coffee to 8 oz / 227 g water for a 1× batch) for consistent extraction.",
+    "showIngredients": false,
+    "stepIngs": [
+      "i0",
+      "i1"
+    ]
+  },
+  {
+    "badge": "Step 2 of 3",
+    "kicker": "Step 2 of 3 · Filter &amp; Sweeten",
+    "title": "Filter grounds &amp; add sweetener",
+    "img": "starbucks-reserves-whiskey-barrel-aged-cold-brew-walkthrough.jpg",
+    "alt": "Filtered Whiskey Barrel-Aged cold brew",
+    "lead": "Filter out the coffee grounds and stir in 1/4 part sweetener of choice (Starbucks Reserve prefers vanilla syrup).",
+    "note": "<strong>1× batch:</strong> Stir in 1 oz (28 g) vanilla syrup into the strained concentrate.",
+    "showIngredients": false,
+    "stepIngs": [
+      "i2"
+    ]
+  },
+  {
+    "badge": "Step 3 of 3",
+    "kicker": "Step 3 of 3 · Dilute &amp; Serve",
+    "title": "Dilute 1:1 &amp; pour over ice",
+    "img": "starbucks-reserves-whiskey-barrel-aged-cold-brew-walkthrough.jpg",
+    "alt": "Whiskey Barrel-Aged cold brew served in a rocks glass over a large ice cube",
+    "lead": "Dilute with cold water in a 1:1 ratio, add ice, and enjoy!",
+    "note": "<strong>Spirit-free:</strong> Smooth and aromatic with notes of chocolate and fruit from the bourbon barrel aging — zero alcohol.",
+    "showIngredients": false,
+    "stepIngs": [
+      "i3",
+      "i4"
+    ]
+  }
+];
+
+    function fmtNum(val, unit) {
+      if (val === null || val === undefined) return '';
+      const v = val * STATE.scale;
+      if (unit === 'cup' || unit === 'cups' || unit === 'tbsp' || unit === 'tsp' || unit === 'lb' || unit === 'lbs') {
+        const rounded = Math.round(v * 100) / 100;
+        const fracs = [
+          [0.125, '⅛'], [0.25, '¼'], [0.33, '⅓'], [0.333, '⅓'],
+          [0.5, '½'], [0.66, '⅔'], [0.667, '⅔'], [0.67, '⅔'], [0.75, '¾']
+        ];
+        const whole = Math.floor(rounded + 1e-6);
+        const rem = rounded - whole;
+        if (rem < 0.04) return String(whole);
+        for (const [f, sym] of fracs) {
+          if (Math.abs(rem - f) < 0.05) return whole > 0 ? `${whole}${sym}` : sym;
+        }
+        return Number(rounded.toFixed(2)).toString();
+      }
+      if (unit === 'g' || unit === 'ml') return String(Math.round(v));
+      if (unit === 'oz' || unit === 'fl oz') return Number(v.toFixed(v < 1 ? 2 : 1)).toString();
+      return String(Math.round(v * 10) / 10);
+    }
+
+    function fmtQty(item) {
+      if (!item) return '';
+      if (item.label) return item.label;
+      const arr = item[STATE.unit] || item.vol || item.oz || item.g;
+      if (!Array.isArray(arr)) {
+        if (STATE.unit === 'g' && item.rawMetric) return item.rawMetric;
+        return item.rawVol || item.rawMetric || '';
+      }
+      const [val, unit] = arr;
+      if (val === null || val === undefined) return unit || '';
+      const num = fmtNum(val, unit);
+      if (unit === 'cup' || unit === 'cups') return `${num} ${(val * STATE.scale) > 1.01 ? 'cups' : 'cup'}`;
+      return unit ? `${num} ${unit}` : num;
+    }
+
+    function renderIngList(items) {
+      return `<ul class="ing-list">${items.map(it => {
+        const isChecked = !!STATE.checked[it.id];
+        return `<li class="ing-item${isChecked ? ' checked' : ''}" data-id="${it.id}">
+          <span class="ing-check">✓</span>
+          <span class="ing-qty" data-qty-id="${it.id}">${fmtQty(it)}</span>
+          <span class="ing-name">${it.name}</span>
+        </li>`;
+      }).join('')}</ul>`;
+    }
+
+    function pickItems(ids) {
+      return ids.map(id => INGREDIENTS.find(x => x.id === id)).filter(Boolean);
+    }
+
+    function renderControls() {
+      return `<div class="controls-row">
+        <div class="pill-group" role="group" aria-label="Scale recipe">
+          ${[1, 2, 4].map(s => `<button type="button" class="pill-btn${STATE.scale === s ? ' active' : ''}" data-scale="${s}">${s}×</button>`).join('')}
+        </div>
+        <div class="pill-group" role="group" aria-label="Unit toggle">
+          ${[['vol', 'Volume'], ['oz', 'oz'], ['g', 'g']].map(([u, lbl]) => `<button type="button" class="pill-btn${STATE.unit === u ? ' active' : ''}" data-unit="${u}">${lbl}</button>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function updateQuantitiesInPlace() {
+      const stage = document.getElementById('stage');
+      stage.querySelectorAll('[data-qty-id]').forEach(el => {
+        const item = INGREDIENTS.find(x => x.id === el.dataset.qtyId);
+        if (item) el.textContent = fmtQty(item);
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.scale) === STATE.scale);
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.unit === STATE.unit);
+      });
+    }
+
+    function getStepBadge(idx) {
+      const s = STEPS[idx];
+      if (s && s.badge) return s.badge;
+      if (idx === 0) return 'Overview';
+      return `Step ${idx} of ${STEPS.length - 1}`;
+    }
+
+    function render() {
+      const step = STEPS[STATE.step];
+      const stage = document.getElementById('stage');
+      document.getElementById('stepBadge').textContent = getStepBadge(STATE.step);
+      document.getElementById('progressFill').style.width = `${((STATE.step + 1) / STEPS.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = STATE.step === 0;
+      document.getElementById('nextBtn').innerHTML = STATE.step === STEPS.length - 1
+        ? 'Done'
+        : `Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+      let body = `
+        <div class="step-view">
+          ${step.img ? `<div class="visual-box${STATE.step === 0 ? ' compact' : ''}">
+            <img src="${step.img}" alt="${(step.alt || step.title || '').replace(/"/g, '&quot;')}" />
+          </div>` : ''}
+          <div class="step-kicker">${step.kicker || getStepBadge(STATE.step)}</div>
+          <h1 class="step-title">${step.title || ''}</h1>
+          <p class="step-lead">${step.lead || ''}</p>
+          ${step.note ? `<div class="note-box">${step.note}</div>` : ''}
+      `;
+
+      if (step.showIngredients) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients</div>${renderIngList(INGREDIENTS)}`;
+      } else if (step.stepIngs && step.stepIngs.length) {
+        body += renderControls();
+        body += `<div class="section-label">Ingredients for this step</div>${renderIngList(pickItems(step.stepIngs))}`;
+      }
+
+      body += `</div>`;
+      stage.innerHTML = body;
+      stage.scrollTop = 0;
+
+      const dots = document.getElementById('dots');
+      dots.innerHTML = STEPS.map((_, i) => `<button type="button" class="dot${i === STATE.step ? ' active' : ''}" data-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('');
+
+      stage.querySelectorAll('.ing-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          STATE.checked[id] = !STATE.checked[id];
+          el.classList.toggle('checked', !!STATE.checked[id]);
+        });
+      });
+      stage.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.scale = Number(btn.dataset.scale);
+          updateQuantitiesInPlace();
+        });
+      });
+      stage.querySelectorAll('[data-unit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.unit = btn.dataset.unit;
+          updateQuantitiesInPlace();
+        });
+      });
+      dots.querySelectorAll('[data-dot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.step = Number(btn.dataset.dot);
+          render();
+        });
+      });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (STATE.step > 0) { STATE.step--; render(); }
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      else { STATE.step = 0; render(); }
+    });
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      if (window.history.length > 1) window.history.back();
+      else { STATE.step = 0; render(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+      if (e.key === 'ArrowLeft' && STATE.step > 0) { STATE.step--; render(); }
+    });
+
+    let touchX = null;
+    const stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0 && STATE.step < STEPS.length - 1) { STATE.step++; render(); }
+        if (dx > 0 && STATE.step > 0) { STATE.step--; render(); }
+      }
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>
